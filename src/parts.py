@@ -26,6 +26,7 @@ ICON = {
     # packages
     "cpo": '<circle class="dot" cx="18" cy="14" r="6"/><path d="M6 40c1.5-8 6-12 12-12s10.5 4 12 12"/><circle cx="36" cy="18" r="3"/><path d="M36 21v6"/>',
     "training": '<path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v9c3 3 7 4.5 12 4.5s9-1.5 12-4.5v-9"/><circle class="dot" cx="42" cy="30" r="2.5"/><path d="M42 18v10"/>',
+    "build": '<path d="M16 14 6 24l10 10M32 14l10 10-10 10"/><path d="m27 9-6 30"/><circle class="dot" cx="24" cy="24" r="3"/>',
     "gtm": '<path d="M24 5c6 5 8 12 7 22l-4 5h-6l-4-5c-1-10 1-17 7-22z"/><circle class="dot" cx="24" cy="18" r="3.5"/><path d="M17 27l-5 5 2 6 5-4M31 27l5 5-2 6-5-4M22 38l2 5 2-5"/>',
     "security": '<path d="M24 5 9 11v11c0 10 6.5 17 15 21 8.5-4 15-11 15-21V11z"/><rect x="18" y="22" width="12" height="9" rx="2"/><path d="M20.5 22v-3a3.5 3.5 0 0 1 7 0v3"/><circle class="dot" cx="24" cy="26.5" r="1.8"/>',
     "legal": '<path d="M24 6v34M14 40h20M10 12h28"/><path d="m10 12-6 14a6 6 0 0 0 12 0zM38 12l-6 14a6 6 0 0 0 12 0z"/><circle class="dot" cx="24" cy="8" r="2.5"/>',

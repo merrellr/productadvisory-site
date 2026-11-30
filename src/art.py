@@ -286,3 +286,37 @@ def insight_lens():
     out.append(f'<path class="handle" d="M{cx + 38} {cy + 38} L{cx + 80} {cy + 80}"/>')
     out.append('</g></g></g>')
     return f'<svg class="net art-lens" viewBox="0 0 400 290" role="img" aria-label="A Product+ issue with articles on product strategy, AI agents and AI enablement; a magnifying glass turns its scattered chart into one clear rising line">{"".join(out)}</svg>'
+
+
+# the four stages of "How we work" (home): their icons, in the order of the route
+FLOW_STOPS = [("research", 150, 112), ("ux", 450, 76), ("build", 750, 104), ("gtm", 1050, 54)]
+
+
+def flow_art():
+    """Home, How we work: the header's motif, wide. Scattered signals (first insight) settle into one route through
+    Discovery, Design, Build and Launch, each stop with its icon, and a dot travels it. The four stops sit over the
+    centres of the four columns below (viewBox 1200 wide, four 300-wide columns), so the text lines up under them."""
+    out = ['<g class="noise">']
+    noise = [(18, 34), (62, 18), (40, 86), (96, 52), (22, 140), (78, 122), (118, 20), (130, 160), (60, 170)]
+    links = [(0, 1), (1, 3), (0, 2), (2, 3), (2, 5), (4, 5), (3, 6), (5, 7), (4, 8), (8, 7)]
+    for n, (a, b) in enumerate(links):
+        (x1, y1), (x2, y2) = noise[a], noise[b]
+        out.append(_line(x1, y1, x2, y2, 0.04 * n))
+    for n, (x, y) in enumerate(noise):
+        out.append(f'<circle class="node pop" style="--d:{0.15 + 0.04 * n:.2f}s" cx="{x}" cy="{y}" r="4"/>')
+    out.append("</g>")
+    # three of the signals feed the start of the route
+    for n, (a, b) in enumerate(((96, 52), (78, 122), (130, 160))):
+        out.append(_line(a, b, 150, 112, 0.5 + 0.08 * n, "draw feed"))
+    d = "M150 112 C 260 112, 330 76, 450 76 S 640 104, 750 104 S 930 54, 1050 54 L 1150 54"
+    out.append(f'<path class="route draw" style="--len:1100;--d:.7s" d="{d}"/>')
+    out.append('<path class="route-tip draw" style="--len:40;--d:2.1s" d="M1138 44 L1152 54 L1138 64"/>')
+    for i, (key, x, y) in enumerate(FLOW_STOPS):
+        last = i == len(FLOW_STOPS) - 1
+        if last:
+            out.append(f'<circle class="ring" cx="{x}" cy="{y}" r="30"/>')
+        out.append(f'<g class="pop" style="--d:{0.9 + 0.3 * i:.2f}s"><circle class="node stop{" hot-stop" if last else ""}" cx="{x}" cy="{y}" r="30"/>'
+                   f'<g transform="translate({x - 16} {y - 16}) scale(.667)" class="glyph">{ICON[key]}</g></g>')
+    out.append(f'<circle class="traveler" r="6" style="offset-path:path(\'{d}\')"/>')
+    return (f'<svg class="net art-flow" viewBox="0 0 1200 190" role="img" '
+            f'aria-label="Scattered signals settle into one path: Discovery, Design, Build, Launch">{"".join(out)}</svg>')

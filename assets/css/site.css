@@ -41,7 +41,7 @@
   --gutter: clamp(16px, 4vw, 40px);
   --radius: 16px;
   --pill: 999px;
-  --section: clamp(56px, 8vw, 96px);
+  --section: clamp(40px, 6vw, 72px);
   color-scheme: light;
 }
 
@@ -239,10 +239,10 @@ kbd { font: 600 .72rem var(--sans); border: 1px solid var(--line); border-bottom
 /* ---------- sections ---------- */
 section { padding: var(--section) 0; }
 .band { background: var(--band); }
-.section-head { max-width: 720px; margin-bottom: 40px; }
+.section-head { max-width: 720px; margin-bottom: 32px; }
 .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 .section-head p { font-size: 1.1rem; }
-:root[data-density="compact"] { --section: clamp(40px, 5vw, 64px); }
+:root[data-density="compact"] { --section: clamp(32px, 4vw, 52px); }
 
 /* the grey head band on inner pages, with an illustration on the right */
 .page-head { background: var(--band); padding: clamp(44px, 7vw, 80px) 0 clamp(36px, 5vw, 56px); border-bottom: 1px solid var(--line); }
@@ -549,14 +549,43 @@ a.card.principle:hover, a.card.principle:focus-visible { background: var(--card)
 @media (max-width: 900px) { .with-index { grid-template-columns: 1fr; } .side-index { display: none; } }
 
 /* process steps on a line */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; counter-reset: s; }
-.steps::before { content: ""; position: absolute; top: 23px; left: 24px; right: 24px; height: 2px; background: linear-gradient(90deg, var(--primary), var(--cyan)); opacity: .5; }
-.step { position: relative; }
-.step .pin { width: 48px; height: 48px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--navy); display: grid; place-items: center; font-weight: 900; color: var(--navy); margin-bottom: 18px; position: relative; z-index: 1; }
-.band .step .pin { background: var(--band); }
-.step:last-child .pin { background: var(--cyan); border-color: var(--cyan); color: #0a1526; }
-.step h3 { margin-bottom: .3em; }
-.step p { font-size: .96rem; margin: 0; }
+/* How we work (home): the route drawn over four columns; on phones a vertical timeline (flow_art in art.py) */
+.flow-art { color: var(--navy); margin: -8px 0 6px; }
+.flow-art svg { display: block; width: 100%; height: auto; }
+.net.art-flow { overflow: visible; }
+.net.art-flow path.route { fill: none; stroke: currentColor; stroke-width: 3.5; opacity: .9; }
+.net.art-flow path.route-tip { stroke: currentColor; stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.net.art-flow line.feed { stroke-dasharray: 3 5; opacity: .35; animation: none; }
+.net.art-flow circle.stop { stroke-width: 3; }
+.band .net.art-flow circle.stop { fill: var(--band); }
+.net.art-flow circle.stop.hot-stop { fill: var(--cyan); stroke: var(--cyan); }
+.net.art-flow circle.ring { animation-name: ring-soft; }
+@keyframes ring-soft { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }
+.net.art-flow .glyph * { stroke-width: 3.2; }
+.net.art-flow circle.hot-stop + .glyph * { stroke: #0a1526; }
+.net.art-flow circle.hot-stop + .glyph .dot { fill: #fff; }
+.net.art-flow circle.traveler { animation-duration: 7s; }
+.flow:not(.in) .net * { animation-play-state: paused; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+.step { position: relative; padding: 0 14px; text-align: center; }
+.step .pin { display: none; }
+.step-n { display: block; font: 700 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan-ink, var(--primary)); margin-bottom: 8px; }
+.step h3 { margin-bottom: .35em; }
+.step p { font-size: .95rem; margin: 0 auto; max-width: 30ch; }
+@media (max-width: 760px) {
+  .flow-art { display: none; }
+  .steps { grid-template-columns: 1fr; gap: 22px; padding-left: 0; }
+  .steps::before { content: ""; position: absolute; top: 26px; bottom: 26px; left: 25px; width: 2px; background: linear-gradient(180deg, var(--primary), var(--cyan)); opacity: .45; }
+  .step { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; text-align: left; padding: 0; }
+  .step .pin { display: grid; grid-row: 1 / span 3; width: 52px; height: 52px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--navy); place-items: center; position: relative; z-index: 1; }
+  .band .step .pin { background: var(--band); }
+  .step:last-child .pin { background: var(--cyan); border-color: var(--cyan); }
+  .step:last-child .pin .step-ico { color: #0a1526; }
+  .step:last-child .pin .step-ico .dot { fill: #fff; }
+  .step .step-ico { width: 30px; height: 30px; margin: 0; }
+  .step-n { margin: 4px 0 6px; }
+  .step p { max-width: none; margin: 0; }
+}
 @media (max-width: 820px) {
   .steps { grid-template-columns: 1fr 1fr; }
   .steps::before { display: none; }

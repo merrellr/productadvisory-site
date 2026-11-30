@@ -19,7 +19,7 @@ from html import escape
 from parts import *  # noqa
 from content import SERVICES, PACKAGES, LEVELS, DOMAINS, SERVICES_FAQ, CONTACT_COPY, CONTACT_HELP
 from legal import PRIVACY, TERMS
-from art import path_art, orbit, toolkit_open, toolkit_tool, toolkit_thumb, signal, conversation, insight_lens
+from art import path_art, flow_art, FLOW_STOPS, orbit, toolkit_open, toolkit_tool, toolkit_thumb, signal, conversation, insight_lens
 from insights import ARTICLES, CATEGORIES, category
 from books import pages as playbook
 
@@ -179,7 +179,9 @@ def home():
              ("Design", "UX/UI, workflow and integrations. Connecting the dots."),
              ("Build", "Develop possible solutions. Prototype, spike, build, iterate, test, validate."),
              ("Launch", "Go to market: sales, integration, education and communications.")]
-    steps_html = "".join(f'<div class="step reveal"><div class="pin">{n}</div><h3>{t}</h3><p>{d}</p></div>' for n, (t, d) in enumerate(steps, 1))
+    steps_html = "".join(
+        f'<div class="step"><div class="pin">{icon(FLOW_STOPS[n - 1][0], "ico step-ico")}</div><span class="step-n">Step {n}</span><h3>{t}</h3><p>{d}</p></div>'
+        for n, (t, d) in enumerate(steps, 1))
     jsonld = f'''<script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"ProfessionalService","@id":"{SITE}#org","name":"Product Advisory, LLC","alternateName":"Product Advisory","url":"{SITE}","logo":"{SITE}assets/img/favicon-192.png","image":"{SITE}assets/img/og.png","sameAs":["{LINKEDIN}"],"slogan":"Building Market Driven Products",
 "description":"Product management consulting for startups and enterprises: product strategy, lifecycle management, AI enablement, market research, agile transformation, team coaching, and custom skill assessments.",
@@ -257,7 +259,10 @@ def home():
 <section class="band" data-ask="How we work: Discovery, Design, Build, Launch" data-kind="Home" data-keywords="process approach method engagement phases">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">How we work</div><h2>Outside in, from first insight to launch</h2><p>We start in the market and with your end users, before a single roadmap decision gets made.</p></div>
-    <div class="steps">{steps_html}</div>
+    <div class="flow reveal">
+      <div class="flow-art">{flow_art()}</div>
+      <div class="steps">{steps_html}</div>
+    </div>
   </div>
 </section>
 
