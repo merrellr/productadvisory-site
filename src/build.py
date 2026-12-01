@@ -136,6 +136,30 @@ EXAMPLE_SCORES = [("Stakeholder Communication & Influence", 90, "Core"), ("Execu
                   ("AI Fluency (Organizational)", 38, "AI")]
 
 
+def disc_mock():
+    """Toolkits: a preview of the DISC Work Styles report (Learning's work-styles page): four soft squares on two
+    lines, pace and focus, with you as the coloured dot and teammates in grey."""
+    quads = [("D", "Dominance", "#d4552f", 26, 26), ("I", "Influence", "#e3a21a", 160, 26), ("S", "Steadiness", "#2e9a6a", 160, 160), ("C", "Conscientiousness", "#2f7fc4", 26, 160)]
+    sq = "".join(f'<rect x="{x}" y="{y}" width="134" height="134" rx="14" fill="{c}" fill-opacity=".13" stroke="{c}" stroke-opacity=".35"/>'
+                 f'<text x="{x + 67}" y="{y + 70}" text-anchor="middle" class="dm-l" fill="{c}">{l}</text>'
+                 f'<text x="{x + 67}" y="{y + 90}" text-anchor="middle" class="dm-n" fill="{c}">{n}</text>' for l, n, c, x, y in quads)
+    others = "".join(f'<circle cx="{x}" cy="{y}" r="5" class="dm-o"/>' for x, y in ((130, 60), (256, 58), (202, 204), (60, 202), (258, 272)))
+    svg = (f'<svg class="dm-map" viewBox="0 0 320 320" role="img" aria-label="Example: a work style of Influence with Dominance, placed on the pace and focus map, with four teammates">'
+           f'{sq}<path class="dm-ax" d="M26 160H294M160 26V294"/>'
+           f'<text class="dm-axl" x="160" y="16" text-anchor="middle">Faster pace</text><text class="dm-axl" x="160" y="312" text-anchor="middle">Measured pace</text>'
+           f'<text class="dm-axl" x="12" y="160" text-anchor="middle" transform="rotate(-90 12 160)">Task focus</text>'
+           f'<text class="dm-axl" x="308" y="160" text-anchor="middle" transform="rotate(90 308 160)">People focus</text>'
+           f'{others}<circle cx="186" cy="84" r="22" fill="#e3a21a" fill-opacity=".22"/><circle cx="186" cy="84" r="8" fill="#e3a21a" stroke="#fff" stroke-width="2.5"/></svg>')
+    return f'''<div class="cp-card dm-card reveal" role="figure" aria-label="Example DISC Work Styles result">
+  <div class="cp-head">
+    <div><span class="cp-pill">Example result</span><h3>Your work style: Influence with Dominance</h3></div>
+    <span class="cp-meta">24 situations · ~8 min</span>
+  </div>
+  {svg}
+  <p class="cp-key"><span><i class="cp-dot" style="background:#e3a21a"></i>You</span><span><i class="cp-dot dm-o-key"></i>Your teammates (team view)</span></p>
+</div>'''
+
+
 def mock():
     band = lambda v: "hi" if v >= 75 else "mid" if v >= 55 else "lo"
     rows = "".join(f'<li class="cp-row"><div class="cp-lbl"><span>{escape(l)}{' <i class="cp-ai">AI</i>' if c == "AI" else ""}</span><b>{v}%</b></div>'
@@ -609,6 +633,17 @@ def toolkits():
       </div>
       {mock()}
     </div>
+    <div class="showcase" style="margin-top:48px" id="work-styles">
+      {disc_mock()}
+      <div class="reveal" data-ask="DISC Work Styles: how you and your team like to work" data-kind="Learning" data-keywords="disc work styles personality dominance influence steadiness conscientiousness team behaviour communication">
+        <div class="eyebrow">Free work style check</div>
+        <h2 style="font-size:1.8rem">DISC Work Styles: how do you like to work?</h2>
+        <p>Fast or measured, focused on the task or on people. Pick how you would respond in 24 everyday product team situations, and see where you sit on those two lines, with a report on working at your best and working well with each of the other styles. Built for product teams, based on Marston’s DISC model.</p>
+        <ul class="check"><li>Your style and its blend, on one simple map</li><li>What energises you, what drains you, and what to watch for</li><li>How it shows up in standups, roadmap debates and with stakeholders</li></ul>
+        <div class="btn-row"><a class="btn" href="{ASSESS}work-styles?src=site-toolkits" {EXT}>Find your work style</a><a class="link-arrow" href="#grow">For teams</a></div>
+        <p class="muted" style="margin-top:16px;font-size:.92rem">It describes preferences, not ability, and it isn't for hiring decisions.</p>
+      </div>
+    </div>
     <div id="framework" style="margin-top:56px" data-ask="The training framework: seven domains, 28 competencies, four levels" data-kind="Learning" data-keywords="framework domains competencies levels skills ai core product management">
       <div class="section-head reveal"><div class="eyebrow">The framework behind the skill check</div><h2>Seven domains, 28 competencies, four levels</h2>
         <p>The skill check, the courses and the skills shape all use one framework: five core product management domains and two on AI, each with four competencies, each described at four levels.</p></div>
@@ -629,10 +664,10 @@ def toolkits():
         <div class="btn-row"><a class="btn sm" href="{ASSESS}request-info?src=site-learning&amp;who=org" {EXT}>Talk to us about team assessments</a><a class="btn sm ghost" href="{ASSESS}lms-dashboard?demo=1&amp;src=site-toolkits" {EXT}>See a live demo</a></div>
         <ul class="team-links"><li><a class="link-arrow" href="services.html#different">Why our learning is different</a></li><li><a class="link-arrow" href="{ASSESS}why" {EXT}>How Compass works</a></li><li><a class="link-arrow" href="{ASSESS}framework" {EXT}>The skill framework</a></li></ul></div>
     </div>
-    <div class="card reveal" style="margin-top:20px" data-ask="DISC Work Styles: how you and your team like to work" data-kind="Learning" data-keywords="disc work styles personality dominance influence steadiness conscientiousness team behaviour communication">
-      <div class="eyebrow">New in Learning</div><h3>DISC Work Styles</h3>
-      <p>How you like to work: fast or measured, focused on the task or on people. A free check of about eight minutes places you on those two lines, with a report on working at your best and working well with others. Built for product teams, based on Marston’s DISC model.</p>
-      <div class="btn-row"><a class="btn sm" href="{ASSESS}work-styles?src=site-toolkits" {EXT}>Find your work style</a></div></div>
+    <div class="card reveal" style="margin-top:20px" data-ask="DISC Work Styles for teams: team map and working with each person" data-kind="Learning" data-keywords="disc work styles team map balance working with sharing company teams">
+      <div class="eyebrow">DISC Work Styles for teams</div><h3>See how your team likes to work, together</h3>
+      <p>Everyone takes the free check, and your company decides how results are shared: not at all, by choice, within teams, or with everyone. With the team view you get a team map, the balance of styles and what the group might miss, and a short guide to working with each person. Only names and scores are shared, never anyone's answers.</p>
+      <div class="btn-row"><a class="btn sm" href="{ASSESS}request-info?src=site-workstyles&amp;who=org" {EXT}>Talk to us about the team view</a><a class="btn sm ghost" href="#work-styles">About the free check</a></div></div>
   </div>
 </section>
 {cta_band("Ready to see where you stand?", "Take the free skill check in about ten minutes, or talk to us about benchmarking your whole team.")}'''

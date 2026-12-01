@@ -361,7 +361,14 @@
   function initAsk() {
     var box = $("#ask");
     if (!box) return;
-    var form = $(".ask-form", box), input = $("input", form), out = $(".ask-out");
+    bindAsk(box, $(".ask-out"), box.parentNode);
+    var q = new URLSearchParams(location.search).get("ask");
+    if (q) { box._run(q); setTimeout(function () { box.scrollIntoView({ block: "center" }); }, 50); }
+  }
+  /* One Ask Compass box: its form, where answers go, and the "Try:" suggestions (inside suggestRoot). Used by the
+     home page's Ask Compass section and by the Compass panel in the corner of every other page. */
+  function bindAsk(box, out, suggestRoot) {
+    var form = $(".ask-form", box), input = $("input", form);
     var seq = 0;
     function run(q) {
       q = q.trim();
@@ -416,12 +423,55 @@
       });
     }
     form.addEventListener("submit", function (e) { e.preventDefault(); run(input.value); });
-    // the "Try:" suggestions sit next to #ask, not inside it
-    $$(".ask-suggest button", box.parentNode).forEach(function (b) { b.addEventListener("click", function () { run(b.textContent); }); });
+    // the "Try:" suggestions sit next to the box, not inside it
+    $$(".ask-suggest button", suggestRoot).forEach(function (b) { b.addEventListener("click", function () { run(b.textContent); }); });
     input.addEventListener("focus", function () { buildIndex(); }, { once: true });
-    var q = new URLSearchParams(location.search).get("ask");
-    if (q) { run(q); setTimeout(function () { box.scrollIntoView({ block: "center" }); }, 50); }
     box._run = run;
+  }
+
+  /* ---------- Compass in the corner of every page ----------
+     A button bottom right opens a small panel with the same Ask Compass as the home page: it answers from this
+     site's pages and links to them. Articles and the book have their own Compass (compass-www.js, Learning's
+     assistant, which can read the page), so this one stays off there. Esc or the × closes it, and focus goes back
+     to the button. */
+  var cw = null;
+  function initCompassCorner() {
+    if ($(".post-body") || document.documentElement.getAttribute("data-no-compass") !== null) return;
+    var fab = document.createElement("button");
+    fab.type = "button"; fab.className = "pa-compass-fab"; fab.id = "cwFab";
+    fab.setAttribute("aria-label", "Ask Compass"); fab.setAttribute("data-tip", "Ask Compass");
+    fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "cwPanel");
+    fab.innerHTML = CMARK.replace('class="cmark"', 'class="cmark cw-mark"');
+    var panel = document.createElement("div");
+    panel.className = "cw-panel"; panel.id = "cwPanel"; panel.hidden = true;
+    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Ask Compass");
+    panel.innerHTML = '<div class="cw-head"><span class="cw-title">' + CMARK + '<b>Compass</b></span>' +
+      '<button type="button" class="cw-x" aria-label="Close Compass">&times;</button></div>' +
+      '<p class="cw-intro">Ask about our services, tools or articles. Compass answers from this site and links to where the answer came from.</p>' +
+      '<div class="ask cw-ask"><form class="ask-form" role="search"><label class="hp" for="cw-input">Ask Compass</label>' +
+      '<input id="cw-input" type="search" placeholder="What are you working on?" autocomplete="off"><button class="btn sm" type="submit">Ask</button></form></div>' +
+      '<div class="ask-suggest cw-suggest"><span>Try:</span><button type="button">How do you help with AI adoption?</button><button type="button">What is a Fractional CPO?</button><button type="button">Do you have free templates?</button></div>' +
+      '<div class="ask-out cw-out" aria-live="polite"></div>';
+    document.body.appendChild(panel);
+    document.body.appendChild(fab);
+    document.documentElement.classList.add("has-compass-corner");
+    var box = $(".cw-ask", panel);
+    bindAsk(box, $(".cw-out", panel), panel);
+    function show(on, q) {
+      panel.hidden = !on;
+      fab.setAttribute("aria-expanded", on ? "true" : "false");
+      document.documentElement.classList.toggle("cw-open", on);
+      if (on) {
+        buildIndex();
+        if (q) box._run(q);
+        setTimeout(function () { $("input", box).focus(); }, 30);
+        track("compass_corner_open", { page: currentPage() });
+      } else fab.focus();
+    }
+    fab.addEventListener("click", function () { show(panel.hidden); });
+    $(".cw-x", panel).addEventListener("click", function () { show(false); });
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); show(false); } });
+    cw = { open: function (q) { show(true, q); } };
   }
   function askLink(q) { var u = new URL("./", location.href); u.searchParams.set("ask", q); return u.toString(); }
   /* Citations like [2] or [1, 3] become links to the matching source. */
@@ -446,6 +496,8 @@
     if (box && box._run) {
       box.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
       if (q) box._run(q); else setTimeout(function () { $("input", box).focus(); }, 300);
+    } else if (cw) {
+      cw.open(q);
     } else {
       location.href = "/?ask=" + encodeURIComponent(q || "");
     }
@@ -2305,6 +2357,7 @@
     initServiceMore();
     initServiceList();
     initAsk();
+    initCompassCorner();
     initPrefs();
     initSharedBar();
     initProblems();

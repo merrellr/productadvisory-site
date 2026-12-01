@@ -623,6 +623,15 @@ a.card.principle:hover, a.card.principle:focus-visible { background: var(--card)
 .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 @media (max-width: 880px) { .showcase { grid-template-columns: 1fr; } }
 /* The example competency profile (build.py mock()): one card, seven bars */
+/* the DISC Work Styles preview on Toolkits (build.py disc_mock) */
+.dm-card .dm-map { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto 6px; overflow: visible; }
+.dm-map .dm-l { font: 800 34px/1 var(--sans); opacity: .32; }
+.dm-map .dm-n { font: 700 11px/1 var(--sans); opacity: .55; }
+.dm-map .dm-ax { stroke: var(--muted); stroke-width: 1.2; opacity: .45; fill: none; }
+.dm-map .dm-axl { font: 600 10.5px/1 var(--sans); fill: var(--muted); }
+.dm-map .dm-o { fill: var(--muted); opacity: .55; }
+.dm-o-key { background: var(--muted); opacity: .55; }
+@media (max-width: 880px) { #work-styles .dm-card { order: 2; } }
 .cp-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 24px; }
 .cp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
 .cp-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--pill); background: color-mix(in srgb, var(--cyan) 14%, transparent); color: var(--cyan-ink); font-size: .76rem; font-weight: 700; }
@@ -2387,6 +2396,30 @@ body:has(.listen-mini:not([hidden])) .pa-notes-panel:not(.from-rail) { bottom: 1
 .pa-compass-fab:hover { transform: translateY(-1px); border-color: var(--primary); box-shadow: 0 14px 30px rgba(15, 23, 42, .3); }
 .pa-compass-fab:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 html.cp-open .pa-compass-fab { display: none; }
+/* the corner panel on pages other than articles (site.js initCompassCorner) */
+.pa-compass-fab .cmark { display: grid; place-items: center; }
+.pa-compass-fab .cmark svg { width: 28px; height: 28px; margin: 0; }
+.cw-panel { position: fixed; right: 18px; bottom: 86px; z-index: 58; width: min(420px, calc(100vw - 36px)); max-height: min(640px, calc(100vh - 120px)); display: flex; flex-direction: column;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 60px rgba(15, 23, 42, .28); padding: 16px 16px 14px; }
+.cw-panel[hidden] { display: none; }
+.cw-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cw-title { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-size: 1.05rem; }
+.cw-title .cmark svg { width: 22px; height: 22px; display: block; }
+.cw-x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.cw-x:hover { background: var(--band); color: var(--ink); }
+.cw-x:focus-visible { outline: 3px solid var(--cyan); outline-offset: 1px; }
+.cw-intro { font-size: .9rem; margin: 0 0 12px; color: var(--muted); }
+.cw-panel .ask { box-shadow: none; border-radius: 14px; padding: 4px; max-width: none; }
+.cw-panel .ask-form input { font-size: 1rem; padding: 10px 4px; }
+.cw-panel .ask-form .btn { padding: 8px 16px; }
+.cw-panel .ask-suggest { margin-top: 10px; font-size: .85rem; }
+.cw-panel .ask-suggest button { font-size: .82rem; padding: 5px 10px; }
+.cw-panel .ask-out { margin-top: 12px; max-width: none; max-height: none; flex: 1 1 auto; min-height: 0; overflow: auto; box-shadow: none; padding: 12px; border-radius: 14px; }
+html.cw-open .pa-compass-fab { border-color: var(--primary); }
+@media (max-width: 760px) {
+  .cw-panel { right: 8px; left: 8px; bottom: 74px; width: auto; max-height: calc(100vh - 100px); border-radius: 18px; }
+}
+@media print { .cw-panel { display: none !important; } }
 @media (max-width: 760px) { .pa-compass-fab { right: 12px; bottom: 12px; width: 52px; height: 52px; } }
 @media print { .pa-compass-fab { display: none; } }
 @media (prefers-reduced-motion: reduce) { .pa-compass-fab:hover { transform: none; } }
