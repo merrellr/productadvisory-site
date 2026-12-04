@@ -7,7 +7,7 @@
   <language>en-us</language>
   <copyright>© Product Advisory, LLC</copyright>
   <description>Every Product+ article from Product Advisory, read aloud. Product strategy, pricing, AI agents and AI enablement for product managers and the leaders who work with them.</description>
-  <lastBuildDate>Tue, 10 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
   <itunes:author>Product Advisory</itunes:author>
   <itunes:summary>Every Product+ article from Product Advisory, read aloud. Product strategy, pricing, AI agents and AI enablement for product managers and the leaders who work with them.</itunes:summary>
   <itunes:type>episodic</itunes:type>
@@ -18,6 +18,18 @@
   <itunes:category text="Technology"/>
   <itunes:explicit>false</itunes:explicit>
   <podcast:locked>no</podcast:locked>
+  <item>
+    <title>The Invite Button</title>
+    <description>How Figma and Slack spread through companies until the company pays, and what it teaches product managers about growth. Read the article, with its charts: https://www.productadvisory.co/insights/invite-button</description>
+    <link>https://www.productadvisory.co/insights/invite-button</link>
+    <guid isPermaLink="false">productadvisory-audio-invite-button</guid>
+    <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+    <enclosure url="https://www.productadvisory.co/assets/audio/invite-button.mp3" length="12672206" type="audio/mpeg"/>
+    <itunes:duration>792</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://www.productadvisory.co/assets/audio/podcast-cover.jpg"/>
+  </item>
   <item>
     <title>The Five Second Test</title>
     <description>How to review your pricing page the way your customers actually read it. Read the article, with its charts: https://www.productadvisory.co/insights/five-second-test</description>

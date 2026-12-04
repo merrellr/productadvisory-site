@@ -1,0 +1,302 @@
+[
+[
+0.0,
+1.28,
+"The Invite Button."
+],
+[
+1.43,
+9.11,
+"How Figma and Slack spread through companies until the company pays, and what it teaches product managers about growth."
+],
+[
+9.26,
+10.97,
+"From Product Advisory."
+],
+[
+11.72,
+15.39,
+"The best salesperson you have is the colleague who sends the link."
+],
+[
+15.89,
+20.22,
+"Jordan had never bought Figma. Nobody at Cadence had, at first."
+],
+[
+20.72,
+54.23,
+"Two years earlier, one of the designers had started using the free version for a side project. Then she shared a file with Jordan to get feedback on a new booking screen. Jordan left a few comments, then shared the file with two engineers so they could see the spacing. The engineers started pulling measurements straight from it. A month later, the marketing team was using it for website mockups. By the time finance noticed the invoice, Figma was part of how Cadence built everything, and nobody would have dreamed of canceling it."
+],
+[
+54.73,
+69.45,
+"No one from Figma had ever called anyone at Cadence. There was no demo, no procurement process, no sales cycle. The product had simply spread, one link at a time, until paying for it was the obvious thing to do."
+],
+[
+69.95,
+83.66,
+"Meanwhile, Cadence's own growth came almost entirely from its sales team calling clinic office managers one at a time. It worked, but it was slow and expensive, and every new clinic started from zero."
+],
+[
+84.16,
+89.05,
+"Jordan started wondering what it would take for Cadence to spread the way Figma had."
+],
+[
+90.05,
+92.76,
+"The free tier is a front door, not a gift."
+],
+[
+93.46,
+110.97,
+"When Slack filed to go public in 2019, its numbers laid out the model clearly. More than 600,000 organizations were using Slack. Of those, more than 500,000 were on the free plan. About 88,000 were paying customers."
+],
+[
+111.47,
+118.64,
+"At first glance, that looks like a company giving most of its product away. But look at where the revenue came from."
+],
+[
+119.49,
+132.63,
+"Just 575 customers paid Slack more than $100,000 a year, less than one percent of its paying customers. Together they produced about 40 percent of Slack's revenue."
+],
+[
+133.13,
+152.12,
+"That's the shape of product led growth. A huge free base at the bottom. A smaller layer of teams paying modest amounts. And at the top, a small number of large organizations that arrived through the same front door as everyone else, and then spread Slack to thousands of employees."
+],
+[
+152.62,
+170.09,
+"The free plan wasn't charity. It was the cheapest sales channel ever built. Every free team was a trial that ran itself, and every one of those 575 big customers probably started as a handful of people who just wanted a better way to talk to each other."
+],
+[
+171.09,
+173.22,
+"Most of the users aren't the buyer."
+],
+[
+173.92,
+195.81,
+"Figma started as a tool for designers. But when it filed to go public in 2025, it reported more than 13 million monthly active users, and two thirds of them weren't designers at all. They were developers, product managers, researchers, marketers, and writers, people like Jordan who had been pulled in by a shared link."
+],
+[
+196.66,
+214.71,
+"This is the engine that makes the model work. A designer adopts Figma. The designer's work has to be reviewed, built, and marketed by other people. Each of those people needs to see the file, and every time they do, Figma gains a new user without spending a dollar to find them."
+],
+[
+215.21,
+236.73,
+"Collaboration products have a natural advantage here, because using the product means inviting other people into it. But the principle is broader. The product spreads when the value of using it goes up as more of your colleagues use it too. A document nobody else can see is a tool. A document everyone works in together is a habit."
+],
+[
+237.73,
+240.36,
+"Charge for creating, not for looking."
+],
+[
+241.06,
+254.8,
+"If most of your users aren't the buyer, how you price them matters enormously. Charge everyone who opens a file, and the spread stops at the first invitation. Charge no one, and you never capture the value."
+],
+[
+255.3,
+260.1,
+"Figma's answer is to price by what people do, not by whether they show up."
+],
+[
+260.95,
+284.5,
+"Viewing a file is free. A Collab seat for commenting, whiteboards, and presentations costs as little as $3 a month. A Dev seat for developers who need to inspect designs as code costs $12 on the Professional plan. A Full seat for people who design costs $16 on Professional and rises to $90 on Enterprise."
+],
+[
+285.0,
+310.22,
+"The structure lets the product spread for free and charges more as people get more serious. The stakeholder who glances at a design once a week never becomes a reason to slow down an invitation. The developer who lives in the file every day pays a fair amount for it. And the company that standardizes on Figma for hundreds of designers pays enterprise prices for enterprise controls."
+],
+[
+310.72,
+332.33,
+"It works on the way up, too. As a company grows its use of Figma, some viewers become collaborators, some collaborators become developers or designers, and each change moves them up a price step. In its most recent quarter, Figma said roughly two thirds of its larger customers had added full seats since their previous renewal."
+],
+[
+333.33,
+335.91,
+"Net dollar retention is the scoreboard."
+],
+[
+336.61,
+352.01,
+"Product led companies obsess over one metric more than any other: net dollar retention. It measures how much revenue a group of customers produces this year compared with last year, including everyone who expanded, shrank, or left."
+],
+[
+352.51,
+376.7,
+"A rate of 100 percent means customers, on balance, spend exactly what they did a year ago. Anything above that means existing customers are growing on their own. In the second quarter of 2026, Figma's rate was 136 percent for customers paying more than $10,000 a year. When Slack went public, its rate was 143 percent."
+],
+[
+377.55,
+404.2,
+"The compounding is what makes these numbers so powerful. At 136 percent, $100 of revenue from this year's customers becomes about $136 next year, $185 the year after, and about $252 in year three, without signing a single new customer. At a flat 100 percent, the same $100 stays $100."
+],
+[
+404.7,
+415.79,
+"This is why product led companies can afford to give so much away at the bottom of the pyramid. They aren't counting on the first sale. They're counting on the spread that follows it."
+],
+[
+416.79,
+419.27,
+"Product led, but not product only."
+],
+[
+419.97,
+438.48,
+"There's a myth that product led companies don't need salespeople. Slack's own filing says otherwise. Starting in 2016, it added a direct sales force and customer success teams to help organizations that were already using Slack expand across their entire company."
+],
+[
+438.98,
+462.75,
+"That's the real pattern. The product brings teams in the door for free and builds the habit. Sales steps in when a company is already using the product widely and needs security reviews, admin controls, contracts, and help rolling it out to everyone. Figma works the same way. The product creates the demand. Sales helps the largest customers consolidate it."
+],
+[
+463.25,
+479.97,
+"The difference from a traditional sales model is where the conversation starts. A salesperson at a product led company rarely has to convince a company to try something new. They're helping a company pay properly for something its employees already rely on."
+],
+[
+480.97,
+482.45,
+"What Jordan changed."
+],
+[
+483.15,
+508.72,
+"Jordan mapped every person who touched Cadence at a typical clinic. The office manager bought it and the front desk used it every day. But the doctors checked their schedules in it constantly, and couldn't log in themselves without a paid seat. Patients booked appointments through it. And every week, Cadence clinics sent hundreds of referrals to specialists who had never heard of Cadence and received those referrals by fax."
+],
+[
+509.22,
+515.37,
+"There were already more people touching Cadence than paying for it. The product just wasn't letting them in."
+],
+[
+516.22,
+536.78,
+"First, she made viewing free. Every plan now included unlimited free viewer accounts, so providers, nurses, and billing staff could see schedules without anyone paying for a seat. Only people who created and changed appointments needed a paid seat, the same way Figma charges for creating rather than looking."
+],
+[
+537.28,
+561.73,
+"Second, she built a free Referral Inbox. When a Cadence clinic sent a referral, the receiving specialist got a secure link instead of a fax. They could accept the referral, pick an appointment slot, and send a confirmation back, all without a paid account. After receiving enough referrals, many specialists started asking the obvious question: could they use Cadence for their own scheduling?"
+],
+[
+562.23,
+579.68,
+"Third, she made inviting effortless. Adding a colleague took one click from inside the schedule, and every invitation arrived with the context of the appointment or referral that triggered it, so the new user landed somewhere useful instead of on a blank login screen."
+],
+[
+580.18,
+600.47,
+"And she kept the sales team, but pointed it somewhere new. Instead of cold calling clinics, reps now reached out to practices that were already receiving referrals through the inbox or had several free viewers active, the Cadence version of Slack's sales team helping organizations that already used the product."
+],
+[
+600.97,
+629.3,
+"After two quarters, about a fifth of new paying clinics came through the Referral Inbox, and those clinics signed in roughly half the time of a traditional sales deal. Net dollar retention rose from about 104 percent to about 118 percent as clinics added paid seats for the viewers who wanted to do more. It wasn't Figma's 136 percent. But for the first time, Cadence was growing even on days when nobody picked up a phone."
+],
+[
+630.3,
+631.75,
+"Borrowing the playbook."
+],
+[
+632.45,
+646.36,
+"Product led growth isn't a pricing tactic or a free trial. It's a decision to let the product do the work of finding, convincing, and expanding customers, and to design everything around making that possible."
+],
+[
+646.86,
+653.58,
+"For product managers, a few principles carry over from design and chat tools to almost any business."
+],
+[
+654.08,
+663.94,
+"Map everyone who touches the product, not just who buys it. The people around your buyer are your next users. Find them before you set a single price."
+],
+[
+664.09,
+672.88,
+"Make the free tier a front door. Give away enough that people build a real habit, and make sure the path to paying is obvious once they do."
+],
+[
+673.03,
+684.2,
+"Charge for creating, not for looking. Keep the people who view, comment, or receive work free, so invitations never stall. Charge as usage becomes serious."
+],
+[
+684.35,
+693.85,
+"Build the invite into the work. The best invitations happen because someone needs a colleague to see something, not because a banner asked them to."
+],
+[
+694.0,
+700.74,
+"Watch net dollar retention. If existing customers aren't growing on their own, the spread isn't working yet."
+],
+[
+700.89,
+709.66,
+"Point sales at the spread. Let the product create demand and let salespeople help the customers who already rely on you pay properly."
+],
+[
+710.16,
+722.85,
+"Jordan still thinks about the day a designer shared a Figma file with her. She didn't know it at the time, but she was the product's best salesperson. Now she's building Cadence so its customers can be too."
+],
+[
+723.35,
+727.02,
+"The best salesperson you have is the colleague who sends the link."
+],
+[
+728.02,
+728.98,
+"Sources."
+],
+[
+729.68,
+739.6,
+"Figma second quarter 2026 financial results and earnings call highlights, including seat expansion at renewal, via Yahoo Finance."
+],
+[
+739.75,
+753.02,
+"Figma registration statement filed with the SEC in 2025, including monthly users and the share who are not designers, with the developer share of users via Mostly Metrics."
+],
+[
+753.17,
+758.52,
+"Figma seat prices by plan, via CostBench, checked August 2026."
+],
+[
+758.67,
+770.24,
+"Slack registration statement filed with the SEC in 2019, including organizations, paid customers, large customers, and net dollar retention."
+],
+[
+770.74,
+781.98,
+"Compounding figures are calculated for illustration and assume the retention rate holds steady. Jordan and Cadence are fictional, and the Cadence figures are illustrative."
+],
+[
+783.08,
+791.78,
+"This was The Invite Button, from Product Advisory. Read it, with its charts, at productadvisory.co/insights."
+]
+]

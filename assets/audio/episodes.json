@@ -2,6 +2,58 @@
  "title": "Product+ Audio",
  "episodes": [
   {
+   "slug": "invite-button",
+   "title": "The Invite Button",
+   "dek": "How Figma and Slack spread through companies until the company pays, and what it teaches product managers about growth.",
+   "topic": "Business models",
+   "date": "2026-12-04",
+   "duration": 791.9,
+   "audio": "https://www.productadvisory.co/assets/audio/invite-button.mp3",
+   "chapters": [
+    [
+     0.0,
+     "Introduction"
+    ],
+    [
+     90.05,
+     "The free tier is a front door, not a gift"
+    ],
+    [
+     171.09,
+     "Most of the users aren't the buyer"
+    ],
+    [
+     237.73,
+     "Charge for creating, not for looking"
+    ],
+    [
+     333.33,
+     "Net dollar retention is the scoreboard"
+    ],
+    [
+     416.79,
+     "Product led, but not product only"
+    ],
+    [
+     480.97,
+     "What Jordan changed"
+    ],
+    [
+     630.3,
+     "Borrowing the playbook"
+    ],
+    [
+     728.02,
+     "Sources"
+    ]
+   ],
+   "areas": [
+    "strategy"
+   ],
+   "youtube": "",
+   "thumb": ""
+  },
+  {
    "slug": "five-second-test",
    "title": "The Five Second Test",
    "dek": "How to review your pricing page the way your customers actually read it.",
