@@ -31,6 +31,18 @@
     <itunes:image href="https://www.productadvisory.co/assets/audio/podcast-cover.jpg"/>
   </item>
   <item>
+    <title>Five Pricing Moves Worth Stealing</title>
+    <description>A look back at the first quarter of Product+, and the one question to ask before the new year. Read the article, with its charts: https://www.productadvisory.co/insights/five-pricing-moves</description>
+    <link>https://www.productadvisory.co/insights/five-pricing-moves</link>
+    <guid isPermaLink="false">productadvisory-audio-five-pricing-moves</guid>
+    <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+    <enclosure url="https://www.productadvisory.co/assets/audio/five-pricing-moves.mp3" length="14168934" type="audio/mpeg"/>
+    <itunes:duration>886</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://www.productadvisory.co/assets/audio/podcast-cover.jpg"/>
+  </item>
+  <item>
     <title>The $49 Goodbye</title>
     <description>How to retire a plan without losing the customers on it. Read the article, with its charts: https://www.productadvisory.co/insights/49-goodbye</description>
     <link>https://www.productadvisory.co/insights/49-goodbye</link>
