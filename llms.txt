@@ -24,6 +24,7 @@
 
 ## Insights (Product+ articles)
 - [Insights](https://www.productadvisory.co/insights): articles from the Product+ Newsletter on product strategy, AI agents and AI enablement.
+- [Five Pricing Moves Worth Stealing](https://www.productadvisory.co/insights/five-pricing-moves): A look back at the first quarter of Product+, and the one question to ask before the new year.
 - [The $0.99 Resolution](https://www.productadvisory.co/insights/099-resolution): How to price an AI feature, and how each choice breaks.
 - [The $49 Goodbye](https://www.productadvisory.co/insights/49-goodbye): How to retire a plan without losing the customers on it.
 - [The Invite Button](https://www.productadvisory.co/insights/invite-button): How Figma and Slack spread through companies until the company pays, and what it teaches product managers about growth.

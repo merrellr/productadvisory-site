@@ -1675,7 +1675,7 @@ def subscribe_form(where, heading="Get new articles by email"):
 
 # The Watch view's rows: videos grouped by subject, in this order.
 VIDEO_ROWS = [
-    ("Pricing and business models", ["099-resolution", "49-goodbye", "invite-button", "five-second-test", "367-listener", "100-staircase", "150-hot-dog"]),
+    ("Pricing and business models", ["five-pricing-moves", "099-resolution", "49-goodbye", "invite-button", "five-second-test", "367-listener", "100-staircase", "150-hot-dog"]),
     ("AI agents for product teams", ["day-in-the-life", "product-focused-ai-agents", "squad-of-agents", "discovery-with-ai-agents", "pm-copilots", "roadmaps-to-rituals"]),
     ("Bringing AI to your organization", ["stop-enabling-individuals", "ai-is-a-practice", "ai-accessibility", "beyond-automation"]),
     ("Product strategy", ["rice-vs-weighted-scoring", "feature-fallacy", "healthcare-saas-pitfalls"]),
@@ -1792,7 +1792,7 @@ LEARNING_AREAS = {
     "squad-of-agents": ["aiIndividual", "aiOrg"], "discovery-with-ai-agents": ["discovery", "aiIndividual"],
     "healthcare-saas-pitfalls": ["discovery", "execution"], "ai-is-a-practice": ["aiOrg"], "pm-copilots": ["aiOrg"],
     "roadmaps-to-rituals": ["execution", "aiIndividual"], "beyond-automation": ["discovery", "stakeholder"],
-    "099-resolution": ["strategy"], "49-goodbye": ["strategy"], "invite-button": ["strategy"], "five-second-test": ["strategy"], "367-listener": ["strategy"], "100-staircase": ["strategy"], "150-hot-dog": ["strategy"],
+    "five-pricing-moves": ["strategy"], "099-resolution": ["strategy"], "49-goodbye": ["strategy"], "invite-button": ["strategy"], "five-second-test": ["strategy"], "367-listener": ["strategy"], "100-staircase": ["strategy"], "150-hot-dog": ["strategy"],
 }
 
 
