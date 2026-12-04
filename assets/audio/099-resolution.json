@@ -1,0 +1,48 @@
+{
+ "duration": 811.1,
+ "bytes": 12978579,
+ "hash": "2fd85eb4f0fe8fd2",
+ "voice": "am_michael",
+ "chapters": [
+  [
+   0.0,
+   "Introduction"
+  ],
+  [
+   83.14,
+   "Four ways to price AI"
+  ],
+  [
+   122.64,
+   "Option one: include it and raise the price"
+  ],
+  [
+   206.32,
+   "Option two: charge per seat"
+  ],
+  [
+   288.98,
+   "Option three: charge for usage"
+  ],
+  [
+   404.77,
+   "Option four: charge for results"
+  ],
+  [
+   510.4,
+   "Most companies are landing on a mix"
+  ],
+  [
+   550.74,
+   "What Jordan chose"
+  ],
+  [
+   656.91,
+   "Borrowing the playbook"
+  ],
+  [
+   749.42,
+   "Sources"
+  ]
+ ]
+}

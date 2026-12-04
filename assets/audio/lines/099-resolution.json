@@ -1,0 +1,297 @@
+[
+[
+0.0,
+2.77,
+"The $0.99 Resolution."
+],
+[
+2.92,
+6.7,
+"How to price an AI feature, and how each choice breaks."
+],
+[
+6.85,
+8.56,
+"From Product Advisory."
+],
+[
+9.31,
+14.79,
+"Price AI by the value it creates, and plan for how hard that value is to count."
+],
+[
+15.29,
+19.51,
+"The meeting was supposed to take thirty minutes. It was going on ninety."
+],
+[
+20.01,
+39.08,
+"Cadence was six weeks from launching Assist, an AI scheduling assistant that answered patient texts, rebooked cancellations, and filled open slots from the waitlist without anyone at the front desk lifting a finger. The early pilots were remarkable. Nobody disputed that the product worked."
+],
+[
+39.58,
+42.78,
+"What nobody could agree on was how to charge for it."
+],
+[
+43.28,
+67.24,
+"The CFO wanted to charge for usage, because every message Assist sent cost Cadence money in AI processing and carrier fees. The head of sales wanted it included in every plan, because anything with a meter attached would slow down deals. And the CEO had just read about a company charging for results, and wanted to bill clinics for every appointment Assist filled."
+],
+[
+67.74,
+82.14,
+"All three had a point. Jordan asked for a week to study how the companies furthest ahead were handling the same question. What she found was that almost every model had been tried, and almost every model had broken somewhere."
+],
+[
+83.14,
+85.06,
+"Four ways to price AI."
+],
+[
+85.76,
+103.26,
+"Strip away the details and there are four basic ways to charge for an AI feature. You can include it in the plan you already sell. You can charge a fee for each person who uses it. You can charge for how much it's used. Or you can charge for the results it delivers."
+],
+[
+104.11,
+121.64,
+"Each one makes a trade. The models that are easiest for customers to budget for track value the least. The models that track value most closely are the hardest to predict. There's no corner of the map that gets both, which is why so many companies are still moving around it."
+],
+[
+122.64,
+125.63,
+"Option one: include it and raise the price."
+],
+[
+126.33,
+150.39,
+"In January 2025, Google stopped selling Gemini for Workspace as a separate add on. Business customers had been paying $20 per user per month for Gemini on top of $12 for the Business Standard plan, a combined $32. Google folded the AI features into the plan itself and raised Business Standard to $14."
+],
+[
+151.24,
+160.88,
+"For customers who had been paying for the add on, the price dropped sharply. For everyone else, it went up by $2 whether they wanted AI or not."
+],
+[
+161.38,
+181.29,
+"Bundling has real advantages. There's no separate purchase decision, no meter, and no friction to adoption. Every customer gets the feature, and the price increase is framed around added value rather than a bare hike, which, as we saw in December, is how customers prefer to hear about a change."
+],
+[
+181.79,
+205.32,
+"But bundling breaks in two places. Customers who never use the feature quietly subsidize the ones who use it constantly. And heavy users can cost far more to serve than they pay, because AI isn't free to run. A bundle works when costs are low and usage is fairly even. It strains when a small group of customers uses the feature far more than everyone else."
+],
+[
+206.32,
+208.37,
+"Option two: charge per seat."
+],
+[
+209.07,
+231.19,
+"Microsoft took the opposite approach when it launched Microsoft 365 Copilot for businesses: a separate license for each person who wants it, at $30 per user per month for enterprise customers on top of their existing plans. It was a familiar model, easy for procurement teams to understand and approve."
+],
+[
+231.69,
+259.32,
+"Over time, the edges of that price softened. Microsoft introduced Copilot Business for organizations with up to 300 users at $21 per user per month, with a promotional rate of $18 for much of 2026. It also began offering bundles that include Copilot, including a top tier enterprise suite at $99 per user that packages it with security and agent tools."
+],
+[
+259.82,
+287.98,
+"The per seat model breaks in a predictable way. AI value is rarely spread evenly across a team. A few people use it all day and get enormous value. Others try it once and forget. When every seat costs the same, buyers start licensing only the heaviest users, and the feature never reaches the people who might have discovered they needed it. A seat is a good proxy for value when everyone uses software the same way. AI usage is rarely like that."
+],
+[
+288.98,
+291.39,
+"Option three: charge for usage."
+],
+[
+292.09,
+298.64,
+"Salesforce's Agentforce is the clearest example of a company working through every option in public."
+],
+[
+299.14,
+335.61,
+"When Agentforce launched in October 2024, Salesforce charged $2 per conversation. In May 2025, it added Flex Credits, a pay per action model at $500 per 100,000 credits, where a standard action like updating a record costs 20 credits, or $0.10. Later that year it added per user licenses starting at $125 per user per month for teams that wanted unlimited internal use. And it now also offers pricing based on resolved cases."
+],
+[
+336.46,
+357.35,
+"Each new option answered a complaint about the last one. Per conversation pricing felt expensive for simple questions. Per action pricing was cheaper for short interactions but harder to forecast. Per user licenses gave procurement teams the predictable number they wanted. Today Salesforce offers all of them at once."
+],
+[
+357.85,
+364.46,
+"The choice between two of those options shows exactly why usage pricing is hard for customers."
+],
+[
+365.31,
+403.77,
+"At $0.10 per action, a conversation with five actions costs $0.50, a quarter of the $2 conversation rate. A conversation with thirty actions costs $3, more than the flat rate. The two meet at exactly 20 actions. To choose the cheaper model, a customer has to predict how many actions their conversations will take, and who decides what counts as an action. Usage pricing ties the bill to real work, but it hands the customer a forecasting problem, and customers facing an unpredictable bill often respond by using the product less."
+],
+[
+404.77,
+407.22,
+"Option four: charge for results."
+],
+[
+407.92,
+439.89,
+"Fin, the AI customer service agent built by the company formerly known as Intercom, has taken the boldest position. It charges $0.99 per outcome, most often a resolved customer conversation, billed once per conversation no matter how many messages it takes. Salesforce agreed to buy the company in a deal of about $3.6 billion that closed in September 2026, and the $0.99 price hasn't changed since."
+],
+[
+440.39,
+452.45,
+"Outcome pricing is the closest any model comes to charging for value. A customer pays only when the AI does the job it was bought to do. If it fails, they pay nothing."
+],
+[
+452.95,
+457.51,
+"But it has its own failure points, and both showed up in Jordan's research."
+],
+[
+458.36,
+484.15,
+"The first is that the bill grows as the product gets better. For a team handling 2,000 conversations a month, Fin costs about $400 if it resolves 20 percent of them and about $1,600 if it resolves 80 percent. That's exactly how outcome pricing should work, but it can still feel strange to a customer to see their bill rise because the vendor improved."
+],
+[
+484.65,
+509.4,
+"The second is the definition of an outcome. Fin counts a conversation as resolved when the customer doesn't ask for more help after its last answer. Some customers have complained that this charges them for conversations where the person simply went quiet. Every outcome model eventually lives or dies on how clearly the outcome is defined and how much the customer trusts the count."
+],
+[
+510.4,
+512.6,
+"Most companies are landing on a mix."
+],
+[
+513.3,
+534.95,
+"Looking across all four, Jordan noticed that the leaders weren't picking one model. They were combining them. Fin charges per outcome but sits alongside seat based plans for the human team. Salesforce offers usage, seats, and outcomes side by side. Microsoft sells seats, but bundles Copilot into its largest suites."
+],
+[
+535.45,
+549.74,
+"The pattern makes sense. A fixed component gives customers a predictable number to approve. A variable component keeps the price tied to the value customers actually get, and protects the vendor when usage runs high."
+],
+[
+550.74,
+552.15,
+"What Jordan chose."
+],
+[
+552.85,
+557.57,
+"Jordan came back to the meeting with a hybrid, and a reason for each part of it."
+],
+[
+558.42,
+582.84,
+"The base of Assist was included in every plan. Answering routine patient texts and sending smart reminders became part of the core product, the same way Google folded Gemini into Workspace. These were the features with the lowest cost to run and the broadest use, and including them meant every clinic would experience Assist from day one. The sales team got its frictionless launch."
+],
+[
+583.34,
+615.1,
+"The most valuable thing Assist did was fill appointment slots that would otherwise sit empty, and for that, Cadence charged per result: $2 for each open slot Assist filled from the waitlist. An empty slot could cost a clinic well over a hundred dollars in lost visits, so the fee was a small fraction of the value it captured. The CEO got outcome pricing on the part of the product where the outcome was easiest to define, because a filled appointment either happened or it didn't."
+],
+[
+615.6,
+637.36,
+"And the fee was capped. No clinic would pay more than $199 a month in fill fees, no matter how many slots Assist filled. The CFO got protection against runaway costs through allowances on the included messaging, and customers got the one thing usage pricing usually takes away: a bill they could predict."
+],
+[
+637.86,
+655.91,
+"A month after launch, most clinics had turned Assist on. The average clinic filled a few dozen slots, paid well under the cap, and recovered several thousand dollars in visits that would have been lost. The most common complaint was from office managers who wished it had launched sooner."
+],
+[
+656.91,
+658.36,
+"Borrowing the playbook."
+],
+[
+659.06,
+670.92,
+"There's no perfect way to price AI yet, and the companies furthest ahead are still changing their models every few months. But the tradeoffs are becoming clear enough to plan around."
+],
+[
+671.42,
+674.35,
+"For product managers, a few principles help."
+],
+[
+674.85,
+685.9,
+"Know what each model trades away. Bundles and seats are easy to budget but drift away from value. Usage and outcomes track value but make bills harder to predict."
+],
+[
+686.05,
+698.04,
+"Include what's cheap and universal. Features that every customer uses and that cost little to run belong in the plan. They drive adoption and make the product better for everyone."
+],
+[
+698.19,
+711.65,
+"Charge for results where the result is unambiguous. Outcome pricing works best when the outcome is easy to define and verify. If customers can argue about whether it happened, expect disputes."
+],
+[
+711.8,
+720.59,
+"Cap the variable part. A ceiling turns an unpredictable bill into one a customer can approve, without giving up the link to value."
+],
+[
+720.74,
+731.6,
+"Expect to change it. Even Salesforce has rebuilt its AI pricing several times in two years. Design your pricing so it can evolve without breaking trust."
+],
+[
+732.1,
+742.44,
+"Jordan pinned one sentence above her desk after the meeting, borrowed from her own notes: charge for the part of the work your customer would happily pay someone to do."
+],
+[
+742.94,
+748.42,
+"Price AI by the value it creates, and plan for how hard that value is to count."
+],
+[
+749.42,
+750.38,
+"Sources."
+],
+[
+751.08,
+759.64,
+"Google Workspace pricing change with Gemini included, January 2025, via TechCrunch and 9to5Google."
+],
+[
+759.79,
+769.88,
+"Microsoft 365 Copilot enterprise and business pricing in 2026, via Redress Compliance and Alphavima."
+],
+[
+770.03,
+777.99,
+"Salesforce Agentforce pricing history, via SaaStr, Salesforce Help, and Valintry360."
+],
+[
+778.14,
+788.89,
+"Fin pricing and the Salesforce acquisition, via Macha, checked September 2026, and aissist; resolution definition concerns via Aimdoc."
+],
+[
+789.39,
+799.25,
+"Crossover and outcome bill figures are calculated from published list prices. Jordan and Cadence are fictional, and the Cadence figures are illustrative."
+],
+[
+800.35,
+810.95,
+"This was The $0.99 Resolution, from Product Advisory. Read it, with its charts, at productadvisory.co/insights."
+]
+]

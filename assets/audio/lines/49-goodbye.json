@@ -1,0 +1,277 @@
+[
+[
+0.0,
+2.05,
+"The $49 Goodbye."
+],
+[
+2.2,
+5.87,
+"How to retire a plan without losing the customers on it."
+],
+[
+6.02,
+7.72,
+"From Product Advisory."
+],
+[
+8.47,
+12.74,
+"Customers forgive a price. They remember how you took something away."
+],
+[
+13.24,
+32.7,
+"Three months after Cadence launched its new pricing staircase, one thing from the old world was still hanging around. When Jordan's team retired the original $49 Starter plan, they had promised existing customers they could keep it for now. About 1,100 clinics took them up on it."
+],
+[
+33.2,
+52.31,
+"\"For now\" had turned into a problem. Engineering was maintaining two billing systems. Support was answering questions about features the old plan didn't include. And finance had done the math: moving those clinics to current pricing was worth several hundred thousand dollars a year."
+],
+[
+52.81,
+68.9,
+"Jordan wrote a first draft of the announcement email that afternoon. It was short, clear, and accurate. Your legacy plan is being discontinued. Your new price will be $59 a month. This change takes effect in 30 days."
+],
+[
+69.4,
+75.75,
+"She sent it to Maya, who ran customer success, for a quick review. Maya called her two minutes later."
+],
+[
+76.25,
+82.82,
+"\"Every word of this is true,\" Maya said. \"And about a fifth of these clinics will cancel the day they read it.\""
+],
+[
+83.82,
+86.11,
+"Taking something away feels different."
+],
+[
+86.81,
+108.67,
+"In the mid 1980s, economists Daniel Kahneman, Jack Knetsch, and Richard Thaler ran a series of telephone surveys asking ordinary people whether various business decisions were fair. The results became one of the most cited studies in behavioral economics, and they read like a manual for anyone about to change a price."
+],
+[
+109.52,
+134.95,
+"The pattern is striking. When a car dealer raised a popular model to $200 above list price, 71 percent of people called it unfair. When a dealer who had been selling at $200 below list simply went back to list price, only 42 percent did. Same car, same $200, very different reaction. One felt like a loss. The other felt like the end of a bonus."
+],
+[
+135.45,
+157.43,
+"Who the change hits matters just as much. Cutting the pay of a current employee because cheaper workers were available was judged unfair by 83 percent of respondents. Paying a new hire that same lower rate was judged unfair by only 27 percent. People feel that existing relationships come with an entitlement that new ones don't."
+],
+[
+157.93,
+191.93,
+"And the reason matters most of all. When a grocer raised lettuce prices to cover a higher wholesale cost, only 21 percent called it unfair. When a hardware store raised the price of snow shovels the morning after a blizzard, 82 percent did. And when a landlord raised the rent because he learned his tenant had just taken a job nearby and couldn't easily move, 91 percent called it unfair. Passing on a real cost feels fair. Taking advantage of someone's dependence feels like betrayal."
+],
+[
+192.43,
+214.83,
+"Jordan read the study twice. Her draft email did almost everything wrong. It framed the change as a price increase rather than the end of a discount. It hit existing customers who had trusted Cadence the longest. And it offered no reason at all, which left customers to assume the worst one: that Cadence was raising prices because it could."
+],
+[
+215.83,
+217.55,
+"The cost of getting it wrong."
+],
+[
+218.25,
+223.72,
+"The most famous example of a botched plan change happened at Netflix in 2011."
+],
+[
+224.22,
+256.55,
+"That summer, Netflix split its combined DVD and streaming plan into two separate subscriptions. For a customer who wanted both, the cheapest bill jumped from $9.99 a month to $15.98, an increase of about 60 percent, announced with little warning and less explanation. A few weeks later, Netflix announced it would move the DVD business to a separate website called Qwikster, which meant two accounts, two bills, and two queues."
+],
+[
+257.4,
+281.76,
+"The reaction was swift. Netflix lost about 800,000 US subscribers in the third quarter, falling from about 24.6 million to 23.8 million. Its stock fell nearly 80 percent in a few months. The company scrapped Qwikster within weeks, and CEO Reed Hastings later told analysts that the plan had become a symbol of Netflix not listening."
+],
+[
+282.26,
+301.12,
+"In hindsight, the new prices weren't the real mistake. Netflix's own letter to shareholders said the problem was how quickly it had moved, and that long time members felt shocked. The company had taken away something customers valued, all at once, without giving them a reason they could accept."
+],
+[
+302.12,
+303.85,
+"The cost of getting it right."
+],
+[
+304.55,
+309.26,
+"Twelve years later, Netflix retired a plan again, with far less drama."
+],
+[
+309.76,
+326.79,
+"Its Basic plan, the cheapest way to watch without ads, was closed to new members in July 2023. Existing Basic members could keep it. A year later, in July 2024, Netflix retired the plan for everyone who was still on it."
+],
+[
+327.64,
+353.15,
+"The approach was almost the mirror image of 2011. The change came in stages. Existing members got a long runway. And by the time Basic disappeared, there was a cheaper alternative waiting in the ad supported plan, so the most price sensitive members had somewhere affordable to land. Netflix had learned that the speed and the sequence of a change can matter more than the change itself."
+],
+[
+354.15,
+356.93,
+"The other option: never retire anything."
+],
+[
+357.63,
+379.15,
+"At the far end of the spectrum sits Basecamp, the project management company. Basecamp promises to support its products \"until the end of the internet.\" When a product moves into what it calls a legacy phase, existing customers can keep using it indefinitely, with security updates and support, even if no new features are added."
+],
+[
+379.65,
+403.99,
+"It sounds like a nostalgic gesture, but it's a business decision. The company has said its legacy products are no longer sold to new customers, yet together they still serve tens of thousands of customers and contribute millions of dollars a year. The original version of Basecamp, largely unchanged for more than a decade, remains a multimillion dollar business on its own."
+],
+[
+404.84,
+428.08,
+"Most companies won't go that far, and they shouldn't have to. Maintaining old plans forever has real costs, from duplicate billing logic to confused support teams. But Basecamp's promise is a useful reminder that retiring a plan is a choice, not an inevitability, and that the customers on an old plan are often among the most loyal you have."
+],
+[
+429.08,
+430.55,
+"What Jordan changed."
+],
+[
+431.25,
+437.9,
+"Jordan threw out the first draft and rebuilt the retirement around what the research said customers would accept."
+],
+[
+438.75,
+472.05,
+"First, she changed the frame. Instead of announcing a price increase, Cadence announced the end of a discount. Every legacy clinic would move to the current Starter plan, and for the first twelve months they would keep a loyalty discount that held their price at $49. After that, the discount would step down to the standard price. On paper, it collected a little less from each clinic over two years than her first draft. In practice, it was built to keep far more of them, and the message was completely different."
+],
+[
+472.55,
+493.33,
+"Second, she gave a real reason. The legacy plan had been built before Cadence added two way texting, online booking, and the waitlist, and the cost of sending reminder texts had risen since it launched. The email said so plainly and showed what clinics would gain by moving: features many of them had been asking for."
+],
+[
+493.83,
+507.74,
+"Third, she stretched the runway. Instead of 30 days, clinics got 120 days of notice before anything changed, and another twelve months before their price did. Nobody would be surprised by a bill."
+],
+[
+508.24,
+529.98,
+"Fourth, she offered a choice. Clinics could move to Starter with the loyalty discount, move up to Plus with the same discount applied, lock in an annual plan at the legacy rate for one more year, or switch to the free Solo plan if they truly only needed the basics. Every path was a real option, and none of them felt like a penalty."
+],
+[
+530.48,
+544.32,
+"Fifth, she made it personal for the customers who mattered most. Maya's team called the 150 largest legacy clinics before the email went out, so that none of them heard about the change from an automated message."
+],
+[
+544.82,
+564.98,
+"And last, she made leaving easy. The email included a link to export every schedule and patient record in one step. It seemed counterintuitive, but Maya was certain. A customer who knows they can leave easily is far less likely to feel trapped, and trapped customers are the ones who cancel in anger."
+],
+[
+565.83,
+588.23,
+"Six months later, about 5 percent of legacy clinics had canceled, compared with the 20 percent Maya had feared from the original draft. Most moved to Starter. A meaningful number moved up to Plus once they saw what it included. And several clinics wrote back to thank the team for the notice, which is not a reaction anyone expects to a pricing email."
+],
+[
+589.23,
+590.68,
+"Borrowing the playbook."
+],
+[
+591.38,
+605.31,
+"Retiring a plan is one of the riskiest moves in pricing, because it touches the customers who have trusted you the longest. The good news is that the research is unusually clear about what makes a change feel fair."
+],
+[
+605.81,
+609.48,
+"For product managers, a few principles make the difference."
+],
+[
+609.98,
+624.25,
+"Close the door before you clear the room. Stop selling the old plan to new customers first. Changing terms for new customers is rarely seen as unfair. Changing them for existing ones always needs more care."
+],
+[
+624.4,
+635.13,
+"Frame it as the end of a discount, not a new price. The same dollars feel very different when customers see them as a bonus ending rather than a cost being added."
+],
+[
+635.28,
+646.91,
+"Give the real reason. Customers accept changes driven by genuine costs or a better product. They punish changes that look like taking advantage of their dependence."
+],
+[
+647.06,
+656.7,
+"Stretch the runway. Time turns a shock into a decision. Give customers months, not weeks, and stage the change so nothing arrives all at once."
+],
+[
+656.85,
+666.9,
+"Offer real choices. Let customers pick their path, including a cheaper one. A choice feels like respect. An ultimatum feels like a trap."
+],
+[
+667.05,
+673.81,
+"Make leaving easy. It sounds backwards, but customers who know they're free to go are far more likely to stay."
+],
+[
+674.31,
+684.94,
+"Jordan sent the new announcement on a Tuesday morning. By Friday, the most common reply in Maya's inbox was a question about how to turn on online booking."
+],
+[
+685.44,
+689.7,
+"Customers forgive a price. They remember how you took something away."
+],
+[
+690.7,
+691.66,
+"Sources."
+],
+[
+692.36,
+702.67,
+"Kahneman, Knetsch, and Thaler, Fairness as a Constraint on Profit Seeking: Entitlements in the Market, American Economic Review, 1986."
+],
+[
+702.82,
+711.2,
+"Netflix 2011 subscriber loss, via CNN Money, TIME, and The Wrap; stock decline via Prosek Partners."
+],
+[
+711.35,
+715.88,
+"Netflix Basic plan retirement dates, via Streaming Price Tracker."
+],
+[
+716.03,
+726.07,
+"37signals, Until the End of the Internet policy and legacy product revenue, via 37signals Dev and David Heinemeier Hansson."
+],
+[
+726.57,
+731.76,
+"Jordan, Maya, and Cadence are fictional, and the Cadence figures are illustrative."
+],
+[
+732.86,
+742.37,
+"This was The $49 Goodbye, from Product Advisory. Read it, with its charts, at productadvisory.co/insights."
+]
+]
