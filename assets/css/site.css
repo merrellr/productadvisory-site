@@ -2428,7 +2428,7 @@ html.cw-open .pa-compass-fab { border-color: var(--primary); }
 body:has(.listen-mini:not([hidden])) .pa-compass-fab { bottom: 78px; }
 /* Learning's panel, in this site's colours (light and dark) */
 .cp { --surface: var(--card); --ink-soft: var(--ink-2); --gray: var(--muted); --navy-deep: var(--navy); --bg: var(--band); --btn-ink: #fff; --sans: inherit; --display: inherit; font-family: inherit; }
-.cp .cp-u, .cp .cp-send { background: #1c4587; color: #fff; }
+.cp .cp-u, .cp .cp-send { background: var(--primary); color: var(--btn-ink); }
 
 /* Notes in the page's left column (wide screens, where that column stays in view): the corner button steps aside,
    and the list opens down the left */
@@ -2480,12 +2480,10 @@ body:has(.listen-mini:not([hidden])) .pa-compass-fab { bottom: 78px; }
 .book-page .fmts { margin-top: 14px; }
 
 /* ---------- Compass's colours (its icon draws in currentColor; the needle is always blue) ----------
-   Light: a soft blue disc with a navy star, and a white button like Notes'. Dark: the slate disc with a white star. */
-:root { --pa-cdisc: #e6eefa; --pa-cdisc-ink: #1c4587; --pa-cdisc-line: rgba(28, 69, 135, .16); --pa-cfab: #ffffff; --pa-cfab-ink: #1c4587; --pa-cfab-line: #d3dce9; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --pa-cdisc: #1e293b; --pa-cdisc-ink: #ffffff; --pa-cdisc-line: rgba(255, 255, 255, .12); --pa-cfab: #1e293b; --pa-cfab-ink: #ffffff; --pa-cfab-line: rgba(255, 255, 255, .14); }
-}
-:root[data-theme="dark"] { --pa-cdisc: #1e293b; --pa-cdisc-ink: #ffffff; --pa-cdisc-line: rgba(255, 255, 255, .12); --pa-cfab: #1e293b; --pa-cfab-ink: #ffffff; --pa-cfab-line: rgba(255, 255, 255, .14); }
+   Taken from the site's own colours, so the button, the disc and the panel follow light and dark mode and every
+   style and accent chosen in Make it yours. */
+:root { --pa-cdisc: var(--tint); --pa-cdisc-ink: var(--navy); --pa-cdisc-line: color-mix(in srgb, var(--navy) 16%, transparent);
+  --pa-cfab: var(--card); --pa-cfab-ink: var(--navy); --pa-cfab-line: var(--line); }
 
 /* the small Compass disc beside Compass's features (site.js CMARK, src/build.py CMARK) */
 .cmark { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--pa-cdisc); color: var(--pa-cdisc-ink);
