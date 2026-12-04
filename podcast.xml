@@ -31,6 +31,30 @@
     <itunes:image href="https://www.productadvisory.co/assets/audio/podcast-cover.jpg"/>
   </item>
   <item>
+    <title>The $49 Goodbye</title>
+    <description>How to retire a plan without losing the customers on it. Read the article, with its charts: https://www.productadvisory.co/insights/49-goodbye</description>
+    <link>https://www.productadvisory.co/insights/49-goodbye</link>
+    <guid isPermaLink="false">productadvisory-audio-49-goodbye</guid>
+    <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+    <enclosure url="https://www.productadvisory.co/assets/audio/49-goodbye.mp3" length="11881431" type="audio/mpeg"/>
+    <itunes:duration>742</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://www.productadvisory.co/assets/audio/podcast-cover.jpg"/>
+  </item>
+  <item>
+    <title>The $0.99 Resolution</title>
+    <description>How to price an AI feature, and how each choice breaks. Read the article, with its charts: https://www.productadvisory.co/insights/099-resolution</description>
+    <link>https://www.productadvisory.co/insights/099-resolution</link>
+    <guid isPermaLink="false">productadvisory-audio-099-resolution</guid>
+    <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+    <enclosure url="https://www.productadvisory.co/assets/audio/099-resolution.mp3" length="12978579" type="audio/mpeg"/>
+    <itunes:duration>811</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://www.productadvisory.co/assets/audio/podcast-cover.jpg"/>
+  </item>
+  <item>
     <title>The Five Second Test</title>
     <description>How to review your pricing page the way your customers actually read it. Read the article, with its charts: https://www.productadvisory.co/insights/five-second-test</description>
     <link>https://www.productadvisory.co/insights/five-second-test</link>

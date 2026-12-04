@@ -587,6 +587,13 @@ def toolkits():
         <h2>Next in line</h2>
         <p>These are next in line. Tell us which one you need most and we will build it first.</p>
       </div>
+      <article class="card soon reveal" id="soon-guides" style="margin-bottom:20px" data-levels="practitioner leader executive" data-ask="Guides: step-by-step guides for your team's software (coming soon)" data-kind="Toolkit" data-keywords="guides guided tutorial walkthrough onboarding training software how to steps recorder practice sandbox ai builder">
+        {icon("training")}<span class="pill">In build</span>
+        <h3>Guides: show your team how to use any software</h3>
+        <p>Record a task once, or let AI draft the steps from the page, and turn it into a guide your team can follow live on screen, practise safely, or download as a PDF. Sensitive details are hidden in your browser before anything is saved. Built for companies, and switched on per company.</p>
+        <div class="soon-for"><small>Best for</small><span class="tag" data-level="practitioner">{lv["practitioner"]}</span><span class="tag" data-level="leader">{lv["leader"]}</span><span class="tag" data-level="executive">{lv["executive"]}</span></div>
+        <a class="btn sm ghost" href="{ASSESS}request-info?src=guides&amp;who=org" {EXT}>Ask about early access</a>
+      </article>
       <div class="grid g3">{soon}</div>
     </div>
 
