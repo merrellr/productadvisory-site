@@ -69,7 +69,7 @@ See Chapter 9.
 | ... | ... | ... |
 | Dated commitments, marked clearly | | |
 
-**Capacity allocation this quarter:** new outcomes __%, reliability and performance __%, security and compliance __%, technical debt __%, discovery and experiments __%.
+**Capacity allocation this quarter:** new outcomes \_\_%, reliability and performance \_\_%, security and compliance \_\_%, technical debt \_\_%, discovery and experiments \_\_%.
 
 See Chapter 5.
 
