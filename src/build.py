@@ -2141,7 +2141,7 @@ def ereader_line(a):
 def article_page(a, full):
     url = f"{SITE}insights/{a['slug']}"
     m = audio_meta(a)
-    art = {"@type": "BlogPosting", "headline": a["title"], "description": a["dek"],
+    art = {"@type": "BlogPosting", "headline": a["title"], "description": a.get("description") or a["dek"],
            "image": f"{SITE}assets/insights/{a['slug']}/og.jpg", "datePublished": a["date"], "dateModified": a.get("updated") or a["date"],
            "mainEntityOfPage": url, "articleSection": a["topic"], "author": ORG, "publisher": ORG, "isPartOf": {"@id": SITE + "insights#blog"}}
     if a.get("keywords"):

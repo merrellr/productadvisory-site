@@ -268,3 +268,6 @@ open. The article "RICE or Weighted Scoring" links to its example opened in Comp
 
 **Cheat sheet.** `assets/toolkits/which-prioritization-method.pdf` (one page, linked from the Scorecard, Toolkits and the
 article) is made from `src/toolkits/which-prioritization-method.html`: `node src/toolkits/render-pdf.mjs`.
+
+## Search engines
+- `10a86598af0fae78e09f1263b210b423.txt` at the root is the IndexNow key (public by design). It lets us tell Bing (which feeds ChatGPT search and Copilot) about new or changed pages: POST the sitemap URLs to `https://api.indexnow.org/indexnow` with this key.
