@@ -193,6 +193,8 @@ def page(file, title, desc, body, extra_head="", image="assets/img/og.png", nav=
     full = title if file == "index.html" or len(title) > 44 else f"{title} · Product Advisory"
     if noindex:
         extra_head = '<meta name="robots" content="noindex">\n' + extra_head
+    # A double quote would end the attribute early (search engines then read "Waiting for " as the whole snippet).
+    q = lambda v: v.replace('"', "&quot;")
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -209,9 +211,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full}</title>
-<meta name="description" content="{desc}">
-<meta property="og:title" content="{full}">
-<meta property="og:description" content="{desc}">
+<meta name="description" content="{q(desc)}">
+<meta property="og:title" content="{q(full)}">
+<meta property="og:description" content="{q(desc)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{image}">
