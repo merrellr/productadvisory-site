@@ -74,6 +74,16 @@ t("each template links to its chapter of the book", all(page.count('href="/books
 t("the page loads its script, and nothing on it sends answers anywhere", 'src="/assets/js/playbook-templates.js' in page and "fetch(" not in read("assets/js/playbook-templates.js") and "XMLHttpRequest" not in read("assets/js/playbook-templates.js"))
 t("Word and PDF downloads are linked and exist", all(f in page and os.path.getsize(os.path.join(ROOT, f)) > 10000 for f in ("assets/toolkits/playbook-templates.docx", "assets/toolkits/playbook-templates.pdf")))
 
+t("the page loads save.js and the core before its own script, and has Save to my account on each template",
+  page.index("assets/js/save.js") < page.index("assets/js/playbook-templates-core.js") < page.index("/assets/js/playbook-templates.js")
+  and page.count('data-pt-act="save"') == len(T))
+t("inside Learning: a title field and a choice of the ten", 'id="pt-title"' in page and page.count("data-pt-pick=") == len(T))
+pdf = open(os.path.join(ROOT, "assets/toolkits/playbook-templates.pdf"), "rb").read()
+t("the PDF is branded and fillable", b"/AcroForm" in pdf and b"Product Advisory, LLC" in pdf and pdf.count(b"/FT /Tx") >= 60 and pdf.count(b"/FT /Btn") >= 18)
+docx = zipfile.ZipFile(os.path.join(ROOT, "assets/toolkits/playbook-templates.docx"))
+t("the Word file has the logo and the standard footer", any(n.startswith("word/media/") for n in docx.namelist())
+  and any("Free for personal and internal business use" in docx.read(n).decode() for n in docx.namelist() if n.startswith("word/footer")))
+
 t("the Toolkits page has the Playbook Templates card", 'id="playbook-templates"' in read("toolkits.html") and 'href="/playbook-templates"' in read("toolkits.html"))
 t("the book page links to the templates", 'href="/playbook-templates"' in read("books/product-managers-playbook.html"))
 t("the appendix chapter links to the templates", 'href="/playbook-templates"' in read("books/playbook/appendix-templates.html"))
