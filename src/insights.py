@@ -1232,6 +1232,7 @@ ARTICLES = [
         "description": "Product led growth from Figma and Slack: a free tier as a front door, users who aren't the buyer, charging for creating not viewing, and net dollar retention.",
         "topic": "Business models",
         "date": "2026-12-04",
+        "linkedin": "https://www.linkedin.com/pulse/invite-button-robert-merrell-mjt2c",
         "keywords": "product led growth plg figma slack invite viral loop free tier freemium front door net dollar retention ndr expansion revenue seat pricing viewer seat collab seat dev seat full seat charge for creating not looking sales assisted product led sales referral loop growth loops saas",
         "takeaways": [
             "The free tier is a front door, not a gift. Every free team is a trial that runs itself, and the biggest customers usually arrive through the same door.",
