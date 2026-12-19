@@ -1423,7 +1423,7 @@ def book():
     </aside>
   </div>
 </section>'''
-    write("book.html", page("book.html", "Book a free call", "Book a free 30-minute call with Product Advisory: pick a time that suits you and talk it through on Google Meet.", body, image=og("book")))
+    write("book.html", page("book.html", "Book a free call", "Book a free 30-minute call with Product Advisory: pick a time that suits you and talk through your product strategy, pricing or AI question on Google Meet.", body, image=og("book")))
 
 
 # ---------------------------------------------------------------- preferences
@@ -1504,7 +1504,7 @@ def notfound():
     if (map[slug]) location.replace("/" + map[slug]);
   }})();
 </script>'''
-    html = page("404.html", "Page not found", "This page could not be found.", body, noindex=True)
+    html = page("404.html", "Page not found", "This page could not be found on productadvisory.co. Head back to the home page to find Product Advisory's services, toolkits and Product+ articles.", body, noindex=True)
     write("404.html", html)
 
 
@@ -1765,7 +1765,7 @@ def insights():
   </div>
 </section>
 {cta_band()}'''
-    write("insights.html", page("insights.html", "Product+ Insights and Articles", "Articles from the Product+ Newsletter on product strategy, AI agents and AI enablement, by Product Advisory.", body,
+    write("insights.html", page("insights.html", "Product+ Insights and Articles", "Articles from the Product+ Newsletter on product strategy, pricing, product-led growth, AI agents and AI enablement, by Robert Merrell of Product Advisory.", body,
           extra_head=ld({"@type": "Blog", "@id": SITE + "insights#blog", "name": "Product+ insights", "url": SITE + "insights", "publisher": ORG,
                          "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"{SITE}insights/{a['slug']}", "datePublished": a["date"],
                                        "image": f"{SITE}assets/insights/{a['slug']}/og.jpg"} for a in full if a.get("body")]},
