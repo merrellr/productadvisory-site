@@ -1,0 +1,31 @@
+# After every push to main, tell Bing (and the other IndexNow engines) which listed pages changed,
+# once GitHub Pages is serving them. See src/indexnow.py.
+name: Tell search engines about changed pages
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the commit before this push
+        id: before
+        run: |
+          if [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ] && git fetch --depth=1 origin "${{ github.event.before }}"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No earlier commit to compare with; nothing to send."
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.before.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      - run: python3 src/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
+        if: steps.before.outputs.ok == 'true'

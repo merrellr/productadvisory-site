@@ -271,3 +271,4 @@ article) is made from `src/toolkits/which-prioritization-method.html`: `node src
 
 ## Search engines
 - `10a86598af0fae78e09f1263b210b423.txt` at the root is the IndexNow key (public by design). It lets us tell Bing (which feeds ChatGPT search and Copilot) about new or changed pages: POST the sitemap URLs to `https://api.indexnow.org/indexnow` with this key.
+- This happens on its own: after every push to main, `.github/workflows/indexnow.yml` runs `src/indexnow.py`, which waits until GitHub Pages serves the new version, then sends only the changed pages that `sitemap.xml` lists. Try it without sending: `python3 src/indexnow.py <before-sha> <after-sha> --dry-run`.
