@@ -269,6 +269,19 @@ open. The article "RICE or Weighted Scoring" links to its example opened in Comp
 **Cheat sheet.** `assets/toolkits/which-prioritization-method.pdf` (one page, linked from the Scorecard, Toolkits and the
 article) is made from `src/toolkits/which-prioritization-method.html`: `node src/toolkits/render-pdf.mjs`.
 
+## Playbook Templates (`/playbook-templates`)
+
+The ten templates from the appendix of *The Product Manager's Playbook*, to fill in on the page, copy as text, print,
+or download. What a visitor types stays in their browser (`assets/js/playbook-templates.js`, localStorage only).
+
+- The templates are data in `src/toolkits/playbook-templates.json`. `tests/playbook-templates.test.py` checks every
+  label, hint and checklist line against `src/books/playbook/md/19-appendix.md`, so the page can't drift from the book.
+- After changing the JSON: `python3 src/build.py`, then remake the files:
+  - Word: `python3 src/toolkits/make-playbook-templates.py` (needs `pip install python-docx`)
+  - PDF: `node src/toolkits/render-playbook-templates.mjs` (needs Playwright)
+  - then `python3 src/build.py` again, so the Download everything ZIP picks them up.
+- Linked from the Toolkits page, the book's page and the book's appendix chapter.
+
 ## Search engines
 - `10a86598af0fae78e09f1263b210b423.txt` at the root is the IndexNow key (public by design). It lets us tell Bing (which feeds ChatGPT search and Copilot) about new or changed pages: POST the sitemap URLs to `https://api.indexnow.org/indexnow` with this key.
 - This happens on its own: after every push to main, `.github/workflows/indexnow.yml` runs `src/indexnow.py`, which waits until GitHub Pages serves the new version, then sends only the changed pages that `sitemap.xml` lists. Try it without sending: `python3 src/indexnow.py <before-sha> <after-sha> --dry-run`.

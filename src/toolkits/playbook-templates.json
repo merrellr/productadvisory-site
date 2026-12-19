@@ -1,0 +1,126 @@
+{
+  "_about": "The ten templates from the appendix of The Product Manager's Playbook (src/books/playbook/md/19-appendix.md), as data. build.py draws /playbook-templates from it, make-playbook-templates.py the Word file, and tests/playbook-templates.test.py checks every label and line still matches the book.",
+  "intro": "These templates are starting points. Copy them, adapt them to your product and your organization, and keep them short. A template that nobody fills in is worse than none.",
+  "templates": [
+    {"id": "problem-statement", "letter": "A", "title": "Problem statement", "chapters": [2],
+     "use": "Before you design anything: name who has the problem, what it costs them, and what would prove you wrong.",
+     "blocks": [
+       {"type": "sentence", "parts": [["Who"], " need to ", ["goal or job"], ", but ", ["obstacle"], ", which leads to ", ["consequence, ideally measurable"], ". Today they ", ["current workaround"], ", which falls short because ", ["gap"], "."]},
+       {"type": "checklist", "groups": [["Check it", ["It names a specific person, not \"users.\"", "It contains no solution.", "The consequence is something the customer cares about, in their terms.", "Evidence could prove it wrong."]]]}
+     ]},
+    {"id": "one-page-product-strategy", "letter": "B", "title": "One-page product strategy", "chapters": [4],
+     "use": "To put the whole strategy on one page the team can read, argue with and act on.",
+     "blocks": [
+       {"type": "fields", "fields": [
+         ["Vision", "One sentence describing the world you want to create for customers."],
+         ["Diagnosis", "What is really going on in the market, and the hardest problem you face. Three to five sentences."],
+         ["Where we play", "The customers, problems and channels you will focus on."],
+         ["How we win", "The advantage that will make those customers choose you, and why competitors with the same AI tools cannot copy it in a quarter."],
+         ["Guiding policy", "Your overall approach, in one or two sentences."],
+         ["Key actions", "Three to five coherent actions for the next year."],
+         ["Outcomes", "The North Star and the input metrics you will use to know it is working."],
+         ["Not doing", "What you will stop or decline, with a sentence on why."]]}
+     ]},
+    {"id": "product-brief", "letter": "C", "title": "Product brief", "chapters": [9],
+     "use": "When a piece of work is ready to build: one place for the problem, the measure, the risky assumptions and the decisions.",
+     "blocks": [
+       {"type": "fields", "fields": [
+         ["Title and owner", "The name of the work and the product trio accountable for it."],
+         ["Problem", "What problem, for whom, with what evidence. Link the problem statement."],
+         ["Outcome measure", "The measure you expect to move, today's baseline, and the target."],
+         ["Who it is for", "Users, buyers and beneficiaries."],
+         ["What we know", "Evidence from discovery."],
+         ["What we assume", "The riskiest assumptions, and how and when you will test them."],
+         ["Scope", "What is in the first slice."],
+         ["Out of scope", "What is explicitly not included, and why."],
+         ["Must include", "Non-negotiable requirements: privacy, security, audit, accessibility, performance."],
+         ["Open questions", "What the team will answer as it builds."],
+         ["Decision log", "Dated decisions, with the reasoning."]]}
+     ]},
+    {"id": "one-page-roadmap", "letter": "D", "title": "One-page roadmap", "chapters": [5],
+     "use": "To show what is committed, what is likely and what you are still exploring, and how the quarter's capacity is split.",
+     "blocks": [
+       {"type": "columns", "columns": [
+         ["Now (committed)", "Problem or outcome, with its measure. Dated commitments, marked clearly."],
+         ["Next (likely)", "Problem, with its measure"],
+         ["Later (exploring)", "Problem only"]]},
+       {"type": "split", "label": "Capacity allocation this quarter", "items": ["New outcomes", "Reliability and performance", "Security and compliance", "Technical debt", "Discovery and experiments"]}
+     ]},
+    {"id": "business-case", "letter": "E", "title": "Business case", "chapters": [6],
+     "use": "When you need money or people for an idea: the revenue, the cost to build and run, and how you will know.",
+     "blocks": [
+       {"type": "fields", "numbered": true, "fields": [
+         ["Problem and customers", "From discovery, with evidence."],
+         ["Revenue effect", "New customers, expansion, churn prevented, price supported. Show a low, likely and high case, with assumptions."],
+         ["Cost to build", "Product, design and engineering time; third-party costs."],
+         ["Cost to run", "Hosting, support, maintenance, AI model costs, partner fees, per customer and in total."],
+         ["Effect on unit economics", "Gross margin, payback period, retention."],
+         ["Risks", "What has to be true, and what could go wrong."],
+         ["How we will know", "The measure, the threshold and the date you will check."]]}
+     ]},
+    {"id": "pilot-agreement", "letter": "F", "title": "Pilot agreement", "chapters": [3, 13],
+     "use": "Before a pilot starts: agree what success means, who decides, and what happens if it works.",
+     "blocks": [
+       {"type": "fields", "fields": [
+         ["Problem and measure", "The outcome being tested and how it will be measured."],
+         ["Baseline", "The measure today."],
+         ["Success threshold", "The result that justifies a purchase."],
+         ["Scope and duration", "Teams, sites, users and dates. Usually 60 to 90 days."],
+         ["Responsibilities", "What each side provides, including data, people and time."],
+         ["Price", "The pilot fee."],
+         ["Decision-maker and date", "Who decides, and when."],
+         ["Expansion terms", "The price, scope and timeline that apply if the threshold is met."]]}
+     ]},
+    {"id": "launch-readiness-checklist", "letter": "G", "title": "Launch readiness checklist", "chapters": [9, 13],
+     "use": "In the weeks before a launch: check product, trust, customers, go-to-market and support are all ready.",
+     "blocks": [
+       {"type": "checklist", "groups": [
+         ["Product", ["Acceptance criteria met; known issues documented.", "Outcome measures instrumented and baseline recorded.", "Feature flags and rollout plan in place."]],
+         ["Quality, security and trust", ["Testing complete, including accessibility.", "Security review and, where relevant, privacy impact assessment done.", "For AI features: evaluation results meet thresholds; monitoring in place."]],
+         ["Customers", ["Release notes and help content ready.", "Training materials ready; customer approvals obtained where required."]],
+         ["Go-to-market", ["Launch tier agreed.", "Messaging by audience approved, with claims supported by evidence.", "Sales and customer success enabled: story, demo, objections, boundaries, practice."]],
+         ["Support and operations", ["Support team trained; escalation paths clear.", "Rollback plan tested."]],
+         ["After launch", ["Launch review scheduled, with the measures to check at 30, 60 and 90 days."]]]}
+     ]},
+    {"id": "customer-health-score", "letter": "H", "title": "Customer health score", "chapters": [14],
+     "use": "To spot at-risk accounts early, with the customer's own outcomes weighted highest.",
+     "blocks": [
+       {"type": "table", "head": ["Signal", "Example measures", "Weight", "Your measure"], "rows": [
+         ["Outcomes", "Customer's own outcome measure, trended", "Highest"],
+         ["Adoption", "Active users by site; usage trend", "High"],
+         ["Relationship", "Executive sponsor engaged; champion in place", "Medium"],
+         ["Support", "Open issues; ticket trend", "Medium"],
+         ["Commercial", "Payment timeliness; contract questions", "Low"]]},
+       {"type": "note", "text": "Every at-risk account has an owner and a written plan."}
+     ]},
+    {"id": "ai-feature-evaluation-plan", "letter": "I", "title": "AI feature evaluation plan", "chapters": [17],
+     "use": "Before an AI feature ships: decide how good is good enough, how you will measure it, and who owns quality.",
+     "blocks": [
+       {"type": "fields", "fields": [
+         ["Feature and purpose", "What the AI does, for whom."],
+         ["Autonomy level", "Assist, suggest, act with approval, act within limits, or act autonomously, and why."],
+         ["Cost of an error", "What happens if the output is wrong and nobody notices."],
+         ["Evaluation set", "Source, size, and how hard and unusual cases are included; how sensitive data is removed."],
+         ["Quality criteria", "Specific, agreed by experts."],
+         ["Scoring method", "Expert review, automated checks, AI-assisted grading calibrated against people."],
+         ["Launch thresholds", "What quality is required to launch; what blocks a release."],
+         ["Fairness checks", "Groups compared, and acceptable differences."],
+         ["Production monitoring", "Acceptance and edit rates, error reports, sampled review, cost and latency."],
+         ["Owner", "The person accountable for quality."]]}
+     ]},
+    {"id": "ai-agent-job-description", "letter": "J", "title": "AI agent job description", "chapters": [8, 17],
+     "use": "Before an AI agent goes to work: what it may touch, who checks its work, and when its access is reviewed.",
+     "blocks": [
+       {"type": "fields", "fields": [
+         ["Name and purpose", "What the agent does, in one sentence."],
+         ["Owner", "The person accountable for it."],
+         ["Inputs", "The data and sources it may use."],
+         ["Outputs", "What it produces, and for whom."],
+         ["Permissions", "The systems and actions it may access, and nothing more."],
+         ["Human checkpoints", "Which outputs or actions require review or approval."],
+         ["Quality measures", "How its work is checked, and how often."],
+         ["Escalation", "What it does when it is unsure, and how people raise concerns about it."],
+         ["Review date", "When its job description and permissions will next be reviewed."]]}
+     ]}
+  ]
+}

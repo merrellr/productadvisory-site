@@ -20,6 +20,7 @@ jobs:
           python-version: "3.12"
       - run: python3 src/build.py --check
       - run: python3 tests/indexnow.test.py
+      - run: python3 tests/playbook-templates.test.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22

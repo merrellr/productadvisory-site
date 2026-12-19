@@ -175,6 +175,7 @@ def landing(page, write, ld, ORG, SITE, cta_band):
       <div class="btn-row"><a class="btn" href="{url(first)}">Read online</a>{download_buttons("btn ghost")}</div>
       <p class="book-by">By {AUTHOR}, Product Advisory. The e-book works on Kindle, Kobo, Apple Books and other e-readers.{audio_line}</p>
       <p class="book-by">{how_link()}</p>
+      <p class="book-tpl"><a href="/playbook-templates"><b>Use the 10 templates</b> Fill them in online, or download them for Word or as a PDF →</a></p>
     </div>
   </div>
 </section>
@@ -202,6 +203,12 @@ def landing(page, write, ld, ORG, SITE, cta_band):
     write(f"{LANDING}.html", page(f"{LANDING}.html", f"{TITLE} (free book)", BLURB, body,
           extra_head=ld(book_ld(ORG, SITE), crumbs=[("Insights", "insights"), (TITLE, LANDING)]),
           image=f"{ASSETS}/cover-og.jpg", nav="insights.html", og_type="book"))
+
+
+# The appendix's templates, to fill in on the site (/playbook-templates, on the Toolkits page).
+TEMPLATES_ASIDE = ('<aside class="post-foot book-foot book-tpl-foot"><p><b>Fill these in online.</b> All ten templates are on the Toolkits page: '
+                   'type into them, copy them into your own docs, print them, or download them as a Word file or a PDF. Free, no sign-up.</p>'
+                   '<div class="btn-row"><a class="btn sm" href="/playbook-templates">Open the Playbook Templates</a></div></aside>')
 
 
 def chapter_page(e, page, write, ld, ORG, SITE):
@@ -240,6 +247,7 @@ def chapter_page(e, page, write, ld, ORG, SITE):
 {html}
     </div>
     {pager}
+    {TEMPLATES_ASIDE if e["kind"] == "appendix" else ""}
     <aside class="post-foot book-foot">
       <p><b>Read it your way.</b> Download the whole book as a PDF or an e-book for your Kindle, Kobo or iPad, or read The Essentials: every chapter on a page or two. {how_link("How to send it to your e-reader")}</p>
       <div class="btn-row">{download_buttons("btn sm")}<a class="btn sm ghost" href="/{DIR}/essentials">The Essentials</a></div>

@@ -47,7 +47,7 @@ def mark_new_tabs(html):
     return re.sub(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)</a>', fix, html, flags=re.S)
 
 
-PAGE_FILES = ("index", "services", "toolkits", "insights", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "preferences", "privacy-policy", "terms-of-use")
+PAGE_FILES = ("index", "services", "toolkits", "insights", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "preferences", "privacy-policy", "terms-of-use")
 
 
 def clean_links(html):
@@ -529,7 +529,20 @@ def toolkits():
     <div class="btn-row"><a class="btn sm" href="ai-readiness.html">Open the checklist</a><a class="btn sm ghost" href="assets/toolkits/ai-readiness-checklist.xlsx" download>Excel template</a></div>
   </div>
 </article>'''
-    tools = interactive + ai_tool + rd_tool + template_tool("build-buy-partner", "build-buy-partner.html", "Build, Buy, or Partner Decision Matrix", ["practitioner", "leader", "executive"], "About 30 to 60 minutes",
+    pt_tags = "".join(f'<span class="tag" data-level="{l}">{lv[l]}</span>' for l in ["starter", "practitioner", "leader"])
+    pt_tool = f'''<article class="tool reveal" id="playbook-templates" data-levels="starter practitioner leader" data-ask="Playbook Templates: the ten templates from The Product Manager's Playbook" data-kind="Toolkit" data-keywords="templates template problem statement product strategy one pager product brief roadmap business case pilot agreement launch checklist customer health score ai evaluation agent job description book playbook word docx">
+  <a class="tool-thumb art-thumb-link pt-thumb" href="playbook-templates.html" tabindex="-1" aria-hidden="true"><img src="/{playbook.ASSETS}/cover.webp" alt="" width="720" height="1080" loading="lazy"></a>
+  <div>
+    <h3 style="font-size:1.5rem">Playbook Templates <span class="pill">New · 10 templates</span></h3>
+    <div>{pt_tags}</div>
+    <ul class="meta"><li><b>Time needed:</b> 10 to 30 minutes each</li><li><b>Formats:</b> Fill in your browser, a Word document (works in Google Docs) or a PDF</li></ul>
+    <p>The ten templates from <a href="/{playbook.LANDING}"><i>The Product Manager's Playbook</i></a>: problem statement, one-page product strategy, product brief, one-page roadmap, business case, pilot agreement, launch readiness checklist, customer health score, AI feature evaluation plan and AI agent job description.</p>
+    <p class="deep"><b>Use it when:</b> you need a starting point for a strategy, a brief, a launch or an AI feature, and don't want to start from a blank page.</p>
+    <p class="deep"><b>You walk away with:</b> a filled-in template you can copy into your own docs, print or share, with the book chapter that explains it.</p>
+    <div class="btn-row"><a class="btn sm" href="playbook-templates.html">Open the templates</a><a class="btn sm ghost" href="{PT_FILES[0]}" download>Word</a><a class="btn sm ghost" href="{PT_FILES[1]}" {EXT}>PDF</a></div>
+  </div>
+</article>'''
+    tools = interactive + ai_tool + rd_tool + pt_tool + template_tool("build-buy-partner", "build-buy-partner.html", "Build, Buy, or Partner Decision Matrix", ["practitioner", "leader", "executive"], "About 30 to 60 minutes",
                  "Decide whether to build a capability yourself, buy it, or partner for it. Score the options against ten criteria, compare the real three-year cost, and record your decision with its risks and tripwires.",
                  "You are weighing a platform, a vendor, a new feature area, or an AI capability and the team is split.",
                  "A scored comparison, a cost view, and a written decision you can share.", BBP_FILES,
@@ -1091,10 +1104,135 @@ def ai_readiness():
                          "publisher": ORG}, crumbs=[("Toolkits", "toolkits"), ("AI Readiness Checklist", "ai-readiness")]), image=og("ai-readiness")))
 
 
+# ---------------------------------------------------------------- Playbook Templates: the ten templates from the book's appendix
+PT_FILES = ("assets/toolkits/playbook-templates.docx", "assets/toolkits/playbook-templates.pdf")
+
+
+def pt_data():
+    with open(os.path.join(ROOT, "src", "toolkits", "playbook-templates.json")) as f:
+        return json.load(f)
+
+
+def pt_chapter(n):
+    """(url, title) of chapter n of the book, for the "From the book" links."""
+    for e in playbook.pages():
+        if e["kind"] == "chapter" and e["num"] == n:
+            return playbook.url(e), e["title"]
+    raise KeyError(n)
+
+
+def pt_block(t, b, bi):
+    """One block of a template as fillable HTML. Every field has a data-k key, so assets/js/playbook-templates.js can keep
+    the draft in this browser and copy the whole template as plain text."""
+    k = f"{t['id']}-{bi}"
+    if b["type"] == "sentence":
+        out, n = [], 0
+        for part in b["parts"]:
+            if isinstance(part, list):
+                out.append(f'<input class="pt-blank" data-k="{k}-{n}" aria-label="{escape(part[0])}" placeholder="{escape(part[0])}" size="{max(10, len(part[0]))}">')
+                n += 1
+            else:
+                out.append(escape(part))
+        return f'<p class="pt-sentence" data-pt-block="sentence">{"".join(out)}</p>'
+    if b["type"] == "fields":
+        tag = "ol" if b.get("numbered") else "ul"
+        items = "".join(f'<li class="field"><label for="{k}-{n}">{escape(lab)}</label><textarea id="{k}-{n}" data-k="{k}-{n}" rows="2" placeholder="{escape(hint)}"></textarea></li>'
+                        for n, (lab, hint) in enumerate(b["fields"]))
+        return f'<{tag} class="pt-fields" data-pt-block="fields">{items}</{tag}>'
+    if b["type"] == "checklist":
+        groups = []
+        for g, (head, items) in enumerate(b["groups"]):
+            boxes = "".join(f'<label class="pt-check"><input type="checkbox" data-k="{k}-{g}-{n}"><span>{escape(it)}</span></label>' for n, it in enumerate(items))
+            groups.append(f'<fieldset class="pt-group"><legend>{escape(head)}</legend>{boxes}</fieldset>')
+        return f'<div class="pt-checklist" data-pt-block="checklist">{"".join(groups)}</div>'
+    if b["type"] == "columns":
+        cols = "".join(f'<div class="field"><label for="{k}-{n}">{escape(lab)}</label><textarea id="{k}-{n}" data-k="{k}-{n}" rows="6" placeholder="{escape(hint)}"></textarea></div>'
+                       for n, (lab, hint) in enumerate(b["columns"]))
+        return f'<div class="pt-columns" data-pt-block="columns">{cols}</div>'
+    if b["type"] == "split":
+        rows = "".join(f'<label class="pt-split-row"><span>{escape(it)}</span><input type="number" min="0" max="100" step="5" inputmode="numeric" data-k="{k}-{n}" aria-label="{escape(it)}, percent"><i>%</i></label>'
+                       for n, it in enumerate(b["items"]))
+        return (f'<fieldset class="pt-split" data-pt-block="split"><legend>{escape(b["label"])}</legend>{rows}'
+                f'<p class="pt-split-total" aria-live="polite">Total: <b data-pt-total>0</b>%</p></fieldset>')
+    if b["type"] == "table":
+        head = "".join(f'<th scope="col">{escape(h)}</th>' for h in b["head"])
+        rows = "".join(f'<tr><th scope="row">{escape(r[0])}</th><td>{escape(r[1])}</td><td>{escape(r[2])}</td>'
+                       f'<td><input data-k="{k}-{n}" aria-label="Your measure for {escape(r[0])}" placeholder="Your measure"></td></tr>' for n, r in enumerate(b["rows"]))
+        return f'<div class="pt-table-wrap"><table class="pt-table" data-pt-block="table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+    if b["type"] == "note":
+        return f'<p class="pt-note" data-pt-block="note">{escape(b["text"])}</p>'
+    raise ValueError(b["type"])
+
+
+def pt_card(t):
+    chs = [pt_chapter(n) for n in t["chapters"]]
+    read = " and ".join(f'<a href="{u}">Chapter {n}: {escape(title)}</a>' for n, (u, title) in zip(t["chapters"], chs))
+    blocks = "".join(pt_block(t, b, i) for i, b in enumerate(t["blocks"]))
+    title = escape(t["title"])
+    return (f'<section class="card pt-tpl reveal" id="{t["id"]}" data-pt="{t["id"]}" data-ask="{title} template (Playbook Templates)" data-kind="Toolkit" data-keywords="template {title.lower()} playbook book free">\n'
+            f'      <div class="pt-head"><span class="pt-letter" aria-hidden="true">{t["letter"]}</span><div><h2>{title} template</h2><p class="muted">{escape(t["use"])}</p></div></div>\n'
+            f'      {blocks}\n'
+            f'      <div class="pt-foot"><p class="pt-from">From the book: {read}</p>\n'
+            f'        <div class="btn-row"><button type="button" class="btn sm ghost" data-pt-act="copy">Copy as text</button><button type="button" class="btn sm ghost" data-pt-act="print">Print or save as PDF</button><button type="button" class="btn sm ghost" data-pt-act="clear">Clear</button></div>\n'
+            f'        <p class="form-status" role="status" data-pt-status></p></div>\n'
+            f'    </section>')
+
+
+def playbook_templates():
+    """The ten templates from the appendix of The Product Manager's Playbook, to fill in on the page (the draft stays in
+    this browser: assets/js/playbook-templates.js), copy as text, print, or download as Word or PDF."""
+    d = pt_data()
+    jump = "".join(f'<a href="#{t["id"]}"><b>{t["letter"]}</b> {escape(t["title"])}</a>' for t in d["templates"])
+    cards = "\n    ".join(pt_card(t) for t in d["templates"])
+    book = f"/{playbook.LANDING}"
+    body = f'''<header class="page-head">
+  <div class="wrap">
+    <div><div class="eyebrow">Free toolkit · From the book</div><h1>Playbook Templates</h1><p>The ten templates from <a href="{book}"><i>{escape(playbook.TITLE)}</i></a>: problem statement, one-page strategy, product brief, roadmap, business case, pilot agreement, launch checklist, customer health score, AI feature evaluation plan and AI agent job description. Fill them in here, copy them into your own docs, print them, or download all ten. No sign-up, and nothing leaves your browser.</p>
+      <div class="btn-row"><a class="btn sm" href="{PT_FILES[0]}" download>Download all 10 (Word)</a><a class="btn sm ghost" href="{PT_FILES[1]}" {EXT}>Download all 10 (PDF)</a><a class="btn sm ghost" href="{book}">Read the book, free</a></div>
+      {tools_nav("templates")}</div>
+    <div class="art"><a href="{book}" tabindex="-1" aria-hidden="true"><img class="pt-cover" src="/{playbook.ASSETS}/cover.webp" alt="" width="720" height="1080"></a></div>
+  </div>
+</header>
+
+<section style="padding-top:28px">
+  <div class="wrap pt">
+    <blockquote class="pt-intro"><p>{escape(d["intro"])}</p><cite>From the appendix of the book</cite></blockquote>
+    <nav class="pt-jump" aria-label="The ten templates">{jump}</nav>
+    <p class="muted pt-saved">What you type is kept in this browser, so it is here when you come back. Clear a template to start it again.</p>
+    {cards}
+    <div class="card tint tool-files"><div><h3>Prefer a file?</h3><p class="muted">All ten templates in one Word document (it opens in Google Docs too) or one printable PDF.</p></div>
+      <div class="btn-row"><a class="btn sm ghost" href="{PT_FILES[0]}" download>Download the Word file</a><a class="btn sm ghost" href="{PT_FILES[1]}" {EXT}>Download the PDF</a></div></div>
+    <div class="card tint sc-tips">
+      <h3>Make them work</h3>
+      <ul class="book-list">
+        <li><b>Keep them short.</b> A template that nobody fills in is worse than none.</li>
+        <li><b>Adapt them.</b> Rename the headings, drop what you don't need, and add what your organization requires.</li>
+        <li><b>Read the chapter behind each one.</b> Every template links to the chapter that explains when and why to use it.</li>
+      </ul>
+      <hr class="rule">
+      <p>Want help putting the playbook to work with your team?</p>
+      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30-minute call</a><a class="btn sm ghost" href="{book}">Read the book</a></div>
+    </div>
+    {tools_nav("templates", bottom=True)}
+  </div>
+</section>
+<script src="assets/js/playbook-templates.js"></script>'''
+    names = [t["title"] for t in d["templates"]]
+    write("playbook-templates.html", page("playbook-templates.html", "Playbook Templates: 10 Free Product Templates",
+          "Ten free product management templates from The Product Manager's Playbook: problem statement, strategy, product brief, roadmap, business case, launch checklist, AI evaluation and more.", body,
+          extra_head=ld({"@type": "WebApplication", "name": "Playbook Templates", "url": SITE + "playbook-templates", "applicationCategory": "BusinessApplication",
+                         "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                         "description": "The ten templates from The Product Manager's Playbook, to fill in, copy, print, or download as Word or PDF.",
+                         "featureList": [n + " template" for n in names],
+                         "isBasedOn": {"@type": "Book", "name": playbook.TITLE, "url": SITE + playbook.LANDING},
+                         "publisher": ORG}, crumbs=[("Toolkits", "toolkits"), ("Playbook Templates", "playbook-templates")]),
+          image=f"{playbook.ASSETS}/cover-og.jpg"))
+
+
 # The interactive tools, for the quick links on each tool page.
 TOOL_LINKS = [("scorecard", "scorecard.html", "Feature Prioritization Scorecard"), ("ai", "ai-use-cases.html", "AI Use Case Prioritization"),
               ("bbp", "build-buy-partner.html", "Build, Buy, or Partner"), ("impact", "impact-score.html", "Organizational Impact Score"),
-              ("ready", "ai-readiness.html", "AI Readiness Checklist")]
+              ("ready", "ai-readiness.html", "AI Readiness Checklist"), ("templates", "playbook-templates.html", "Playbook Templates")]
 
 
 def tools_nav(current, bottom=False):
@@ -2227,7 +2365,7 @@ def sitemap():
     newest = max((a.get("updated") or a["date"] for a in arts), default="")
     pages = [("", ""), ("services", ""), ("toolkits", ""), ("insights", newest)] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in arts] + \
             [(p, "") for p in playbook.sitemap_paths()] + \
-            [(p, "") for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "privacy-policy", "terms-of-use")]
+            [(p, "") for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "privacy-policy", "terms-of-use")]
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
@@ -2253,6 +2391,8 @@ def llms():
 - [Organizational Impact Score]({SITE}impact-score): a free interactive tool that rates initiatives against weighted KPIs, adjusts for confidence, and suggests an action for each: do now, big bet, quick win or revisit.
 - [Feature Prioritization Scorecard]({SITE}scorecard): a free interactive tool that ranks features with weighted scoring or RICE and compares the two rankings side by side.
 - [AI Use Case Prioritization]({SITE}ai-use-cases): a free interactive tool that scores AI ideas on value, data readiness, cost, team readiness and risk, maps them by value and feasibility, and names the first pilot to run.
+- [AI Readiness Checklist]({SITE}ai-readiness): a free interactive checklist of 24 statements across strategy, data, people, use cases, tools and guardrails, with a readiness score and the next three moves.
+- [Playbook Templates]({SITE}playbook-templates): the ten templates from The Product Manager's Playbook (problem statement, one-page product strategy, product brief, one-page roadmap, business case, pilot agreement, launch readiness checklist, customer health score, AI feature evaluation plan, AI agent job description), to fill in online or download as Word or PDF.
 - [Which prioritization method? cheat sheet]({SITE}assets/toolkits/which-prioritization-method.pdf): a one-page PDF on when to use RICE, weighted scoring or ICE.
 - Coming soon: Product Strategy One Pager. [Vote or request a tool]({ASSESS}tool-requests)
 - [PM + AI skill assessment]({ASSESS}): 14 questions across seven product and AI competencies, with a personalized learning path.
@@ -2294,6 +2434,7 @@ ZIP_FOLDERS = [
     ("3 AI Readiness Checklist", ["ai-readiness-checklist.xlsx"]),
     ("4 Build, Buy, or Partner", ["build-buy-partner-matrix.pdf", "build-buy-partner-matrix.xlsx", "build-buy-partner-worked-example.pdf"]),
     ("5 Organizational Impact Score", ["organizational-impact-score.pdf", "organizational-impact-score.xlsx", "organizational-impact-score-worked-example.pdf"]),
+    ("6 Playbook Templates", ["playbook-templates.docx", "playbook-templates.pdf"]),
 ]
 ZIP_README = """Product Advisory toolkits
 =========================
@@ -2325,6 +2466,10 @@ Google Sheets (File, then Import).
   - organizational-impact-score.xlsx: the spreadsheet version, with the scoring built in.
   - organizational-impact-score-worked-example.pdf: a filled-in example.
 
+6 Playbook Templates
+  - playbook-templates.docx: the ten templates from The Product Manager's Playbook, ready to fill in (Word or Google Docs).
+  - playbook-templates.pdf: the same ten templates, to print.
+
 Interactive versions (free, in your browser)
 --------------------------------------------
   Feature Prioritization Scorecard   https://www.productadvisory.co/scorecard
@@ -2332,6 +2477,8 @@ Interactive versions (free, in your browser)
   AI Readiness Checklist             https://www.productadvisory.co/ai-readiness
   Build, Buy, or Partner             https://www.productadvisory.co/build-buy-partner
   Organizational Impact Score        https://www.productadvisory.co/impact-score
+  Playbook Templates                 https://www.productadvisory.co/playbook-templates
+  The Product Manager's Playbook     https://www.productadvisory.co/books/product-managers-playbook
 
 Save your work and track your team's skills in Product Advisory Learning: https://assessment.productadvisory.co/
 The latest version of this ZIP is always at https://www.productadvisory.co/toolkits
@@ -2370,7 +2517,7 @@ def toolkit_zip_label():
 def build_all():
     check_search_pages()
     toolkit_zip()
-    home(); services(); toolkits(); insights(); about(); contact(); book(); scorecard(); ai_use_cases(); build_buy_partner(); impact_score(); ai_readiness(); preferences(); legal(); notfound(); sitemap(); llms(); podcast(); episodes_json(); listen_page()
+    home(); services(); toolkits(); insights(); about(); contact(); book(); scorecard(); ai_use_cases(); build_buy_partner(); impact_score(); ai_readiness(); playbook_templates(); preferences(); legal(); notfound(); sitemap(); llms(); podcast(); episodes_json(); listen_page()
     playbook.build(page, write, ld, ORG, SITE, cta_band, published(),
                    tools={"player": audio_player, "minutes": listen_minutes, "clock": clock, "fmt_icon": fmt_icon}, xml_escape=escape)
 
