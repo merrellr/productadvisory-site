@@ -304,7 +304,7 @@ def essentials_page(page, write, ld, ORG, SITE):
 def promo():
     """The Books block on the Insights page."""
     return f'''<aside class="books-promo reveal" aria-label="Free book" data-ask="{TITLE}: free book" data-kind="Book" data-keywords="book ebook pdf playbook essentials guide download free">
-      <a class="bp-covers" href="/{LANDING}" tabindex="-1" aria-hidden="true"><img src="{ASSETS}/cover.webp" alt="" width="720" height="1080" loading="lazy"><img src="{ASSETS}/cover-essentials.webp" alt="" width="720" height="1080" loading="lazy"></a>
+      <a class="bp-covers" href="/{LANDING}" tabindex="-1" aria-hidden="true"><img src="{ASSETS}/cover.webp" alt="Cover of {TITLE}" width="720" height="1080" loading="lazy"><img src="{ASSETS}/cover-essentials.webp" alt="Cover of {TITLE}: The Essentials" width="720" height="1080" loading="lazy"></a>
       <div class="bp-text">
         <div class="eyebrow">New · Free book</div>
         <h2><a href="/{LANDING}">{TITLE}</a></h2>

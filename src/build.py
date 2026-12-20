@@ -531,7 +531,7 @@ def toolkits():
 </article>'''
     pt_tags = "".join(f'<span class="tag" data-level="{l}">{lv[l]}</span>' for l in ["starter", "practitioner", "leader"])
     pt_tool = f'''<article class="tool reveal" id="playbook-templates" data-levels="starter practitioner leader" data-ask="Playbook Templates: the ten templates from The Product Manager's Playbook" data-kind="Toolkit" data-keywords="templates template problem statement product strategy one pager product brief roadmap business case pilot agreement launch checklist customer health score ai evaluation agent job description book playbook word docx">
-  <a class="tool-thumb art-thumb-link pt-thumb" href="playbook-templates.html" tabindex="-1" aria-hidden="true"><img src="/{playbook.ASSETS}/cover.webp" alt="" width="720" height="1080" loading="lazy"></a>
+  <a class="tool-thumb art-thumb-link pt-thumb" href="playbook-templates.html" tabindex="-1" aria-hidden="true"><img src="/{playbook.ASSETS}/cover.webp" alt="Cover of {escape(playbook.TITLE)}" width="720" height="1080" loading="lazy"></a>
   <div>
     <h3 style="font-size:1.5rem">Playbook Templates <span class="pill">New · 10 templates</span></h3>
     <div>{pt_tags}</div>
@@ -1226,7 +1226,7 @@ def playbook_templates():
     <div><div class="eyebrow">Free toolkit · From the book</div><h1>Playbook Templates</h1><p>The ten templates from <a href="{book}"><i>{escape(playbook.TITLE)}</i></a>: problem statement, one-page strategy, product brief, roadmap, business case, pilot agreement, launch checklist, customer health score, AI feature evaluation plan and AI agent job description. Fill them in here, copy them into your own docs, print them, or download all ten. No sign-up, and nothing leaves your browser.</p>
       <div class="btn-row"><a class="btn sm" href="{PT_FILES[0]}" download>Download all 10 (Word)</a><a class="btn sm ghost" href="{PT_FILES[1]}" {EXT}>Download all 10 (PDF)</a><a class="btn sm ghost" href="{book}">Read the book, free</a></div>
       {tools_nav("templates")}</div>
-    <div class="art"><a href="{book}" tabindex="-1" aria-hidden="true"><img class="pt-cover" src="/{playbook.ASSETS}/cover.webp" alt="" width="720" height="1080"></a></div>
+    <div class="art"><a href="{book}" tabindex="-1" aria-hidden="true"><img class="pt-cover" src="/{playbook.ASSETS}/cover.webp" alt="Cover of {escape(playbook.TITLE)}" width="720" height="1080"></a></div>
   </div>
 </header>
 
@@ -1793,7 +1793,7 @@ def insight_card(a):
     if a.get("body"):
         media = (' data-has-audio' if audio_meta(a) else '') + (' data-has-video' if YOUTUBE.get(a["slug"]) else '')   # for the Read / Listen / Watch preference
         return (f'<a class="card insight cat-{c} reveal" data-cat="{c}"{find}{media} href="/insights/{a["slug"]}">'
-                f'<img src="assets/insights/{a["slug"]}/card.webp" alt="" width="800" height="450" loading="lazy">'
+                f'<img src="assets/insights/{a["slug"]}/card.webp" alt="{escape(a["title"])}" width="800" height="450" loading="lazy">'
                 f'<div class="insight-body">{head}<small>{fmt_date(a["date"])}</small>{formats_html(a, audio_meta(a))}</div></a>')
     return (f'<a class="card insight text-only cat-{c} reveal" data-cat="{c}"{find} href="{a["linkedin"]}" {EXT} data-ask="{escape(a["title"])}" data-kind="Insight">'
             f'<div class="insight-body">{head}<small>Read on LinkedIn ↗</small></div></a>')
@@ -1876,7 +1876,7 @@ def watch_view():
     vs = videos()
     if not vs:
         return ""
-    card = lambda v: (f'<a class="vcard" href="/insights/{v["slug"]}#video" data-slug="{v["slug"]}"><span class="vthumb"><img src="{v["thumb"]}" alt="" width="960" height="540" loading="lazy">'
+    card = lambda v: (f'<a class="vcard" href="/insights/{v["slug"]}#video" data-slug="{v["slug"]}"><span class="vthumb"><img src="{v["thumb"]}" alt="Video: {escape(v["title"])}" width="960" height="540" loading="lazy">'
                       f'<span class="vplay" aria-hidden="true"></span><span class="vlen">{v["mins"]} min</span></span>'
                       f'<span class="vcard-body"><span class="eyebrow">{escape(v["topic"])}</span><b>{escape(v["title"])}</b></span></a>')
     # the videos by subject, one row each (VIDEO_ROWS); any video not in a row goes in "More videos"
@@ -2034,7 +2034,7 @@ def video_embed(a):
         return ""
     return (f'<figure class="post-video media-panel" id="video" data-video="{escape(json.dumps(v), quote=True)}"><div class="post-video-frame">'
             f'<a class="vfacade" href="https://youtu.be/{v["id"]}" {EXT} aria-label="Play the video: {escape(a["title"])}">'
-            f'<img src="{v["thumb"]}" alt="" width="960" height="540" loading="lazy"><span class="vplay" aria-hidden="true"></span>'
+            f'<img src="{v["thumb"]}" alt="Video: {escape(a["title"])}" width="960" height="540" loading="lazy"><span class="vplay" aria-hidden="true"></span>'
             f'<span class="vlen">{v["mins"]} min</span></a></div>'
             f'<figcaption><span>Watch it: the narration with the charts.</span><span class="vresume" hidden></span>{yt_subscribe()}</figcaption></figure>')
 
@@ -2370,7 +2370,7 @@ def article_page(a, full):
       {formats_html(a, m, linked=True)}
     </div>
   </header>
-  <div class="wrap post-cover"><img src="assets/insights/{a["slug"]}/cover.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
+  <div class="wrap post-cover"><img src="assets/insights/{a["slug"]}/cover.webp" alt="{escape(a["title"])}" width="1600" height="900" fetchpriority="high"></div>
   <div class="wrap narrow" id="read">
     {audio_player(a, m) if m else ""}
     {video_embed(a)}
