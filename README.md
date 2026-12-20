@@ -272,13 +272,22 @@ article) is made from `src/toolkits/which-prioritization-method.html`: `node src
 ## Playbook Templates (`/playbook-templates`)
 
 The ten templates from the appendix of *The Product Manager's Playbook*, to fill in on the page, copy as text, print,
-or download. What a visitor types stays in their browser (`assets/js/playbook-templates.js`, localStorage only).
+download, or save to a Product Advisory Learning account. What a visitor types stays in their browser
+(`assets/js/playbook-templates.js`, localStorage only) until they choose **Save to my account** on a template.
+
+- **In Learning.** Learning's toolkit (assessment.productadvisory.co/my-tools) runs this page with `?embed=1`, like the
+  other tools: one saved copy is one template, so the page shows that template only (or, for a new one, a choice of the
+  ten), keeps it in the page, and hands each change to Learning through `save.js`. Links: `#t=<data>[&doc=<id>]`.
+  `assets/js/playbook-templates-core.js` (built by `build.py` from the JSON and `src/toolkits/playbook-templates-core.tpl.js`)
+  has the fields and the encoding; Learning loads it to read a saved template and to make its CSV. Answers are capped
+  at 600 characters each so a full template stays under Learning's 20,000-character limit.
 
 - The templates are data in `src/toolkits/playbook-templates.json`. `tests/playbook-templates.test.py` checks every
   label, hint and checklist line against `src/books/playbook/md/19-appendix.md`, so the page can't drift from the book.
 - After changing the JSON: `python3 src/build.py`, then remake the files:
   - Word: `python3 src/toolkits/make-playbook-templates.py` (needs `pip install python-docx`)
-  - PDF: `node src/toolkits/render-playbook-templates.mjs` (needs Playwright)
+  - PDF: `python3 src/toolkits/make-playbook-templates-pdf.py` (needs `pip install reportlab`): a fillable PDF in the
+    same style as the other downloads (logo, cyan fields, standard footer). Both files use the logos in `src/toolkits/brand/`.
   - then `python3 src/build.py` again, so the Download everything ZIP picks them up.
 - Linked from the Toolkits page, the book's page and the book's appendix chapter.
 

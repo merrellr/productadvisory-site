@@ -2624,3 +2624,17 @@ ol.pt-fields > li label::before { content: counter(pt) ". "; color: var(--cyan-i
   body.pt-print-one .pt-tpl:not(.pt-print-on) { display: none !important; }
 }
 .page-head .btn-row + .tool-links-top { margin-top: 14px; }
+/* inside Learning (html.pa-embed): one template, named, or a choice of the ten for a new one */
+.pt-embed-bar, .pt-choose { display: none; }
+html.pa-embed .pt-embed-bar { display: block; margin-bottom: 14px; }
+html.pa-embed .pt-choosing .pt-choose { display: block; }
+html.pa-embed .pt-intro, html.pa-embed .pt-jump, html.pa-embed .pt-saved, html.pa-embed [data-pt-act="save"],
+html.pa-embed .pt-choosing .pt-tpl, html.pa-embed .pt-choosing .pt-embed-bar, html.pa-embed .pt-choosing .sc-tips,
+.pt-one .pt-tpl:not(.pt-on) { display: none !important; }
+.pt-choose h2 { margin: 0 0 4px; }
+.pt-choose-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 14px; }
+.pt-pick { display: grid; grid-template-columns: 40px 1fr; gap: 2px 12px; align-items: start; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+.pt-pick:hover, .pt-pick:focus-visible { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 25%, transparent); }
+.pt-pick .pt-letter { grid-row: span 2; }
+.pt-pick b { color: var(--navy); }
+.pt-pick small { color: var(--muted); font-size: .85rem; line-height: 1.4; }

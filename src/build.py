@@ -1129,14 +1129,14 @@ def pt_block(t, b, bi):
         out, n = [], 0
         for part in b["parts"]:
             if isinstance(part, list):
-                out.append(f'<input class="pt-blank" data-k="{k}-{n}" aria-label="{escape(part[0])}" placeholder="{escape(part[0])}" size="{max(10, len(part[0]))}">')
+                out.append(f'<input class="pt-blank" data-k="{k}-{n}" aria-label="{escape(part[0])}" placeholder="{escape(part[0])}" maxlength="600" size="{max(10, len(part[0]))}">')
                 n += 1
             else:
                 out.append(escape(part))
         return f'<p class="pt-sentence" data-pt-block="sentence">{"".join(out)}</p>'
     if b["type"] == "fields":
         tag = "ol" if b.get("numbered") else "ul"
-        items = "".join(f'<li class="field"><label for="{k}-{n}">{escape(lab)}</label><textarea id="{k}-{n}" data-k="{k}-{n}" rows="2" placeholder="{escape(hint)}"></textarea></li>'
+        items = "".join(f'<li class="field"><label for="{k}-{n}">{escape(lab)}</label><textarea id="{k}-{n}" data-k="{k}-{n}" rows="2" maxlength="600" placeholder="{escape(hint)}"></textarea></li>'
                         for n, (lab, hint) in enumerate(b["fields"]))
         return f'<{tag} class="pt-fields" data-pt-block="fields">{items}</{tag}>'
     if b["type"] == "checklist":
@@ -1146,7 +1146,7 @@ def pt_block(t, b, bi):
             groups.append(f'<fieldset class="pt-group"><legend>{escape(head)}</legend>{boxes}</fieldset>')
         return f'<div class="pt-checklist" data-pt-block="checklist">{"".join(groups)}</div>'
     if b["type"] == "columns":
-        cols = "".join(f'<div class="field"><label for="{k}-{n}">{escape(lab)}</label><textarea id="{k}-{n}" data-k="{k}-{n}" rows="6" placeholder="{escape(hint)}"></textarea></div>'
+        cols = "".join(f'<div class="field"><label for="{k}-{n}">{escape(lab)}</label><textarea id="{k}-{n}" data-k="{k}-{n}" rows="6" maxlength="600" placeholder="{escape(hint)}"></textarea></div>'
                        for n, (lab, hint) in enumerate(b["columns"]))
         return f'<div class="pt-columns" data-pt-block="columns">{cols}</div>'
     if b["type"] == "split":
@@ -1157,11 +1157,46 @@ def pt_block(t, b, bi):
     if b["type"] == "table":
         head = "".join(f'<th scope="col">{escape(h)}</th>' for h in b["head"])
         rows = "".join(f'<tr><th scope="row">{escape(r[0])}</th><td>{escape(r[1])}</td><td>{escape(r[2])}</td>'
-                       f'<td><input data-k="{k}-{n}" aria-label="Your measure for {escape(r[0])}" placeholder="Your measure"></td></tr>' for n, r in enumerate(b["rows"]))
+                       f'<td><input data-k="{k}-{n}" aria-label="Your measure for {escape(r[0])}" maxlength="600" placeholder="Your measure"></td></tr>' for n, r in enumerate(b["rows"]))
         return f'<div class="pt-table-wrap"><table class="pt-table" data-pt-block="table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
     if b["type"] == "note":
         return f'<p class="pt-note" data-pt-block="note">{escape(b["text"])}</p>'
     raise ValueError(b["type"])
+
+
+def pt_fields(t):
+    """Every answer a template holds, in page order: {k, kind, label, group}. The keys are the same as the page's
+    data-k (without the template id), so a saved copy and the page agree."""
+    out = []
+    for bi, b in enumerate(t["blocks"]):
+        ty = b["type"]
+        if ty == "sentence":
+            blanks = [p[0] for p in b["parts"] if isinstance(p, list)]
+            out += [{"k": f"{bi}-{n}", "kind": "text", "label": lab, "group": "Statement"} for n, lab in enumerate(blanks)]
+        elif ty in ("fields", "columns"):
+            out += [{"k": f"{bi}-{n}", "kind": "text", "label": lab, "group": ""} for n, (lab, _) in enumerate(b[ty])]
+        elif ty == "checklist":
+            out += [{"k": f"{bi}-{g}-{n}", "kind": "check", "label": it, "group": head}
+                    for g, (head, items) in enumerate(b["groups"]) for n, it in enumerate(items)]
+        elif ty == "split":
+            out += [{"k": f"{bi}-{n}", "kind": "number", "label": it, "group": b["label"]} for n, it in enumerate(b["items"])]
+        elif ty == "table":
+            out += [{"k": f"{bi}-{n}", "kind": "text", "label": r[0], "group": "Your measures"} for n, r in enumerate(b["rows"])]
+    return out
+
+
+def playbook_templates_core():
+    """assets/js/playbook-templates-core.js: the templates' fields and the save-link encoding, from the JSON, for the
+    page and for Learning (which reads a saved template with it)."""
+    d = pt_data()
+    data = [{"id": t["id"], "letter": t["letter"], "title": t["title"], "use": t["use"],
+             "chapters": [{"n": n, "title": pt_chapter(n)[1]} for n in t["chapters"]], "fields": pt_fields(t)} for t in d["templates"]]
+    with open(os.path.join(ROOT, "src", "toolkits", "playbook-templates-core.tpl.js")) as f:
+        js = f.read().replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    path = os.path.join(OUT, "assets", "js", "playbook-templates-core.js")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(js)
 
 
 def pt_card(t):
@@ -1173,7 +1208,7 @@ def pt_card(t):
             f'      <div class="pt-head"><span class="pt-letter" aria-hidden="true">{t["letter"]}</span><div><h2>{title} template</h2><p class="muted">{escape(t["use"])}</p></div></div>\n'
             f'      {blocks}\n'
             f'      <div class="pt-foot"><p class="pt-from">From the book: {read}</p>\n'
-            f'        <div class="btn-row"><button type="button" class="btn sm ghost" data-pt-act="copy">Copy as text</button><button type="button" class="btn sm ghost" data-pt-act="print">Print or save as PDF</button><button type="button" class="btn sm ghost" data-pt-act="clear">Clear</button></div>\n'
+            f'        <div class="btn-row"><button type="button" class="btn sm ghost" data-pt-act="copy">Copy as text</button><button type="button" class="btn sm ghost" data-pt-act="print">Print or save as PDF</button><button type="button" class="btn sm ghost" data-pt-act="clear">Clear</button><button type="button" class="btn sm" data-pt-act="save">Save to my account</button></div>\n'
             f'        <p class="form-status" role="status" data-pt-status></p></div>\n'
             f'    </section>')
 
@@ -1184,6 +1219,7 @@ def playbook_templates():
     d = pt_data()
     jump = "".join(f'<a href="#{t["id"]}"><b>{t["letter"]}</b> {escape(t["title"])}</a>' for t in d["templates"])
     cards = "\n    ".join(pt_card(t) for t in d["templates"])
+    choose = "".join(f'<button type="button" class="pt-pick" data-pt-pick="{t["id"]}"><span class="pt-letter" aria-hidden="true">{t["letter"]}</span><b>{escape(t["title"])}</b><small>{escape(t["use"])}</small></button>' for t in d["templates"])
     book = f"/{playbook.LANDING}"
     body = f'''<header class="page-head">
   <div class="wrap">
@@ -1196,9 +1232,14 @@ def playbook_templates():
 
 <section style="padding-top:28px">
   <div class="wrap pt">
+    <div class="pt-embed-bar">
+      <div class="field sc-title"><label for="pt-title">Name this template</label><input id="pt-title" maxlength="100" placeholder="For example: Onboarding redesign brief"></div>
+    </div>
+    <div class="pt-choose"><h2>Choose a template</h2><p class="muted">Ten templates from <i>{escape(playbook.TITLE)}</i>. Pick one to fill in; what you type is saved to your account.</p>
+      <div class="pt-choose-grid">{choose}</div></div>
     <blockquote class="pt-intro"><p>{escape(d["intro"])}</p><cite>From the appendix of the book</cite></blockquote>
     <nav class="pt-jump" aria-label="The ten templates">{jump}</nav>
-    <p class="muted pt-saved">What you type is kept in this browser, so it is here when you come back. Clear a template to start it again.</p>
+    <p class="muted pt-saved">What you type is kept in this browser, so it is here when you come back. Clear a template to start it again, or save it to a free Product Advisory Learning account.</p>
     {cards}
     <div class="card tint tool-files"><div><h3>Prefer a file?</h3><p class="muted">All ten templates in one Word document (it opens in Google Docs too) or one printable PDF.</p></div>
       <div class="btn-row"><a class="btn sm ghost" href="{PT_FILES[0]}" download>Download the Word file</a><a class="btn sm ghost" href="{PT_FILES[1]}" {EXT}>Download the PDF</a></div></div>
@@ -1216,6 +1257,8 @@ def playbook_templates():
     {tools_nav("templates", bottom=True)}
   </div>
 </section>
+<script src="assets/js/save.js"></script>
+<script src="assets/js/playbook-templates-core.js"></script>
 <script src="assets/js/playbook-templates.js"></script>'''
     names = [t["title"] for t in d["templates"]]
     write("playbook-templates.html", page("playbook-templates.html", "Playbook Templates: 10 Free Product Templates",
@@ -2517,7 +2560,7 @@ def toolkit_zip_label():
 def build_all():
     check_search_pages()
     toolkit_zip()
-    home(); services(); toolkits(); insights(); about(); contact(); book(); scorecard(); ai_use_cases(); build_buy_partner(); impact_score(); ai_readiness(); playbook_templates(); preferences(); legal(); notfound(); sitemap(); llms(); podcast(); episodes_json(); listen_page()
+    home(); services(); toolkits(); insights(); about(); contact(); book(); scorecard(); ai_use_cases(); build_buy_partner(); impact_score(); ai_readiness(); playbook_templates(); playbook_templates_core(); preferences(); legal(); notfound(); sitemap(); llms(); podcast(); episodes_json(); listen_page()
     playbook.build(page, write, ld, ORG, SITE, cta_band, published(),
                    tools={"player": audio_player, "minutes": listen_minutes, "clock": clock, "fmt_icon": fmt_icon}, xml_escape=escape)
 
