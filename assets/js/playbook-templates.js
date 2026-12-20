@@ -2,7 +2,8 @@
    On the public page what you type is kept in this browser only (localStorage), never sent anywhere. Each template can
    be copied as plain text (to paste into Docs, Notion or Confluence), printed on its own, cleared, or saved to a
    Product Advisory Learning account (one saved copy is one template; see save.js).
-   Inside Learning's toolkit (?embed=1) the page shows one template at a time, or a choice of the ten for a new one,
+   Inside Learning's toolkit (?embed=1) the page shows one template at a time, or a choice of the ten for a new one
+   (or, with &pick=<template id>, that template),
    keeps it in the page only, and hands each change to Learning, which saves it.
    The page is built by src/build.py from src/toolkits/playbook-templates.json; the fields and the save-link encoding
    are in assets/js/playbook-templates-core.js, built from the same file. */
@@ -77,7 +78,10 @@
     // Learning never links to the public site: the chapters are named, not linked
     root.querySelectorAll('.pt-from a').forEach(function (a) { var s = document.createElement('span'); s.textContent = a.textContent; a.replaceWith(s); });
     var h = P.readHash('t'), s = h ? C.decode(h.data) : null;
+    // a new one opened from a lesson: ?embed=1&pick=<template id> goes straight to that template (saved on its first change)
+    var pick = new URLSearchParams(location.search).get('pick');
     if (s) choose(s, false);
+    else if (pick && C.byId[pick]) choose(C.blank(pick), false);
     else root.classList.add('pt-choosing');
     root.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-pt-pick]');
