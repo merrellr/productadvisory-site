@@ -6,6 +6,22 @@ LINKEDIN = "https://www.linkedin.com/company/productadvisory"
 SLACK = "https://join.slack.com/t/productadvisory-group/shared_invite/zt-44yvu9gg2-IKHEFs8A9CARJBsBhat2JQ"
 PORTFOLIO = "https://portfolio.productadvisory.co/"
 SITE = "https://www.productadvisory.co/"
+# Robert Merrell, the author of the articles and the book: one entity, linked to his LinkedIn and portfolio, so search
+# engines connect the site, the book and the person (the full node is on the About page).
+PERSON = {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": "Robert Merrell", "url": PORTFOLIO,
+          "sameAs": ["https://www.linkedin.com/in/robertmerrell/", PORTFOLIO]}
+
+
+def meta_desc(desc, limit=160):
+    """The meta description, at most `limit` characters (Google cuts longer ones off mid-sentence): whole sentences
+    when that keeps most of it, else whole words and an ellipsis. og:description keeps the full text."""
+    if len(desc) <= limit:
+        return desc
+    cut = desc[:limit]
+    end = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+    if end >= 100:
+        return cut[:end + 1]
+    return cut[:cut.rfind(" ")].rstrip(",;:—– ") + "…"
 EXT = 'target="_blank" rel="noopener"'
 
 
@@ -211,7 +227,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full}</title>
-<meta name="description" content="{q(desc)}">
+<meta name="description" content="{q(meta_desc(desc))}">
 <meta property="og:title" content="{q(full)}">
 <meta property="og:description" content="{q(desc)}">
 <meta property="og:type" content="{og_type}">

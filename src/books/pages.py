@@ -130,7 +130,7 @@ def toc_list(current=None, numbered=True):
 
 def book_ld(ORG, SITE):
     return {"@type": "Book", "@id": SITE + LANDING + "#book", "name": TITLE, "alternativeHeadline": SUBTITLE,
-            "author": {"@type": "Person", "name": AUTHOR}, "publisher": ORG, "bookEdition": "Second edition",
+            "author": {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": AUTHOR, "url": "https://portfolio.productadvisory.co/"}, "publisher": ORG, "bookEdition": "Second edition",
             "inLanguage": "en", "isAccessibleForFree": True, "url": SITE + LANDING, "image": f"{SITE}{ASSETS}/cover-og.jpg",
             "numberOfPages": PDF_PAGES, "description": BLURB,
             "workExample": [{"@type": "Book", "bookFormat": "https://schema.org/EBook", "encodingFormat": "application/pdf", "url": SITE + PDF}],
@@ -225,7 +225,7 @@ def chapter_page(e, page, write, ld, ORG, SITE):
         (f'<a class="next" href="{url(nxt)}"><small>Next →</small><b>{escape(nxt["title"])}</b></a>' if nxt else
          f'<a class="next" href="/{DIR}/essentials"><small>Next →</small><b>The Essentials</b></a>') + '</nav>'
     name = f"{label(e)}. {e['title']}" if e["kind"] == "chapter" else e["title"]
-    node = {"@type": "Chapter", "name": e["title"], "url": SITE + url(e)[1:], "isPartOf": {"@id": SITE + LANDING + "#book"}, "author": {"@type": "Person", "name": AUTHOR}}
+    node = {"@type": "Chapter", "name": e["title"], "url": SITE + url(e)[1:], "isPartOf": {"@id": SITE + LANDING + "#book"}, "author": {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": AUTHOR, "url": "https://portfolio.productadvisory.co/"}}
     if e["num"]:
         node["position"] = e["num"]
     body = f'''<article class="post book-page">
@@ -295,7 +295,7 @@ def essentials_page(page, write, ld, ORG, SITE):
 </article>'''
     write(f"{DIR}/essentials.html", page(f"{DIR}/essentials.html", f"The Essentials | {TITLE}",
           f"{TITLE} in brief: every chapter's big idea, key points, checklist and one thing to try this week. Free online and as a PDF.", body,
-          extra_head=NOTES_JS + ld({"@type": "Book", "name": f"{TITLE}: The Essentials", "author": {"@type": "Person", "name": AUTHOR}, "publisher": ORG,
+          extra_head=NOTES_JS + ld({"@type": "Book", "name": f"{TITLE}: The Essentials", "author": {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": AUTHOR, "url": "https://portfolio.productadvisory.co/"}, "publisher": ORG,
                          "isAccessibleForFree": True, "url": SITE + DIR + "/essentials", "isBasedOn": {"@id": SITE + LANDING + "#book"}},
                         crumbs=[("Insights", "insights"), (TITLE, LANDING), ("The Essentials", f"{DIR}/essentials")]),
           image=f"{ASSETS}/cover-essentials-og.jpg", nav="insights.html", og_type="book"))
