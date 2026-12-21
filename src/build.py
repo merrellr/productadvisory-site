@@ -699,6 +699,10 @@ def toolkits():
               {"@type": "WebApplication", "name": "AI Use Case Prioritization", "url": SITE + "ai-use-cases", "applicationCategory": "BusinessApplication", "isAccessibleForFree": True},
               {"@type": "WebApplication", "name": "Build, Buy, or Partner Decision Matrix", "url": SITE + "build-buy-partner", "applicationCategory": "BusinessApplication", "isAccessibleForFree": True},
               {"@type": "WebApplication", "name": "Organizational Impact Score", "url": SITE + "impact-score", "applicationCategory": "BusinessApplication", "isAccessibleForFree": True},
+              {"@type": "WebApplication", "name": "AI Readiness Checklist", "url": SITE + "ai-readiness", "applicationCategory": "BusinessApplication", "isAccessibleForFree": True},
+              {"@type": "WebApplication", "name": "Playbook Templates", "url": SITE + "playbook-templates", "applicationCategory": "BusinessApplication", "isAccessibleForFree": True},
+              {"@type": "DigitalDocument", "name": "Playbook Templates (Word)", "url": SITE + PT_FILES[0], "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "isAccessibleForFree": True},
+              {"@type": "DigitalDocument", "name": "Playbook Templates (fillable PDF)", "url": SITE + PT_FILES[1], "encodingFormat": "application/pdf", "isAccessibleForFree": True},
               {"@type": "DigitalDocument", "name": "Which prioritization method? cheat sheet", "url": SITE + "assets/toolkits/which-prioritization-method.pdf", "encodingFormat": "application/pdf", "isAccessibleForFree": True},
               {"@type": "DigitalDocument", "name": "Build, Buy, or Partner Decision Matrix", "url": SITE + "assets/toolkits/build-buy-partner-matrix.pdf", "encodingFormat": "application/pdf", "isAccessibleForFree": True},
               {"@type": "DigitalDocument", "name": "Organizational Impact Score", "url": SITE + "assets/toolkits/organizational-impact-score.pdf", "encodingFormat": "application/pdf", "isAccessibleForFree": True},
@@ -743,7 +747,7 @@ def about():
     write("about.html", page("about.html", "About Our Product Consultants", "Product Advisory is a product management consulting firm that helps startups and enterprises turn market insight into products people actually want.", body,
           extra_head=ld({"@type": "AboutPage", "name": "About Product Advisory", "url": SITE + "about", "about": ORG, "mainEntity": ORG},
                         {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": "Robert Merrell", "jobTitle": "Founder and Fractional CPO",
-                         "worksFor": ORG, "url": PORTFOLIO, "homeLocation": {"@type": "Place", "name": "Chicago, Illinois"}},
+                         "worksFor": ORG, "url": PORTFOLIO, "sameAs": PERSON["sameAs"], "homeLocation": {"@type": "Place", "name": "Chicago, Illinois"}},
                         crumbs=[("About", "about")]), image=og("about")))
 
 
@@ -2324,7 +2328,7 @@ def article_page(a, full):
     m = audio_meta(a)
     art = {"@type": "BlogPosting", "headline": a["title"], "description": a.get("description") or a["dek"],
            "image": f"{SITE}assets/insights/{a['slug']}/og.jpg", "datePublished": a["date"], "dateModified": a.get("updated") or a["date"],
-           "mainEntityOfPage": url, "articleSection": a["topic"], "author": ORG, "publisher": ORG, "isPartOf": {"@id": SITE + "insights#blog"}}
+           "mainEntityOfPage": url, "articleSection": a["topic"], "author": PERSON, "publisher": ORG, "isPartOf": {"@id": SITE + "insights#blog"}}
     if a.get("keywords"):
         art["keywords"] = ", ".join(a["keywords"].split())
     if a.get("linkedin"):
