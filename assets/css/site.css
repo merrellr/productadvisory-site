@@ -2421,6 +2421,23 @@ html.cp-open .pa-compass-fab { display: none; }
 .cw-panel .ask-suggest button { font-size: .82rem; padding: 5px 10px; }
 .cw-panel .ask-out { margin-top: 12px; max-width: none; max-height: none; flex: 1 1 auto; min-height: 0; overflow: auto; box-shadow: none; padding: 12px; border-radius: 14px; }
 html.cw-open .pa-compass-fab { border-color: var(--primary); }
+/* After the first question the panel is a chat: answers stack, the box sits at the bottom, the intro and Try: go */
+.cw-acts { display: inline-flex; align-items: center; gap: 4px; }
+.cw-new { font: inherit; font-size: .82rem; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--ink-2); border-radius: var(--pill); padding: 5px 12px; cursor: pointer; }
+.cw-new:hover { border-color: var(--cyan); color: var(--navy); }
+.cw-new:focus-visible { outline: 3px solid var(--cyan); outline-offset: 1px; }
+.cw-new[hidden] { display: none; }
+.cw-panel.cw-chat .cw-intro, .cw-panel.cw-chat .cw-suggest { display: none; }
+.cw-panel.cw-chat .cw-out { order: 1; margin-top: 4px; border: 0; padding: 4px 2px; background: transparent; }
+.cw-panel.cw-chat .cw-ask { order: 2; margin-top: 10px; }
+.cw-panel.cw-chat .cw-head { order: 0; }
+.ask-turn + .ask-turn { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.ask-turn .ask-q { margin-left: auto; width: fit-content; max-width: 88%; padding: 8px 14px; border-radius: 16px 16px 4px 16px; background: var(--band); }
+.ask-turn:not(:last-child) .ask-handoff { display: none; }
+.ask-srcs { margin-top: 8px; }
+.ask-srcs > summary { cursor: pointer; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 4px 0; }
+.ask-srcs > summary:hover { color: var(--navy); }
+.ask-srcs > summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }   /* the "talk to a person" offer only under the latest answer */
 @media (max-width: 760px) {
   .cw-panel { right: 8px; left: 8px; bottom: 74px; width: auto; max-height: calc(100vh - 100px); border-radius: 18px; }
 }
