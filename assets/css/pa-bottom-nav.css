@@ -1,0 +1,43 @@
+/* Mobile bottom navigation (pa-bnav). Phones only: hidden from 768px up, so tablet and desktop layouts are unchanged.
+   Self contained so Product Advisory Learning can reuse it: it reads the host site's colors when they exist
+   (--bg, --card, --line, --ink, --muted, --primary) and falls back to its own. Markup: src/parts.py bottom_nav(). */
+.pa-bnav { display: none; }
+
+@media (max-width: 767px) {
+  :root { --pa-bnav-h: 60px; --pa-bnav-space: calc(var(--pa-bnav-h) + env(safe-area-inset-bottom, 0px)); }
+  .pa-bnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 49;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--bg, #ffffff) 94%, transparent);
+    backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-top: 1px solid var(--line, #dde3ec);
+  }
+  .pa-bnav-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-width: 0; height: var(--pa-bnav-h); padding: 6px 0 4px;
+    color: var(--muted, #5b6676); text-decoration: none; border-radius: 12px;
+    font-size: 11px; line-height: 1.1; font-weight: 600; letter-spacing: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pa-bnav-item svg { width: 22px; height: 22px; flex: none; }
+  .pa-bnav-lbl { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  .pa-bnav-item:hover { color: var(--ink, #14202e); }
+  .pa-bnav-item:focus-visible { outline: 2px solid var(--primary, #1667c2); outline-offset: -4px; }
+  .pa-bnav-item[aria-current="page"] { color: var(--primary, #1667c2); }
+  .pa-bnav-item { position: relative; }
+  .pa-bnav-item[aria-current="page"]::before {
+    content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 3px; transform: translateX(-50%);
+    border-radius: 0 0 3px 3px; background: currentColor;
+  }
+
+  /* Room for the bar: page content scrolls clear of it, and floating bits (notes, Compass, the consent
+     banner, toasts, the audio player) sit just above it. */
+  body:has(> .pa-bnav) { padding-bottom: var(--pa-bnav-space); }
+  body:has(> .pa-bnav) :is(.shared-bar, .consent, .toast, .listen-mini, .pa-notes-fab, .pa-notes-panel:not(.from-rail), .pa-note-toast, .pa-compass-fab, .cw-panel) {
+    translate: 0 calc(-1 * var(--pa-bnav-space));
+  }
+  body:has(> .pa-bnav) .cw-panel { max-height: calc(100vh - 100px - var(--pa-bnav-space)); }
+}
+
+@media print { .pa-bnav { display: none !important; } }

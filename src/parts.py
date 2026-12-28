@@ -109,7 +109,6 @@ def tiny(path):
             f'stroke-linejoin="round" aria-hidden="true">{path}</svg>')
 
 
-SEARCH = tiny('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')
 SLIDERS = tiny('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>')
 MOON = tiny('<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/>')
 MENU = tiny('<path d="M4 7h16M4 12h16M4 17h16"/>')
@@ -196,7 +195,6 @@ def header(page):
     <nav class="nav-links" aria-label="Main">{links}<button type="button" class="m-only linklike nav-help" data-action="help">Help</button><button type="button" class="m-only linklike nav-help" data-action="tour" hidden>Take the site tour</button><button type="button" class="m-only linklike nav-help" data-action="theme">Light / dark mode</button><a class="m-only" href="preferences.html">Make it yours</a><a class="m-only" href="{BOOK}">Book a free call</a></nav>
     <div class="nav-tools">
       <button type="button" class="icon-btn help-btn" data-action="help" data-help-anchor data-tours="{help_tours()}" aria-label="Help: tours of the site, answers and how to reach us" title="Help">{HELP}<span class="help-lbl">Help</span></button>
-      <button class="icon-btn" data-action="palette" aria-label="Search the site (command menu)">{SEARCH}<span class="k-hint"><kbd class="mod-key">⌘</kbd><kbd>K</kbd></span></button>
       <a class="icon-btn prefs-btn" href="preferences.html" aria-label="Make it yours: change how this site looks" title="Make it yours">{SLIDERS}</a>
       <button class="icon-btn" data-action="theme" aria-label="Toggle light or dark" title="Light / dark">{MOON}</button>
       <a class="btn sm nav-cta" href="{BOOK}">Book a call</a>
@@ -205,6 +203,30 @@ def header(page):
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>'''
+
+
+# Mobile bottom bar: the six main pages in one row, on phones only (pa-bottom-nav.css hides it from 768px up).
+# Self contained (its own class names, icons and stylesheet), so Product Advisory Learning can reuse it as is:
+# pass its own (href, label, icon) list and current page.
+BNAV_ICONS = {
+    "home": '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+    "services": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/>',
+    "toolkits": '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    "insights": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
+    "about": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+    "contact": '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+}
+BNAV = [("index.html", "Home", "home"), ("services.html", "Services", "services"), ("toolkits.html", "Toolkits", "toolkits"),
+        ("insights.html", "Insights", "insights"), ("about.html", "About", "about"), ("contact.html", "Contact", "contact")]
+
+
+def bottom_nav(current, items=BNAV, icons=BNAV_ICONS, label="Main pages"):
+    def item(href, text, ico):
+        on = ' aria-current="page"' if href == current else ""
+        return (f'<a class="pa-bnav-item" href="{href}"{on}>'
+                f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icons[ico]}</svg>'
+                f'<span class="pa-bnav-lbl">{text}</span></a>')
+    return f'<nav class="pa-bnav" aria-label="{label}">{"".join(item(*i) for i in items)}</nav>'
 
 
 FOOTER = f'''<footer class="site">
@@ -277,6 +299,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 {FONTS}
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pa-bottom-nav.css">
 <script src="assets/js/prefs.js"></script>
 <script src="assets/js/site.js" defer></script>
 {extra_head}</head>
@@ -290,6 +313,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {body}
 </main>
 {FOOTER}
+{bottom_nav(nav or file)}
 </body>
 </html>
 '''

@@ -309,9 +309,10 @@
         "p": "Product+ articles you can read, listen to as a podcast, or watch."
       },
       {
-        "s": "[data-action=palette]",
-        "t": "Search",
-        "p": "Find any page, tool or article. Press Ctrl+K (⌘K on a Mac) from anywhere."
+        "s": ".help-btn",
+        "alt": ".menu-btn",
+        "t": "Help and search",
+        "p": "Open Help to find any page, tool or article, take a tour or reach us. Ctrl+K (⌘K on a Mac) opens search from anywhere."
       },
       {
         "s": ".prefs-btn",
