@@ -2,7 +2,7 @@
 
 # 8. Building and Leading the Product Team
 
-**The big idea.** How a team works together matters more than who is on it. Build psychological safety, clarity and stable, mission-driven teams, with the product trio at the core.
+**The big idea.** How a team works together matters more than who is on it. Build psychological safety, clarity and stable, mission driven teams, with the product trio at the core.
 
 **Key points**
 
@@ -32,7 +32,7 @@
 
 **Key points**
 
-- A **one-page brief:** problem, measure, who it's for, what's known and assumed, scope, **out of scope,** must-haves and open questions.
+- A **one page brief:** problem, measure, who it's for, what's known and assumed, scope, **out of scope,** must haves and open questions.
 - **User stories** need concrete acceptance criteria, including **privacy, audit and accessibility.**
 - Involve **design from the first conversation** and design for the real environment.
 - Bring **engineers in early** to shape solutions, and treat estimates as forecasts.
@@ -44,17 +44,17 @@
 
 **Checklist**
 
-- [ ] Does significant work start with a one-page brief?
+- [ ] Does significant work start with a one page brief?
 - [ ] Do acceptance criteria include privacy, audit and accessibility?
 - [ ] Does "done" include testing, security and measurement?
 - [ ] Do launches have a readiness review and rollback plan?
-- [ ] Are AI-generated requirements and code reviewed by accountable people?
+- [ ] Are AI generated requirements and code reviewed by accountable people?
 
 **Try this week.** Write the brief for your next big piece of work with the whole trio in under an hour. Pay attention to "out of scope."
 
-# 10. Data, Analytics and Evidence-Based Decisions
+# 10. Data, Analytics and Evidence Based Decisions
 
-**The big idea.** Be data-informed, not data-driven. Agree on a North Star and the inputs that drive it, watch retention honestly, and pair numbers with stories.
+**The big idea.** Be data informed, not data driven. Agree on a North Star and the inputs that drive it, watch retention honestly, and pair numbers with stories.
 
 **Key points**
 
@@ -102,4 +102,4 @@
 - [ ] Do you maintain a trust package?
 - [ ] Is every AI data flow covered by the right agreements?
 
-**Try this week.** Walk your most sensitive workflow with engineering, design and compliance: what data, who can see it, is it logged, and can a keyboard-only user complete it?
+**Try this week.** Walk your most sensitive workflow with engineering, design and compliance: what data, who can see it, is it logged, and can a keyboard only user complete it?

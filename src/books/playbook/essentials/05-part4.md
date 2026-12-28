@@ -26,14 +26,14 @@
 
 **Try this week.** Arrange half a day watching a user at work for each member of the trio. Bring back one workaround, one frustration and one moment the product helped.
 
-# 13. Go-to-Market and Launch
+# 13. Go to Market and Launch
 
 **The big idea.** Building the product is half the job. A launch gets value into customers' hands and heads, with the right message for each audience and teams ready to carry it.
 
 **Key points**
 
 - A GTM plan answers **who, what message, which channels, what price, how customers succeed and how you'll measure it.**
-- Choose a motion, or blend: **sales-led, product-led or partner-led.**
+- Choose a motion, or blend: **sales led, product led or partner led.**
 - Write **messaging per role:** the problem they feel, the outcome they want, the proof they need.
 - **Tier launches** and decide the tier when the work is planned.
 - **Enable sales and success** with the story, a demo, objections, boundaries and practice.
@@ -72,7 +72,7 @@
 
 - [ ] Do you track net and gross revenue retention?
 - [ ] Is time to first value defined and tracked?
-- [ ] Does every at-risk account have an owner and a plan?
+- [ ] Does every at risk account have an owner and a plan?
 - [ ] Do success and product teams meet regularly?
 - [ ] Do you build advocacy with permission and accurate claims?
 

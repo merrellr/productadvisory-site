@@ -7,7 +7,7 @@
 **Key points**
 
 - Partner to **complete the product, extend reach, strengthen the outcome or accelerate innovation.**
-- Types: **technology and integration, platform and marketplace, channel, services, and strategic co-development.**
+- Types: **technology and integration, platform and marketplace, channel, services, and strategic joint development.**
 - Assess **mutual value, customer overlap, workflow fit, incentive alignment, commitment and risk.**
 - Start with a **pilot,** name **owners on both sides,** agree shared measures.
 - Ecosystems grow from **open, documented interfaces,** a partner program and shared success stories.
@@ -33,7 +33,7 @@
 **Key points**
 
 - **Configure, don't customize.** Push customer differences toward standard, configurable and extensible options.
-- Scale technology with **multi-tenancy, standard integrations, service level objectives, error budgets and observability.**
+- Scale technology with **multitenancy, standard integrations, service level objectives, error budgets and observability.**
 - Protect quality with **capacity allocation,** automation, flags and blameless reviews.
 - Make compliance systematic: **certifications early,** compliance built into the platform.
 - Expand **one direction at a time,** from a strong core.
@@ -44,13 +44,13 @@
 
 **Checklist**
 
-- [ ] Do you have a rule for customer-specific requests?
+- [ ] Do you have a rule for customer specific requests?
 - [ ] Do you have SLOs and an error budget?
 - [ ] Will monitoring catch silent integration failures?
 - [ ] Are teams organized around customer journeys?
 - [ ] Is cost per customer, including AI, tracked?
 
-**Try this week.** List every customer-specific setting and code path. Mark each: make it configuration for all, move it to a partner, or retire it.
+**Try this week.** List every customer specific setting and code path. Mark each: make it configuration for all, move it to a partner, or retire it.
 
 # 17. Building AI Products and Leading with AI Agents
 

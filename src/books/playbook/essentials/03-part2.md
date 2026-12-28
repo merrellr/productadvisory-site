@@ -21,14 +21,14 @@
 - [ ] Is your vision one sentence about the customer's world?
 - [ ] Does your strategy contain a diagnosis, policy and actions?
 - [ ] Does your positioning start from what customers would do without you?
-- [ ] Is there a written, shared not-doing list?
+- [ ] Is there a written, shared not doing list?
 - [ ] Could a competitor with the same AI tools copy your advantage in a quarter?
 
 **Try this week.** Write your strategy on one page. Ask a new engineer to name two ideas it rules out. If they can't, rewrite it.
 
 # 5. Prioritization and Outcome Roadmaps
 
-**The big idea.** Roadmaps communicate direction, not promises. Frame work as outcomes, show confidence honestly, and make the trade-offs visible, including the capacity that keeps the product healthy.
+**The big idea.** Roadmaps communicate direction, not promises. Frame work as outcomes, show confidence honestly, and make the tradeoffs visible, including the capacity that keeps the product healthy.
 
 **Key points**
 
@@ -96,10 +96,10 @@
 
 **Checklist**
 
-- [ ] Is each product measured for its life-cycle stage?
+- [ ] Is each product measured for its life cycle stage?
 - [ ] Does leadership discuss a shared portfolio map?
 - [ ] Is the horizon split explicit?
 - [ ] Do you have a responsible retirement plan for declining products?
-- [ ] Have you asked whether an AI-native approach could replace your core?
+- [ ] Have you asked whether an AI native approach could replace your core?
 
 **Try this week.** Plot your products or modules by growth and margin, label each stage, and write one word for each: invest, hold, fix or retire.

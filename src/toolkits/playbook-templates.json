@@ -8,7 +8,7 @@
        {"type": "sentence", "parts": [["Who"], " need to ", ["goal or job"], ", but ", ["obstacle"], ", which leads to ", ["consequence, ideally measurable"], ". Today they ", ["current workaround"], ", which falls short because ", ["gap"], "."]},
        {"type": "checklist", "groups": [["Check it", ["It names a specific person, not \"users.\"", "It contains no solution.", "The consequence is something the customer cares about, in their terms.", "Evidence could prove it wrong."]]]}
      ]},
-    {"id": "one-page-product-strategy", "letter": "B", "title": "One-page product strategy", "chapters": [4],
+    {"id": "one-page-product-strategy", "letter": "B", "title": "One page product strategy", "chapters": [4],
      "use": "To put the whole strategy on one page the team can read, argue with and act on.",
      "blocks": [
        {"type": "fields", "fields": [
@@ -33,11 +33,11 @@
          ["What we assume", "The riskiest assumptions, and how and when you will test them."],
          ["Scope", "What is in the first slice."],
          ["Out of scope", "What is explicitly not included, and why."],
-         ["Must include", "Non-negotiable requirements: privacy, security, audit, accessibility, performance."],
+         ["Must include", "Nonnegotiable requirements: privacy, security, audit, accessibility, performance."],
          ["Open questions", "What the team will answer as it builds."],
          ["Decision log", "Dated decisions, with the reasoning."]]}
      ]},
-    {"id": "one-page-roadmap", "letter": "D", "title": "One-page roadmap", "chapters": [5],
+    {"id": "one-page-roadmap", "letter": "D", "title": "One page roadmap", "chapters": [5],
      "use": "To show what is committed, what is likely and what you are still exploring, and how the quarter's capacity is split.",
      "blocks": [
        {"type": "columns", "columns": [
@@ -52,7 +52,7 @@
        {"type": "fields", "numbered": true, "fields": [
          ["Problem and customers", "From discovery, with evidence."],
          ["Revenue effect", "New customers, expansion, churn prevented, price supported. Show a low, likely and high case, with assumptions."],
-         ["Cost to build", "Product, design and engineering time; third-party costs."],
+         ["Cost to build", "Product, design and engineering time; third party costs."],
          ["Cost to run", "Hosting, support, maintenance, AI model costs, partner fees, per customer and in total."],
          ["Effect on unit economics", "Gross margin, payback period, retention."],
          ["Risks", "What has to be true, and what could go wrong."],
@@ -68,22 +68,22 @@
          ["Scope and duration", "Teams, sites, users and dates. Usually 60 to 90 days."],
          ["Responsibilities", "What each side provides, including data, people and time."],
          ["Price", "The pilot fee."],
-         ["Decision-maker and date", "Who decides, and when."],
+         ["Decision maker and date", "Who decides, and when."],
          ["Expansion terms", "The price, scope and timeline that apply if the threshold is met."]]}
      ]},
     {"id": "launch-readiness-checklist", "letter": "G", "title": "Launch readiness checklist", "chapters": [9, 13],
-     "use": "In the weeks before a launch: check product, trust, customers, go-to-market and support are all ready.",
+     "use": "In the weeks before a launch: check product, trust, customers, go to market and support are all ready.",
      "blocks": [
        {"type": "checklist", "groups": [
          ["Product", ["Acceptance criteria met; known issues documented.", "Outcome measures instrumented and baseline recorded.", "Feature flags and rollout plan in place."]],
          ["Quality, security and trust", ["Testing complete, including accessibility.", "Security review and, where relevant, privacy impact assessment done.", "For AI features: evaluation results meet thresholds; monitoring in place."]],
          ["Customers", ["Release notes and help content ready.", "Training materials ready; customer approvals obtained where required."]],
-         ["Go-to-market", ["Launch tier agreed.", "Messaging by audience approved, with claims supported by evidence.", "Sales and customer success enabled: story, demo, objections, boundaries, practice."]],
+         ["Go to market", ["Launch tier agreed.", "Messaging by audience approved, with claims supported by evidence.", "Sales and customer success enabled: story, demo, objections, boundaries, practice."]],
          ["Support and operations", ["Support team trained; escalation paths clear.", "Rollback plan tested."]],
          ["After launch", ["Launch review scheduled, with the measures to check at 30, 60 and 90 days."]]]}
      ]},
     {"id": "customer-health-score", "letter": "H", "title": "Customer health score", "chapters": [14],
-     "use": "To spot at-risk accounts early, with the customer's own outcomes weighted highest.",
+     "use": "To spot at risk accounts early, with the customer's own outcomes weighted highest.",
      "blocks": [
        {"type": "table", "head": ["Signal", "Example measures", "Weight", "Your measure"], "rows": [
          ["Outcomes", "Customer's own outcome measure, trended", "Highest"],
@@ -91,7 +91,7 @@
          ["Relationship", "Executive sponsor engaged; champion in place", "Medium"],
          ["Support", "Open issues; ticket trend", "Medium"],
          ["Commercial", "Payment timeliness; contract questions", "Low"]]},
-       {"type": "note", "text": "Every at-risk account has an owner and a written plan."}
+       {"type": "note", "text": "Every at risk account has an owner and a written plan."}
      ]},
     {"id": "ai-feature-evaluation-plan", "letter": "I", "title": "AI feature evaluation plan", "chapters": [17],
      "use": "Before an AI feature ships: decide how good is good enough, how you will measure it, and who owns quality.",
@@ -102,7 +102,7 @@
          ["Cost of an error", "What happens if the output is wrong and nobody notices."],
          ["Evaluation set", "Source, size, and how hard and unusual cases are included; how sensitive data is removed."],
          ["Quality criteria", "Specific, agreed by experts."],
-         ["Scoring method", "Expert review, automated checks, AI-assisted grading calibrated against people."],
+         ["Scoring method", "Expert review, automated checks, AI assisted grading calibrated against people."],
          ["Launch thresholds", "What quality is required to launch; what blocks a release."],
          ["Fairness checks", "Groups compared, and acceptable differences."],
          ["Production monitoring", "Acceptance and edit rates, error reports, sampled review, cost and latency."],

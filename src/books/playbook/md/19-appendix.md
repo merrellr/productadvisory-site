@@ -15,7 +15,7 @@ These templates are starting points. Copy them, adapt them to your product and y
 
 See Chapter 2.
 
-## B. One-page product strategy
+## B. One page product strategy
 
 **Vision.** One sentence describing the world you want to create for customers.
 
@@ -53,7 +53,7 @@ See Chapter 4.
 
 **Out of scope.** What is explicitly not included, and why.
 
-**Must include.** Non-negotiable requirements: privacy, security, audit, accessibility, performance.
+**Must include.** Nonnegotiable requirements: privacy, security, audit, accessibility, performance.
 
 **Open questions.** What the team will answer as it builds.
 
@@ -61,7 +61,7 @@ See Chapter 4.
 
 See Chapter 9.
 
-## D. One-page roadmap
+## D. One page roadmap
 
 | Now (committed) | Next (likely) | Later (exploring) |
 |---|---|---|
@@ -77,7 +77,7 @@ See Chapter 5.
 
 1. **Problem and customers:** from discovery, with evidence.
 2. **Revenue effect:** new customers, expansion, churn prevented, price supported. Show a low, likely and high case, with assumptions.
-3. **Cost to build:** product, design and engineering time; third-party costs.
+3. **Cost to build:** product, design and engineering time; third party costs.
 4. **Cost to run:** hosting, support, maintenance, AI model costs, partner fees, per customer and in total.
 5. **Effect on unit economics:** gross margin, payback period, retention.
 6. **Risks:** what has to be true, and what could go wrong.
@@ -93,7 +93,7 @@ See Chapter 6.
 - **Scope and duration:** teams, sites, users and dates. Usually 60 to 90 days.
 - **Responsibilities:** what each side provides, including data, people and time.
 - **Price:** the pilot fee.
-- **Decision-maker and date:** who decides, and when.
+- **Decision maker and date:** who decides, and when.
 - **Expansion terms:** the price, scope and timeline that apply if the threshold is met.
 
 See Chapters 3 and 13.
@@ -117,7 +117,7 @@ See Chapters 3 and 13.
 - [ ] Release notes and help content ready.
 - [ ] Training materials ready; customer approvals obtained where required.
 
-**Go-to-market**
+**Go to market**
 
 - [ ] Launch tier agreed.
 - [ ] Messaging by audience approved, with claims supported by evidence.
@@ -144,7 +144,7 @@ See Chapters 9 and 13.
 | Support | Open issues; ticket trend | Medium |
 | Commercial | Payment timeliness; contract questions | Low |
 
-Every at-risk account has an owner and a written plan. See Chapter 14.
+Every at risk account has an owner and a written plan. See Chapter 14.
 
 ## I. AI feature evaluation plan
 
@@ -153,7 +153,7 @@ Every at-risk account has an owner and a written plan. See Chapter 14.
 - **Cost of an error:** what happens if the output is wrong and nobody notices.
 - **Evaluation set:** source, size, and how hard and unusual cases are included; how sensitive data is removed.
 - **Quality criteria:** specific, agreed by experts.
-- **Scoring method:** expert review, automated checks, AI-assisted grading calibrated against people.
+- **Scoring method:** expert review, automated checks, AI assisted grading calibrated against people.
 - **Launch thresholds:** what quality is required to launch; what blocks a release.
 - **Fairness checks:** groups compared, and acceptable differences.
 - **Production monitoring:** acceptance and edit rates, error reports, sampled review, cost and latency.
@@ -179,7 +179,7 @@ See Chapters 8 and 17.
 
 **Acceptance criteria.** The specific, testable conditions a user story must meet to be considered done.
 
-**Annual recurring revenue (ARR).** The yearly value of active subscriptions, excluding one-time fees.
+**Annual recurring revenue (ARR).** The yearly value of active subscriptions, excluding one time fees.
 
 **Autonomy level.** How much an AI feature or agent does without a person's involvement: assist, suggest, act with approval, act within limits or act autonomously.
 
@@ -217,7 +217,7 @@ See Chapters 8 and 17.
 
 **Net revenue retention (NRR).** The share of last year's recurring revenue kept from existing customers, including expansion. Above 100 percent means existing customers are growing.
 
-**North Star metric.** The single measure that best captures the value a product delivers to customers and leads long-term business results.
+**North Star metric.** The single measure that best captures the value a product delivers to customers and leads long term business results.
 
 **Outcome.** A measurable change in customer behavior or results, as distinct from output, the features a team ships.
 
@@ -233,7 +233,7 @@ See Chapters 8 and 17.
 
 **Psychological safety.** A shared belief that team members can take risks, ask questions and admit mistakes without fear of punishment or humiliation.
 
-**Retrieval-augmented generation.** A common grounding method: finding relevant information and supplying it to a model with each request.
+**Retrieval augmented generation.** A common grounding method: finding relevant information and supplying it to a model with each request.
 
 **Service level objective (SLO).** An explicit target for a service's reliability or speed.
 
@@ -261,7 +261,7 @@ These are the books and studies cited in this playbook that repay reading in ful
 **Finding and validating problems**
 
 - Rob Fitzpatrick, *The Mom Test* (2013). A short, funny and indispensable guide to customer interviews that produce the truth.
-- Clayton Christensen and colleagues, *Competing Against Luck* (2016). The jobs-to-be-done idea, explained by its best-known advocate.
+- Clayton Christensen and colleagues, *Competing Against Luck* (2016). The jobs to be done idea, explained by its best known advocate.
 
 **Strategy, positioning and roadmaps**
 
@@ -284,7 +284,7 @@ These are the books and studies cited in this playbook that repay reading in ful
 **Customers and design**
 
 - Christine Sinsky and colleagues, "Allocation of Physician Time in Ambulatory Practice," *Annals of Internal Medicine* (2016). A sobering picture of the work many healthcare products are meant to support.
-- Ann Cavoukian, *Privacy by Design: The 7 Foundational Principles* (2009). Short, clear and still the foundation of privacy-respecting products.
+- Ann Cavoukian, *Privacy by Design: The 7 Foundational Principles* (2009). Short, clear and still the foundation of privacy respecting products.
 
 **AI**
 

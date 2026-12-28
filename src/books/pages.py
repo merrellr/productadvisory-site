@@ -94,7 +94,7 @@ DL = ('<svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4
 
 def download_buttons(cls="btn", epub=True):
     return (f'<a class="{cls}" href="{PDF}" download>{DL}Download the PDF <small>{size(PDF)}</small></a>'
-            + (f'<a class="{cls}" href="{EPUB}" download title="For Kindle, Kobo, Apple Books and other ereaders">{DL}E-book (EPUB) <small>{size(EPUB)}</small></a>' if epub and size(EPUB) else ""))
+            + (f'<a class="{cls}" href="{EPUB}" download title="For Kindle, Kobo, Apple Books and other ereaders">{DL}Ebook (EPUB) <small>{size(EPUB)}</small></a>' if epub and size(EPUB) else ""))
 
 
 def ess_download(cls="btn ghost", epub=True):
@@ -144,7 +144,7 @@ def rail(current, sections, back=(f"/{LANDING}", "← The Playbook")):
             f'<details class="book-toc-m"><summary>Contents</summary><nav class="book-toc" aria-label="Book contents (menu)">{toc_list(current)}</nav></details>'
             + (f'<nav class="post-toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}</ol></nav>' if toc else "")
             + f'<nav class="book-toc book-toc-w" aria-label="Book contents"><h2>The book</h2>{toc_list(current)}</nav>'
-            f'<div class="book-rail-dl"><a href="{PDF}" download>{DL}PDF, {size(PDF)}</a><a href="{EPUB}" download>{DL}E-book, {size(EPUB)}</a><a href="/{DIR}/essentials">The Essentials</a><a href="/{GUIDE}">On a Kindle, Kobo or iPad</a></div>'
+            f'<div class="book-rail-dl"><a href="{PDF}" download>{DL}PDF, {size(PDF)}</a><a href="{EPUB}" download>{DL}Ebook, {size(EPUB)}</a><a href="/{DIR}/essentials">The Essentials</a><a href="/{GUIDE}">On a Kindle, Kobo or iPad</a></div>'
             '</div></aside>')
 
 
@@ -207,7 +207,7 @@ def landing(page, write, ld, ORG, SITE, cta_band):
 
 # The appendix's templates, to fill in on the site (/playbook-templates, on the Toolkits page).
 TEMPLATES_ASIDE = ('<aside class="post-foot book-foot book-tpl-foot"><p><b>Fill these in online.</b> All ten templates are on the Toolkits page: '
-                   'type into them, copy them into your own docs, print them, or download them as a Word file or a PDF. Free, no sign-up.</p>'
+                   'type into them, copy them into your own docs, print them, or download them as a Word file or a PDF. Free, no sign up.</p>'
                    '<div class="btn-row"><a class="btn sm" href="/playbook-templates">Open the Playbook Templates</a></div></aside>')
 
 

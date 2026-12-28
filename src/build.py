@@ -1975,7 +1975,7 @@ def insights():
       '<div><b>New: Product+ Audio.</b> Every article, read aloud, with chapters. Press play on any article, or follow along in your podcast app.</div>'
       + podcast_links_html() + '</aside>') if any(audio_meta(x) for x in full) else ""}
     {playbook.promo()}
-    {('<aside class="listen-promo ereader-promo" aria-label="E-books"><span class="listen-promo-icon" aria-hidden="true">'
+    {('<aside class="listen-promo ereader-promo" aria-label="Ebooks"><span class="listen-promo-icon" aria-hidden="true">'
       '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>'
       f'<div><b>Read on your ereader.</b> Every Product+ article in one free ebook, for Kindle, Kobo and Apple Books.</div>'
       f'<p class="listen-subscribe"><a href="{playbook.ESSAYS}" download>Product+ Essays <small>({os.path.getsize(os.path.join(ROOT, playbook.ESSAYS)) / 1e6:.1f} MB)</small></a> · <a href="/{playbook.GUIDE}">How it works</a></p></aside>')

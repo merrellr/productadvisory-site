@@ -3,7 +3,7 @@
    and src/toolkits/playbook-templates-core.tpl.js: edit those, not assets/js/playbook-templates-core.js.
 
    One saved copy is one template: { t: template id, title, a: { fieldKey: answer } }. Field keys are the block and
-   field numbers ("1-0", or "1-0-2" in a checklist), the same keys the page puts after the template id in data-k. */
+   field numbers ("1-0", or "1-0-2" in a checklist), the same keys the page puts after the template id in data k. */
 (function (root) {
   'use strict';
   var TEMPLATES = /*DATA*/;

@@ -16,7 +16,7 @@ Each chapter summary follows the same pattern:
 - **Checklist:** the questions to ask yourself.
 - **Try this week:** one practical step.
 
-The book follows a fictional company, Brindlepath, which sells care-coordination software to health systems. Brindlepath and everyone in its story are invented; any resemblance to real organizations or people is coincidental. The full book explains each idea in depth, with worked examples, common mistakes and sources for every real-world figure.
+The book follows a fictional company, Brindlepath, which sells care coordination software to health systems. Brindlepath and everyone in its story are invented; any resemblance to real organizations or people is coincidental. The full book explains each idea in depth, with worked examples, common mistakes and sources for every real world figure.
 
 ## The book at a glance
 
