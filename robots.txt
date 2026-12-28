@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /src/
 Disallow: /apps-script/
+Disallow: /docs/
 
 Sitemap: https://www.productadvisory.co/sitemap.xml

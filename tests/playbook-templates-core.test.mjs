@@ -58,3 +58,10 @@ test('the CSV has a row per field and names the chapter', () => {
   assert.ok(lines.includes('Your measures,Outcomes,"NPS, trended"'));
   assert.match(csv, /Chapter 14: /);
 });
+
+test('a CSV cell that starts like a formula is kept as text, in Excel and Google Sheets alike', () => {
+  const csv = C.toCSV({ t: 'customer-health-score', title: '=HYPERLINK("http://example.invalid","x")', a: { '0-0': '@SUM(A1)', '0-1': '+1+1', '0-2': '-2+3' } });
+  assert.ok(csv.includes('Title,"\'=HYPERLINK(""http://example.invalid"",""x"")"'), 'the title');
+  for (const v of ["'@SUM(A1)", "'+1+1", "'-2+3"]) assert.ok(csv.includes(v), v);
+  assert.ok(!/(^|,)[=+@]/m.test(csv), 'no cell opens with a formula sign');
+});

@@ -61,7 +61,13 @@
     return t.title + ': ' + (p.done ? p.done + ' of ' + p.total + (checks === p.total ? ' ticked' : ' filled in') : 'not started');
   }
 
-  function csvCell(v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  // A cell that starts like a formula (= + - @, a tab or a return) gets a leading ' so Excel and Google Sheets show it as
+  // text instead of running it; answers and titles come from people, and from shared links. Plain numbers stay numbers.
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(v) && !/^-?\d+(\.\d+)?%?$/.test(v)) v = "'" + v;
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
   // A spreadsheet of the template: one row per field, with its section, and the answer (Yes for a ticked box).
   function toCSV(state) {
     var t = byId[state && state.t];
