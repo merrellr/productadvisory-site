@@ -826,7 +826,7 @@ def contact():
   <div class="wrap contact-grid">
     <form class="card contact-form reveal" id="contact-form" novalidate>
       <fieldset class="reason">
-        <legend>What's this about?</legend>
+        <legend>What would you like to talk about?</legend>
         <div class="seg wrap-seg" role="radiogroup" aria-label="Reason">{reason("advisory", "An advisory project")}{reason("team", "Team training or assessment")}{reason("toolkits", "Toolkits")}{reason("feedback", "Feedback on the site")}{reason("other", "Something else")}</div>
       </fieldset>
       <div class="field rating-field" hidden>
@@ -837,7 +837,11 @@ def contact():
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="100"></div>
         <div class="field"><label for="f-email">Email <span class="opt" hidden>(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200"></div>
       </div>
-      <div class="field company-field"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="120"></div>
+      <div class="row company-field">
+        <div class="field"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="120"></div>
+        <div class="field"><label for="f-url">Company website <span class="opt">(optional)</span></label><input id="f-url" name="companyUrl" type="url" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com"></div>
+      </div>
+      <div class="field phone-field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40"></div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" maxlength="4000" required></textarea></div>
       {contact_assist()}
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">

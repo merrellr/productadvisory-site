@@ -384,6 +384,8 @@ function answerContact_(body) {
   var company = String(body.company || "").replace(/\s+/g, " ").trim().slice(0, 120);
   var message = String(body.message || "").trim().slice(0, 4000);
   var rating = String(body.rating || "").replace(/[^a-z]/g, "").slice(0, 10);
+  var site = contactSite_(body.companyUrl);
+  var phone = contactPhone_(body.phone);
 
   if (message.length < 2) return { ok: false, error: "empty" };
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "bad_email" };
@@ -402,6 +404,8 @@ function answerContact_(body) {
         "Name: " + (name || "(not given)"),
         "Email: " + (email || "(not given)"),
         company ? "Company: " + company : null,
+        site ? "Website: " + site : null,
+        phone ? "Phone: " + phone : null,
         rating ? "Site rating: " + rating : null,
         "",
         message,
@@ -423,12 +427,30 @@ function answerContact_(body) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (ss) {
       var sheet = ss.getSheetByName("Messages") || ss.insertSheet("Messages");
-      if (sheet.getLastRow() === 0) sheet.appendRow(["Time", "Reason", "Name", "Email", "Company", "Rating", "Message", "Emailed"]);
-      sheet.appendRow([new Date(), CONTACT_REASONS_[reason], name, email, company, rating, message, emailed].map(safeCell_));
+      var head = ["Time", "Reason", "Name", "Email", "Company", "Rating", "Message", "Emailed", "Website", "Phone"];
+      if (sheet.getLastRow() === 0) sheet.appendRow(head);
+      else if (sheet.getLastColumn() < head.length) sheet.getRange(1, 1, 1, head.length).setValues([head]);
+      sheet.appendRow([new Date(), CONTACT_REASONS_[reason], name, email, company, rating, message, emailed, site, phone].map(safeCell_));
     }
   } catch (err) { /* the email may still have gone */ }
 
   return blocked || emailed.indexOf("yes") === 0 ? { ok: true } : { ok: true, emailed: false };
+}
+
+// The company website as a full https:// address, or "" when it isn't one. Same rule as the page.
+function contactSite_(v) {
+  var s = String(v || "").trim().slice(0, 200);
+  if (!s) return "";
+  if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+  var m = s.match(/^https?:\/\/([^\/?#:\s]+)(:\d+)?([\/?#]\S*)?$/i);
+  return m && /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(m[1]) ? s.replace(/\/$/, "") : "";
+}
+
+// A phone number as written, kept only if it has 7 to 15 digits and no other text.
+function contactPhone_(v) {
+  var s = String(v || "").replace(/\s+/g, " ").trim().slice(0, 40);
+  var n = s.replace(/\s*(x|ext\.?)\s*\d{1,6}$/i, "");
+  return /^\+?[\d\s().-]+$/.test(n) && /^\d{7,15}$/.test(n.replace(/\D/g, "")) ? s : "";
 }
 
 /**

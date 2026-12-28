@@ -858,6 +858,8 @@
       var fb = r === "feedback";
       $(".rating-field", form).hidden = !fb;
       $(".company-field", form).hidden = fb;
+      $(".phone-field", form).hidden = fb;
+      $(".reason", form).classList.remove("invalid");
       $$(".opt", F.email.parentNode).forEach(function (o) { o.hidden = !fb; });
       F.message.placeholder = PLACEHOLDERS[r] || "";
       showAssist(r);
@@ -928,25 +930,48 @@
     pickReason(reasons.some(function (b) { return b.getAttribute("data-reason") === reason; }) ? reason : "");
 
     function say(msg, err) { status.textContent = msg; status.classList.toggle("err", !!err); }
+    // "acme.com" or "https://www.acme.com/about" becomes a full https:// address; anything else is "".
+    function siteUrl(v) {
+      var u = /^https?:\/\//i.test(v) ? v : "https://" + v;
+      try { var p = new URL(u); return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(p.hostname) ? p.href.replace(/\/$/, "") : ""; } catch (e) { return ""; }
+    }
+    // 7 to 15 digits, written with spaces, dots, dashes, brackets, a leading + or an extension.
+    function okPhone(v) {
+      var n = v.replace(/\s*(x|ext\.?)\s*\d{1,6}$/i, "");
+      return /^\+?[\d\s().-]+$/.test(n) && /^\d{7,15}$/.test(n.replace(/\D/g, ""));
+    }
     function mailto(d) {
-      var body = d.message + "\n\n" + [d.name, d.company, d.rating ? "Site rating: " + d.rating : ""].filter(Boolean).join("\n");
+      var body = d.message + "\n\n" + [d.name, d.company, d.companyUrl, d.phone, d.rating ? "Site rating: " + d.rating : ""].filter(Boolean).join("\n");
       return "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Website: " + (d.reasonLabel || "Hello")) + "&body=" + encodeURIComponent(body);
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = {
-        type: "contact", reason: reason || "other", rating: reason === "feedback" ? rating : "",
+        type: "contact", reason: reason, rating: reason === "feedback" ? rating : "",
         name: F.name.value.trim(), email: F.email.value.trim(), company: reason === "feedback" ? "" : F.company.value.trim(),
+        companyUrl: reason === "feedback" ? "" : F.companyUrl.value.trim(), phone: reason === "feedback" ? "" : F.phone.value.trim(),
         message: F.message.value.trim(), website: F.website.value, elapsed: Date.now() - started
       };
       var picked = reasons.filter(function (b) { return b.getAttribute("data-reason") === d.reason; })[0];
       d.reasonLabel = picked ? picked.textContent : "Something else";
-      F.email.removeAttribute("aria-invalid"); F.message.removeAttribute("aria-invalid");
+      [F.email, F.message, F.companyUrl, F.phone].forEach(function (x) { x.removeAttribute("aria-invalid"); });
+      if (!d.reason) {
+        $(".reason", form).classList.add("invalid"); reasons[0].focus();
+        return say("Please choose what you'd like to talk about.", true);
+      }
       if (!d.message) { F.message.setAttribute("aria-invalid", "true"); F.message.focus(); return say("Please add a message.", true); }
       var needEmail = d.reason !== "feedback";
       if ((needEmail && !d.email) || (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))) {
         F.email.setAttribute("aria-invalid", "true"); F.email.focus();
         return say(d.email ? "That email address doesn't look right." : "Please add your email so we can reply.", true);
+      }
+      if (d.companyUrl) {
+        d.companyUrl = siteUrl(d.companyUrl);
+        if (!d.companyUrl) { F.companyUrl.setAttribute("aria-invalid", "true"); F.companyUrl.focus(); return say("That website doesn't look right. Try something like yourcompany.com.", true); }
+      }
+      if (d.phone && !okPhone(d.phone)) {
+        F.phone.setAttribute("aria-invalid", "true"); F.phone.focus();
+        return say("That phone number doesn't look right.", true);
       }
       if (!ASK_ENDPOINT) { location.href = mailto(d); say("Your email app should open with the message filled in."); return; }
       var btn = $("button[type=submit]", form);

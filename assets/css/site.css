@@ -753,6 +753,8 @@ details.acc[open] > summary::after { transform: rotate(45deg); }
 .field textarea { min-height: 140px; resize: vertical; }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--cyan); }
 .field [aria-invalid="true"] { border-color: #c0392b; }
+.contact-form .reason.invalid legend { color: #c0392b; }
+.contact-form .reason.invalid .seg { box-shadow: 0 0 0 2px #c0392b; border-radius: 10px; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip-row[hidden] { display: none; }
 .chip { font: inherit; font-size: .92rem; border: 1.5px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: var(--pill); padding: 7px 14px; cursor: pointer; }

@@ -269,5 +269,27 @@ console.log('--- Insights page: "Tell me what you\'re looking for" ---');
   t('and nothing else: other sites, other pages, odd anchors', clean([{ url: 'https://evil.example/x.html', title: 't', text: 'x' }, { url: 'secret.html', title: 't', text: 'x' }, { url: 'insights/../x.html', title: 't', text: 'x' }, { url: 'services.html#a b', title: 't', text: 'x' }]).length === 0);
 }
 
+{
+  console.log('\n-- contact form: company website and phone --');
+  reset(Date.UTC(2026, 11, 28, 15));
+  const send = (extra) => post(Object.assign({ type: 'contact', reason: 'advisory', name: 'Pat Example', email: 'pat@example.com', message: 'Hello there', elapsed: 5000 }, extra));
+  let r = send({ companyUrl: 'example.com/about/', phone: '+1 (555) 010-0199 ext. 12' });
+  const row = sheets.Messages[sheets.Messages.length - 1], note = mail.find(m => /^Website:/.test(m.subject || ''));
+  t('a message with a website and phone is sent', r.ok);
+  t('the website is saved as a full https address', row[8] === 'https://example.com/about', row[8]);
+  t('the phone is saved as written, as text', row[9] === "'+1 (555) 010-0199 ext. 12", row[9]);
+  t('the sheet header names both columns', sheets.Messages[0][8] === 'Website' && sheets.Messages[0][9] === 'Phone');
+  t('our email lists the website and phone', note && /Website: https:\/\/example\.com\/about/.test(note.body) && /Phone: \+1 \(555\)/.test(note.body));
+  send({ companyUrl: 'javascript:alert(1)', phone: 'call me maybe' });
+  const bad = sheets.Messages[sheets.Messages.length - 1];
+  t('a website or phone that is not one is dropped', bad[8] === '' && bad[9] === '', bad.slice(8).join('|'));
+  send({ phone: '12345' });
+  t('a phone with too few digits is dropped', sheets.Messages[sheets.Messages.length - 1][9] === '');
+  sheets.Messages = [['Time', 'Reason', 'Name', 'Email', 'Company', 'Rating', 'Message', 'Emailed']];
+  send({ phone: '555 010 0199' });
+  t('an older sheet gets the two new headers', sheets.Messages[0].length === 10 && sheets.Messages[0][9] === 'Phone');
+  t('a bad email is still refused', send({ email: 'pat@example' }).error === 'bad_email');
+}
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

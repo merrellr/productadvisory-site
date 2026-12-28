@@ -33,10 +33,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=1ab9c5ba">
+<link rel="stylesheet" href="/assets/css/site.css?v=3ae440da">
 <link rel="stylesheet" href="/assets/css/pa-bottom-nav.css?v=9327de19">
 <script src="/assets/js/prefs.js?v=f9535568"></script>
-<script src="/assets/js/site.js?v=bbffca09" defer></script>
+<script src="/assets/js/site.js?v=3114e171" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ContactPage", "name": "Contact Product Advisory", "url": "https://www.productadvisory.co/contact", "about": {"@id": "https://www.productadvisory.co/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.productadvisory.co/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.productadvisory.co/contact"}]}]}</script>
 </head>
 <body>
@@ -71,7 +71,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap contact-grid">
     <form class="card contact-form reveal" id="contact-form" novalidate>
       <fieldset class="reason">
-        <legend>What's this about?</legend>
+        <legend>What would you like to talk about?</legend>
         <div class="seg wrap-seg" role="radiogroup" aria-label="Reason"><button type="button" role="radio" aria-checked="false" data-reason="advisory">An advisory project</button><button type="button" role="radio" aria-checked="false" data-reason="team">Team training or assessment</button><button type="button" role="radio" aria-checked="false" data-reason="toolkits">Toolkits</button><button type="button" role="radio" aria-checked="false" data-reason="feedback">Feedback on the site</button><button type="button" role="radio" aria-checked="false" data-reason="other">Something else</button></div>
       </fieldset>
       <div class="field rating-field" hidden>
@@ -82,7 +82,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="100"></div>
         <div class="field"><label for="f-email">Email <span class="opt" hidden>(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200"></div>
       </div>
-      <div class="field company-field"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="120"></div>
+      <div class="row company-field">
+        <div class="field"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="120"></div>
+        <div class="field"><label for="f-url">Company website <span class="opt">(optional)</span></label><input id="f-url" name="companyUrl" type="url" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com"></div>
+      </div>
+      <div class="field phone-field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40"></div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" maxlength="4000" required></textarea></div>
       <details class="assist" id="contact-assist" data-copy="{&quot;advisory&quot;: [&quot;What are you working on?&quot;, &quot;For example: a B2B platform, and we&#x27;re planning next year&#x27;s roadmap&quot;, &quot;Where could we help?&quot;, true], &quot;team&quot;: [&quot;Tell us about your team&quot;, &quot;For example: eight product managers, mixed experience, new to AI&quot;, &quot;What would help your team?&quot;, true], &quot;toolkits&quot;: [&quot;What are you trying to decide?&quot;, &quot;For example: whether to build our own analytics or buy a tool&quot;, &quot;Which toolkit, or what kind of help?&quot;, false], &quot;other&quot;: [&quot;What&#x27;s on your mind?&quot;, &quot;For example: we host a product podcast and would love a guest&quot;, &quot;What&#x27;s it about?&quot;, false]}" hidden>
         <summary><span class="cmark" aria-hidden="true"><svg class="pa-cicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.7 13.2 10.8 20.3 12 13.2 13.2 12 20.3 10.8 13.2 3.7 12 10.8 10.8Z" fill="currentColor" stroke="none"/><path d="M18.15 5.85 12 12 13.94 13.94Z" fill="#2563EB" stroke="none"/><path d="M18.15 5.85 12 12 10.06 10.06Z" fill="#5B9BFF" stroke="none"/><path d="M5.85 18.15 12 12 13.94 13.94Z" fill="#64748B" stroke="none"/><path d="M5.85 18.15 12 12 10.06 10.06Z" fill="#94A3B8" stroke="none"/><circle cx="12" cy="12" r="1.05" fill="#0F172A" stroke="none"/></svg></span> Not sure what to write? Let Compass help</summary>
