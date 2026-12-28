@@ -2020,23 +2020,29 @@
       '<div class="help-body">' +
       '<button type="button" class="help-this" hidden><span class="help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.75 6.75v13L9 17.5l6 2.25 5.25-2.25v-13L15 6.75Z" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4.5v13M15 6.75v13" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
       '<span><b><em class="help-new" hidden>New</em>Take the tour of this page</b><small>A click through guide, about a minute</small></span></button>' +
-      '<h3>Tours</h3><ul class="help-tours"></ul>' +
-      '<h3>Find something</h3><button type="button" class="help-search"><span>Search the site, or ask Compass</span><kbd>' + (mac ? "⌘" : "Ctrl") + "</kbd><kbd>K</kbd></button>" +
+      '<div class="help-tours-head"><h3>Tours</h3><label class="help-all"><input type="checkbox" class="help-all-cb"> <span>Show all</span></label></div>' +
+      '<ul class="help-tours"></ul><p class="help-tours-done" hidden>You\u2019ve taken every tour. Turn on Show all to take one again.</p>' +
+      '<h3>Find something</h3>' +
+      '<button type="button" class="help-compass">' + CMARK +
+      '<span><b>Ask Compass</b><small>Answers from this site, with links to where they came from</small></span></button>' +
+      '<button type="button" class="help-search"><span>Search the site</span><kbd>' + (mac ? "⌘" : "Ctrl") + "</kbd><kbd>K</kbd></button>" +
       '<h3>Quick answers</h3><div class="help-faq">' + faq + "</div></div>" +
       '<div class="help-foot"><a class="btn sm" href="/book">Book a free call</a><a class="btn sm ghost" href="/contact">Contact us</a>' +
       '<a class="btn sm ghost" href="mailto:' + EMAIL + '">Email us</a></div></div>';
     document.body.appendChild(helpEl);
+    $(".help-all-cb", helpEl).addEventListener("change", function () { paintTours(); track("help_tours_all", { on: this.checked ? "yes" : "no" }); });
     helpEl.addEventListener("click", function (e) {
       if (e.target === helpEl || e.target.closest(".help-x")) return closeHelp();
       if (e.target.closest(".help-this")) { closeHelp(); track("help_tour", { tour: "this page" }); if (window.PATour) window.PATour.start(); return; }
       if (e.target.closest(".help-search")) { closeHelp(); openPalette(); return; }
+      if (e.target.closest(".help-compass")) { closeHelp(); track("help_compass"); openCompassAnywhere(); return; }
       var a = e.target.closest(".help-tours a");
       if (a) track("help_tour", { tour: a.getAttribute("data-id") });
     });
     helpEl.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.preventDefault(); closeHelp(); }
       else if (e.key === "Tab") {   // keep focus in the panel
-        var f = $$("a[href], button, summary", helpEl).filter(function (x) { return x.getClientRects().length; }), at = f.indexOf(document.activeElement);
+        var f = $$("a[href], button, summary, input", helpEl).filter(function (x) { return x.getClientRects().length; }), at = f.indexOf(document.activeElement);
         if (e.shiftKey && at <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
         else if (!e.shiftKey && at === f.length - 1) { e.preventDefault(); f[0].focus(); }
       }
@@ -2046,19 +2052,39 @@
     if (!helpEl) buildHelp();
     track("help_open");
     helpFocus = document.activeElement;
-    var taken = toursTaken(), here = window.PATour && window.PATour.available() ? window.PATour.status() : "";
-    var hereBtn = $("[data-guide]"), hereId = hereBtn ? hereBtn.getAttribute("data-tour") : "";
+    var here = window.PATour && window.PATour.available() ? window.PATour.status() : "";
     var me = $(".help-this", helpEl);
     me.hidden = !here;
     $(".help-new", me).hidden = here !== "new";
     $("small", me).textContent = here === "new" ? "Updated with what’s new on this page" : "A click through guide, about a minute";
-    $(".help-tours", helpEl).innerHTML = helpTours().filter(function (t) { return t.id !== hereId; }).map(function (t) {
-      var got = taken[t.id] || 0, tag = got && got < t.v ? '<em class="help-new">New</em>' : got ? '<span class="help-done">Taken</span>' : "";
-      return '<li><a href="' + esc(t.h) + '" data-id="' + esc(t.id) + '"><span><b>' + esc(t.n) + "</b><small>" + esc(t.a) + "</small></span>" + tag + "</a></li>";
-    }).join("");
+    $(".help-all-cb", helpEl).checked = false;   // each time Help opens, tours already taken are tucked away
+    paintTours();
     helpEl.classList.add("open");
     document.documentElement.classList.add("help-on");
     $(".help-x", helpEl).focus();
+  }
+  /* The Tours list. Tours already taken (and not changed since) are hidden unless Show all is on, so the list is
+     what's left to see; Show all brings them back to take again. */
+  function paintTours() {
+    var taken = toursTaken(), all = $(".help-all-cb", helpEl).checked;
+    var hereBtn = $("[data-guide]"), hereId = hereBtn ? hereBtn.getAttribute("data-tour") : "";
+    var list = helpTours().filter(function (t) { return t.id !== hereId; });
+    var done = list.filter(function (t) { return taken[t.id] && taken[t.id] >= t.v; }).length;
+    var shown = list.filter(function (t) { return all || !(taken[t.id] && taken[t.id] >= t.v); });
+    $(".help-tours", helpEl).innerHTML = shown.map(function (t) {
+      var got = taken[t.id] || 0, tag = got && got < t.v ? '<em class="help-new">New</em>' : got ? '<span class="help-done">Taken</span>' : "";
+      return '<li><a href="' + esc(t.h) + '" data-id="' + esc(t.id) + '"><span><b>' + esc(t.n) + "</b><small>" + esc(t.a) + "</small></span>" + tag + "</a></li>";
+    }).join("");
+    $(".help-all", helpEl).hidden = !done;
+    $(".help-all span", helpEl).textContent = done ? "Show all (" + done + " taken)" : "Show all";
+    $(".help-tours-done", helpEl).hidden = shown.length > 0 || !list.length;
+  }
+  // Compass from Help: the corner panel on most pages, Learning's Compass on articles and the book, else search.
+  function openCompassAnywhere() {
+    if (cw) return cw.open();
+    var fab = $("#paCompassFab");
+    if (fab) return fab.click();
+    openPalette();
   }
   function closeHelp() {
     if (!helpEl || !helpEl.classList.contains("open")) return;

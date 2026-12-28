@@ -860,6 +860,17 @@ a.pkg:hover .pkg-go, a.pkg:focus-visible .pkg-go { opacity: 1; transform: none; 
 .help-tours .help-new { margin: 0; }
 .help-done { flex: none; font-size: .78rem; color: var(--muted); }
 .help-done::before { content: "✓ "; color: var(--primary-text, var(--primary)); }
+.help-compass { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 8px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--band); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.help-compass:hover { border-color: var(--primary); }
+.help-compass .cmark { width: 38px; height: 38px; }
+.help-compass .cmark .pa-cicon { width: 24px; height: 24px; }
+.help-compass b { display: block; color: var(--navy); font-size: .98rem; }
+.help-compass small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.4; }
+.help-tours-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.help-all { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.help-all[hidden] { display: none; }
+.help-all input { width: 16px; height: 16px; margin: 0; accent-color: var(--primary); }
+.help-tours-done { margin: 0; color: var(--muted); font-size: .9rem; }
 .help-search { display: flex; align-items: center; gap: 4px; width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--muted); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
 .help-search span { flex: 1; }
 .help-search:hover { border-color: var(--cyan); color: var(--ink); }
