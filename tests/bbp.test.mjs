@@ -51,7 +51,7 @@ console.log('--- saving, sharing and CSV ---');
   t('a shared link brings back the same matrix, unicode, blanks and line breaks included', JSON.stringify(back) === JSON.stringify(B.normalize(ex)));
   t('a broken link is ignored', B.decode('%%%') === null);
   const csv = B.toCSV(ex);
-  t('the CSV has scores, totals, costs and the decision', /Weighted total \(out of 5.00\),,,,,3.26,3.39,3.41/.test(csv) && /Total three-year cost,430000,375000,325000/.test(csv) && /Our decision,Partner/.test(csv), csv.split('\r\n').slice(0, 20).join(' / '));
+  t('the CSV has scores, totals, costs and the decision', /Weighted total \(out of 5.00\),,,,,3.26,3.39,3.41/.test(csv) && /Total three year cost,430000,375000,325000/.test(csv) && /Our decision,Partner/.test(csv), csv.split('\r\n').slice(0, 20).join(' / '));
   t('a cell starting with = is neutralized', /'=1\+1/.test(B.toCSV({ criteria: [{ name: '=1+1', weight: 100, build: 3 }] })));
   const n = B.normalize({ criteria: Array(20).fill({ name: 'X', weight: 500, build: 9 }), costs: { buy: { upfront: -5, y1: 'abc' } }, decision: { choice: 'steal' } });
   t('limits: 12 criteria, weights 0 to 100, scores 0 to 5, no negative or text costs, known choices only', n.criteria.length === 12 && n.criteria[0].weight === 0 && n.criteria[0].build === 0 && n.costs.buy.upfront === null && n.costs.buy.y1 === null && n.decision.choice === '');

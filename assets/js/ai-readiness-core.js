@@ -6,7 +6,7 @@
    points out of 8, as 0 to 100; the overall score is all the points out of 48.
 
    The overall score places the team on the AI adoption journey (the Product+ article "AI Is Not a Project. It's a
-   Practice."):  0-24 Start with you, 25-49 One use case, 50-74 Team traction, 75-100 Org capability.
+   Practice."):  0 to 24 Start with you, 25 to 49 One use case, 50 to 74 Team traction, 75 to 100 Org capability.
    Next moves: the No and Not sure answers in the weakest areas first, each with what to do about it (at most three).
    Everything stays in the browser; a shared link carries the answers in its #. */
 (function (root) {
@@ -30,7 +30,7 @@
       ["People have time set aside to learn and experiment.", "Set aside a little time each week, even an hour, for people to try AI on real tasks."],
       ["Leaders use AI themselves and talk about it openly.", "Ask leaders to share how they use AI, including what didn't work. It gives everyone permission to try."]] },
     { key: "process", name: "Use cases & process", items: [
-      ["We know which repetitive, high-volume tasks AI could take a first pass at.", "List the repetitive tasks every team has, like status reports, meeting notes and first drafts, and pick one to start with."],
+      ["We know which repetitive, high volume tasks AI could take a first pass at.", "List the repetitive tasks every team has, like status reports, meeting notes and first drafts, and pick one to start with."],
       ["Someone would own and run a first pilot.", "Name one owner for the first pilot: one team, four to six weeks, one number to judge it by."],
       ["Our workflows are clear enough to see where AI would fit.", "Map the workflow for your first use case, step by step, and mark where AI would take the first pass and where a person checks it."],
       ["We share prompts, templates and wins with each other.", "Start a simple channel, thread or monthly email where people share prompts, use cases and results."]] },
@@ -40,7 +40,7 @@
       ["IT or security has reviewed the AI tools we use.", "Ask IT or security for a quick review of the tools in use: data storage, retention and training on your data."],
       ["We can see who uses AI tools and what they cost.", "Turn on usage and cost reporting for your AI tools, so you can see what is used and what it costs."]] },
     { key: "guardrails", name: "Guardrails & risk", items: [
-      ["We have a simple rule for what may and may not go into AI tools.", "Write a one-page rule: what may go into AI tools, what may not, and who to ask."],
+      ["We have a simple rule for what may and may not go into AI tools.", "Write a one page rule: what may go into AI tools, what may not, and who to ask."],
       ["A person reviews AI output before it reaches customers or decisions.", "Keep a person reviewing every AI output that reaches customers, money or important decisions."],
       ["We know who to ask when an AI use might be risky (privacy, legal, compliance).", "Name the person to ask about privacy, legal and compliance questions on AI, and tell everyone who it is."],
       ["We have a way to report and learn from AI mistakes.", "Make it easy and blame-free to report an AI mistake, and review what you learn each month."]] }
@@ -117,8 +117,8 @@
       lines.push([it.areaName, it.text, v ? ANSWERS[v].name : "", v ? ANSWERS[v].points : "", v === "y" ? "" : it.fix].map(q).join(","));
     });
     lines.push("");
-    r.areas.forEach(function (a) { lines.push([a.name + " (0-100)", "", "", a.score, ""].map(q).join(",")); });
-    lines.push(["Overall (0-100)", "", "", r.score, r.level.name + ". " + r.level.step].map(q).join(","));
+    r.areas.forEach(function (a) { lines.push([a.name + " (0 to 100)", "", "", a.score, ""].map(q).join(",")); });
+    lines.push(["Overall (0 to 100)", "", "", r.score, r.level.name + ". " + r.level.step].map(q).join(","));
     return lines.join("\r\n") + "\r\n";
   }
 

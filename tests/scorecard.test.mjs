@@ -53,7 +53,7 @@ console.log('--- sharing and export ---');
   t('a broken link gives nothing, not an error', S.decode('%%%not-base64') === null && S.decode('') === null);
   const csv = S.toCSV({ criteria: [{ name: 'Value', weight: 4 }, { name: 'Effort', weight: 2, cost: true }], features: [{ name: '=cmd|"x"', scores: [5, 2] }, { name: 'B, the second', scores: [2, 4] }] });
   const rows = csv.trim().split('\r\n');
-  t('the CSV has a header with the weights, then the features best first', rows[0] === 'Rank,Feature,Score (0-100),Value (weight 4),"Effort (weight 2, lower is better)",RICE rank,RICE score,Reach,Impact,Confidence %,Effort (person-months)' && rows.length === 3, rows[0]);
+  t('the CSV has a header with the weights, then the features best first', rows[0] === 'Rank,Feature,Score (0 to 100),Value (weight 4),"Effort (weight 2, lower is better)",RICE rank,RICE score,Reach,Impact,Confidence %,Effort (person months)' && rows.length === 3, rows[0]);
   t('a feature name that would run as a formula in a spreadsheet is stored as text, and commas are quoted', rows[1].startsWith('1,"\'=cmd|""x"""') && rows[2].startsWith('2,"B, the second"'), rows[1] + ' / ' + rows[2]);
 }
 

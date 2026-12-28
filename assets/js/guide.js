@@ -1,4 +1,4 @@
-/* The quick tour: a click-through guide on the page itself. No video or audio to download.
+/* The quick tour: a click through guide on the page itself. No video or audio to download.
    A [data-guide] button holds the steps as JSON: {"title": ..., "restore": selector?, "steps": [{s, t, p, act?, alt?}]}.
    Each step dims the page, highlights its element (s) and shows a tip card with Back / Next. Steps whose element
    isn't on the page (or is hidden) are skipped, unless the step names an `alt` to point at instead. `act` is clicked first (a tab, for example); `restore`, found when the

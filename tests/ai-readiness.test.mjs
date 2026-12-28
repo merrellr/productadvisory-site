@@ -36,7 +36,7 @@ console.log('--- next moves ---');
   const r = R.results(s);
   t('at most three, from the weakest area first', r.moves.length === 3 && r.moves[0].id === 'guardrails1' && r.moves[1].id === 'guardrails3', r.moves.map(m => m.id).join());
   t('a Partly answer is not a gap', !r.moves.some(m => m.id === 'strategy4'));
-  t('each move says what to do', /one-page rule/.test(r.moves[0].fix));
+  t('each move says what to do', /one page rule/.test(r.moves[0].fix));
   t('Not sure answers are listed to find out', r.unknown.length === 1 && r.unknown[0].id === 'guardrails3');
 }
 
@@ -51,7 +51,7 @@ console.log('--- safe input, links and files ---');
   t('a broken link gives null, not an error', R.decode('%%%') === null);
   t('unanswered statements stay unanswered through a link', Object.keys(R.decode(R.encode({ answers: { tools4: 'p' } })).answers).join() === 'tools4');
   const csv = R.toCSV(s);
-  t('the CSV has a row per statement, each area, and the overall score', csv.split('\r\n').filter(Boolean).length === 1 + 24 + 6 + 1 && /Overall \(0-100\),,,44,"One use case\. Run one pilot/.test(csv), csv.split('\r\n').slice(-2).join(' | '));
+  t('the CSV has a row per statement, each area, and the overall score', csv.split('\r\n').filter(Boolean).length === 1 + 24 + 6 + 1 && /Overall \(0 to 100\),,,44,"One use case\. Run one pilot/.test(csv), csv.split('\r\n').slice(-2).join(' | '));
   t('a Partly answer comes with what to do; a Yes needs nothing', /^Strategy & goals,We've named one to three business problems we want AI to help with\.,Partly,1,"Pick the one/m.test(csv) && /^Data,We know who owns that data and whether we may use it with AI\.,Yes,2,$/m.test(csv));
 }
 

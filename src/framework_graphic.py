@@ -27,15 +27,15 @@ FRAMEWORK = {
     "Vision & narrative",
     "Roadmaps tied to objectives",
     "Business & commercial sense",
-    "Go-to-market"
+    "Go to market"
    ]
   },
   {
    "key": "prioritization",
-   "label": "Prioritization & Trade-offs",
+   "label": "Prioritization & Tradeoffs",
    "icon": "<path d=\"M24 9v31M15 40h18M9 15h30\"/><path d=\"M9 15 4 28h10zM39 15l-5 13h10z\"/><circle class=\"dot\" cx=\"24\" cy=\"9\" r=\"3.5\"/>",
    "comps": [
-    "Trade-off judgment",
+    "Tradeoff judgment",
     "Value & effort estimation",
     "Saying no with a reason",
     "Decisions from evidence"
@@ -60,12 +60,12 @@ FRAMEWORK = {
     "Updates people use",
     "Influence without authority",
     "Executive presence",
-    "Cross-team alignment"
+    "Cross team alignment"
    ]
   },
   {
    "key": "aiIndividual",
-   "label": "AI Fluency — Individual",
+   "label": "AI Fluency: Individual",
    "icon": "<circle cx=\"20\" cy=\"17\" r=\"7\"/><path d=\"M6 41c1.5-8 7-12.5 14-12.5S32.5 33 34 41\"/><path class=\"tick\" d=\"M37 5v10M32 10h10M33.5 6.5l7 7M40.5 6.5l-7 7\"/>",
    "comps": [
     "Everyday AI tools",
@@ -76,7 +76,7 @@ FRAMEWORK = {
   },
   {
    "key": "aiOrg",
-   "label": "AI Fluency — Organizational",
+   "label": "AI Fluency: Organizational",
    "icon": "<circle class=\"dot\" cx=\"24\" cy=\"24\" r=\"5\"/><path d=\"M24 19V9M24 29v10M19.7 21.5 11 16.5M28.3 26.5 37 31.5M19.7 26.5 11 31.5M28.3 21.5 37 16.5\"/><circle cx=\"24\" cy=\"7\" r=\"3\"/><circle cx=\"24\" cy=\"41\" r=\"3\"/><circle cx=\"9\" cy=\"15.5\" r=\"3\"/><circle cx=\"39\" cy=\"32.5\" r=\"3\"/><circle cx=\"9\" cy=\"32.5\" r=\"3\"/><circle cx=\"39\" cy=\"15.5\" r=\"3\"/>",
    "comps": [
     "Finding AI opportunities",

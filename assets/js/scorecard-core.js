@@ -7,7 +7,7 @@
    round (1 is best). Everything stays in the browser; a shared link carries the scorecard in its #.
 
    RICE (Reach x Impact x Confidence / Effort, from Intercom) is a second way to rank the same features: each feature
-   also has rice: { reach (people per period), impact (3, 2, 1, 0.5 or 0.25), confidence (%), effort (person-months) }.
+   also has rice: { reach (people per period), impact (3, 2, 1, 0.5 or 0.25), confidence (%), effort (person months) }.
    method says which tab is open: "weighted", "rice" or "compare" (both rankings side by side). */
 (function (root) {
   "use strict";
@@ -18,7 +18,7 @@
     balanced: { name: "Balanced", criteria: [
       ["Customer value", 5, false], ["Business impact", 4, false], ["Strategic fit", 3, false],
       ["Confidence", 3, false], ["Effort", 3, true], ["Risk", 2, true]] },
-    customer: { name: "Customer-led", criteria: [
+    customer: { name: "Customer led", criteria: [
       ["Customer pain solved", 5, false], ["Number of customers affected", 4, false], ["Customer requests", 3, false],
       ["Confidence", 3, false], ["Effort", 3, true]] },
     growth: { name: "Growth", criteria: [
@@ -29,8 +29,8 @@
   };
 
   var EXAMPLE_FEATURES = [   // [name, weighted scores, RICE: reach, impact, confidence %, effort]
-    ["Self-serve onboarding", [5, 4, 4, 4, 3, 2], [2000, 2, 80, 4]],
-    ["Single sign-on (SSO)", [3, 4, 3, 5, 2, 1], [150, 3, 90, 3]],
+    ["Self serve onboarding", [5, 4, 4, 4, 3, 2], [2000, 2, 80, 4]],
+    ["Single sign on (SSO)", [3, 4, 3, 5, 2, 1], [150, 3, 90, 3]],
     ["AI summary of usage", [4, 3, 5, 2, 4, 4], [1200, 1, 50, 2]],
     ["Bulk export", [3, 2, 2, 5, 1, 1], [900, 1, 100, 1]],
     ["Mobile app", [4, 3, 3, 2, 5, 4], [3000, 1, 50, 8]]
@@ -41,7 +41,7 @@
   var RICE_DEFAULT = { reach: 0, impact: 1, confidence: 80, effort: 1 };
 
   // A feature's RICE inputs, made safe: reach a whole number of people, impact on the RICE scale, confidence 0-100,
-  // effort above zero (person-months, to one decimal).
+  // effort above zero (person months, to one decimal).
   function cleanRice(r) {
     r = r && typeof r === "object" ? r : {};
     var n = function (v, d) { v = Number(v); return isFinite(v) ? v : d; };
@@ -158,8 +158,8 @@
     var q = function (v) { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var riceBy = {};
     rankRice(s).forEach(function (r) { riceBy[r.index] = r; });
-    var head = ["Rank", "Feature", "Score (0-100)"].concat(s.criteria.map(function (c) { return c.name + " (weight " + c.weight + (c.cost ? ", lower is better" : "") + ")"; }))
-      .concat(["RICE rank", "RICE score", "Reach", "Impact", "Confidence %", "Effort (person-months)"]);
+    var head = ["Rank", "Feature", "Score (0 to 100)"].concat(s.criteria.map(function (c) { return c.name + " (weight " + c.weight + (c.cost ? ", lower is better" : "") + ")"; }))
+      .concat(["RICE rank", "RICE score", "Reach", "Impact", "Confidence %", "Effort (person months)"]);
     var lines = [head.map(q).join(",")];
     ranked.forEach(function (r) {
       var f = s.features[r.index], x = riceBy[r.index];

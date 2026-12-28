@@ -139,7 +139,7 @@ def cta_band(h="Have a project in mind? Let's talk.", p="Whether you're validati
     <div class="cta-band reveal">
       {net()}
       <div><h2>{h}</h2><p>{p}</p></div>
-      <div class="btn-row"><a class="btn" href="{BOOK}">Book a free 30-minute call</a><a class="btn ghost" href="contact.html">Send a message</a></div>
+      <div class="btn-row"><a class="btn" href="{BOOK}">Book a free 30 minute call</a><a class="btn ghost" href="contact.html">Send a message</a></div>
     </div>
   </div>
 </section>'''
@@ -148,7 +148,7 @@ def cta_band(h="Have a project in mind? Let's talk.", p="Whether you're validati
 # The example skill check result (home and Toolkits): one experienced PM's competency profile, as bars.
 # High scores (75+) in green, middling (55-74) in the accent, lower in amber: the colours are theme tokens (site.css).
 EXAMPLE_SCORES = [("Stakeholder Communication & Influence", 90, "Core"), ("Execution & Delivery", 81, "Core"),
-                  ("Customer & Market Discovery", 72, "Core"), ("Prioritization & Trade-offs", 64, "Core"),
+                  ("Customer & Market Discovery", 72, "Core"), ("Prioritization & Tradeoffs", 64, "Core"),
                   ("Product Strategy & Roadmapping", 58, "Core"), ("AI Fluency (Individual)", 55, "AI"),
                   ("AI Fluency (Organizational)", 38, "AI")]
 
@@ -204,14 +204,14 @@ def home():
         for n, (i, ic, t, fw, _, _, new) in enumerate(SERVICES))
     problems = [
         ("guesses", "Problem 1", "Roadmaps built on guesses, not evidence",
-         "Your roadmap looks confident on paper. But if you're honest, a lot of it is built on opinions, competitor-watching, and whoever spoke loudest in the last planning meeting, not real customer evidence.",
+         "Your roadmap looks confident on paper. But if you're honest, a lot of it is built on opinions, competitor watching, and whoever spoke loudest in the last planning meeting, not real customer evidence.",
          "Start with Market Research and Validation", "We go outside your building first: customer interviews, competitive analysis and demand signals, turned into a roadmap you can defend.", "services.html#research", "See how research works"),
         ("wrong", "Problem 2", "Teams building fast, but building the wrong things",
          "Velocity feels great until you realize you've shipped a dozen features nobody asked for. Speed without direction just gets you to the wrong place faster.",
          "Start with Product Lifecycle Management", "We connect strategy to delivery with a repeatable process, so speed turns into the right outcomes and your team can run it long after we're gone.", "services.html#lifecycle", "See lifecycle management"),
         ("nostrategy", "Problem 3", "No clear strategy tied to growth goals",
          "Your product roadmap and your company's actual growth goals live in two different documents, and nobody's connected them. Every decision ends up being a local optimization, not a strategic one.",
-         "Start with Product Strategy, or a Fractional CPO", "We tie every roadmap decision to a business goal. Need someone to own it? A Fractional CPO brings senior product leadership without a full-time hire.", "services.html#strategy", "See strategy development"),
+         "Start with Product Strategy, or a Fractional CPO", "We tie every roadmap decision to a business goal. Need someone to own it? A Fractional CPO brings senior product leadership without a full time hire.", "services.html#strategy", "See strategy development"),
     ]
     pcards = "".join(
         f'<button type="button" class="problem" aria-pressed="false" data-problem="{k}" data-fix="{escape(fx)}" data-fix-text="{escape(ft)}" data-href="{href}" data-cta="{escape(cta)}"><small>{lbl}</small><b>{t}</b><span>{d}</span></button>'
@@ -236,8 +236,8 @@ def home():
     <div>
       <div class="eyebrow">Product management consulting</div>
       <h1>Building <em>Market Driven</em> Products</h1>
-      <p class="lede">Professional end-to-end product consulting for startups and enterprises. We turn market insight into roadmaps your team can defend, and products people actually want.</p>
-      <div class="btn-row hero-cta"><a class="btn" href="{BOOK}">Book a free 30-minute call</a><a class="btn ghost" href="{ASSESS}" {EXT}>Take the free assessment</a></div>
+      <p class="lede">Professional end to end product consulting for startups and enterprises. We turn market insight into roadmaps your team can defend, and products people actually want.</p>
+      <div class="btn-row hero-cta"><a class="btn" href="{BOOK}">Book a free 30 minute call</a><a class="btn ghost" href="{ASSESS}" {EXT}>Take the free assessment</a></div>
       <div class="hero-tour">{tour_link("home", "New here? Take the site tour", small=True)}</div>
     </div>
     <div class="hero-art">{path_art()}</div>
@@ -319,7 +319,7 @@ def home():
   <div class="wrap showcase">
     <div class="reveal" data-ask="Free product + AI skill check" data-kind="Learning" data-keywords="assessment test quiz benchmark competencies learning">
       <div class="eyebrow">Try it free</div>
-      <h2>How well-rounded is your product + AI practice?</h2>
+      <h2>How well rounded is your product + AI practice?</h2>
       <p>Answer 14 quick questions covering core product management skills, plus how you're using AI personally and across your organization. You'll get a skill breakdown and learning recommendations for the areas with the most room to grow.</p>
       <ul class="check"><li>Seven product and AI competencies</li><li>A learning path matched to your level</li><li>Retake it to see how far you've come</li></ul>
       <div class="btn-row"><a class="btn" href="{ASSESS}" {EXT}>Take the assessment</a><a class="link-arrow" href="toolkits.html#learning">For teams and organizations</a></div>
@@ -339,8 +339,8 @@ def home():
       <div class="stat"><b data-count="30">30</b><span>Minutes: your first call is free</span></div>
     </div>
     <div class="grid g4" style="margin-top:20px">
-      <div class="card tint lift reveal">{icon("proven")}<h3>Proven success</h3><p>A track record with early-stage startups and enterprise organizations alike.</p></div>
-      <div class="card tint lift reveal">{icon("eye")}<h3>Evidence-driven</h3><p>We build based on data and direct end-user feedback, not assumptions.</p></div>
+      <div class="card tint lift reveal">{icon("proven")}<h3>Proven success</h3><p>A track record with early stage startups and enterprise organizations alike.</p></div>
+      <div class="card tint lift reveal">{icon("eye")}<h3>Evidence-driven</h3><p>We build based on data and direct end user feedback, not assumptions.</p></div>
       <div class="card tint lift reveal">{icon("embedded")}<h3>Embedded partnership</h3><p>We complement your team's strengths, not replace them.</p></div>
       <div class="card tint lift reveal">{icon("scale")}<h3>Built to scale</h3><p>We design for where you're headed, not just where you are.</p></div>
     </div>
@@ -371,7 +371,7 @@ def home():
 
 {cta_band()}'''
     write("index.html", page("index.html", "Product Management Consulting and AI Enablement | Product Advisory",
-                             "Product management consulting for startups and enterprises: strategy, AI enablement, research, coaching and skill assessments. Book a free 30-minute call.",
+                             "Product management consulting for startups and enterprises: strategy, AI enablement, research, coaching and skill assessments. Book a free 30 minute call.",
                              body, jsonld + ecosystem_ld()))
 
 
@@ -401,18 +401,18 @@ def services():
     finder = f'''<div class="finder reveal" id="finder">
   <div class="eyebrow">Not sure where to start?</div>
   <h2 style="font-size:1.6rem">Three questions to your starting point</h2>
-  {q("stage", "1. Where is your company?", [("early", "Early-stage startup"), ("scaling", "Scaling"), ("enterprise", "Enterprise")])}
+  {q("stage", "1. Where is your company?", [("early", "Early stage startup"), ("scaling", "Scaling"), ("enterprise", "Enterprise")])}
   {q("problem", "2. What hurts most right now?", [("guess", "We're not sure we're building the right thing"), ("direction", "No clear strategy or product leadership"), ("launch", "We have a product, but launches fall flat"), ("ai", "AI adoption is scattered"), ("skills", "We don't know where our team's skill gaps are")])}
   {q("help", "3. How would you like help?", [("lead", "Someone to lead it with us"), ("project", "A focused project"), ("train", "Build our team's skills")])}
   <div class="finder-result" hidden aria-live="polite"><div><div class="eyebrow">A good place to start</div><h3></h3><p></p></div><div class="btn-row"><a class="btn" href="contact.html">Talk to us about this</a><a class="btn ghost" href="#packages">Details</a></div></div>
 </div>'''
     also = [("Strategy from market insight", "Building your strategy based on market insights."), ("Team maturity", "Assessing the team's product management best practices."),
             ("Organizational assessment", "Building a program to meet your needs."), ("Implementation planning", "Optimizing your time to market."),
-            ("Go-to-market strategy", "Accelerating sales growth and improving your share."), ("Security & compliance", "Protecting your data with strong security practices."),
+            ("Go to market strategy", "Accelerating sales growth and improving your share."), ("Security & compliance", "Protecting your data with strong security practices."),
             ("Contracting & legal review", "Reviewing contracts to reduce risk and exposure."), ("UX/UI design services", "Designing intuitive experiences your users love."),
             ("Partnerships & integrations", "Building connections and integrations to help you grow.")]
     also_html = "".join(f'<div class="card lift reveal"><h3 style="font-size:1.05rem">{t}</h3><p>{d}</p></div>' for t, d in also)
-    body = f'''{page_head("Services", "How we help teams build market-driven products.", orbit())}
+    body = f'''{page_head("Services", "How we help teams build market driven products.", orbit())}
 <section>
   <div class="wrap">
     <div class="section-head" data-ask="How our services are organized" data-kind="Service">
@@ -431,7 +431,7 @@ def services():
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">Custom Assessments &amp; Interactive Learning</div><h2>Why our learning platform is different</h2>
       <p>Most training is a course library and a completion report. Ours is built around a coach that knows where each person stands and what to do next. You can try it yourself: it's live in Beta.</p></div>
-    <div class="grid g3"><div class="card tint lift reveal">{icon("assess")}<h3>It starts with where each person is</h3><p>A short skill check across seven product and AI areas sets each person's starting level. Nobody sits through what they already know.</p></div><div class="card tint lift reveal">{icon("eye")}<h3>Every suggestion shows its evidence</h3><p>Compass, the built-in coach, names one next step and why: the score behind it, the recent answers and how long it takes. People see the reasoning, not a black box.</p></div><div class="card tint lift reveal">{icon("search")}<h3>It finds the kind of gap, not just the topic</h3><p>It tracks which kind of question someone misses: understanding the idea, applying it, making the call or reading the evidence. Knowing the idea but missing it in practice needs a different fix.</p></div><div class="card tint lift reveal">{icon("scale")}<h3>Practice adapts as you go</h3><p>Two right in a row brings harder questions; two misses brings an offer to teach the idea first. Every answer explains why.</p></div><div class="card tint lift reveal">{icon("calendar")}<h3>A plan around real goals</h3><p>Each person tells Compass what they're working toward, by when and how much time they have. It plans each week, ticks it off from real activity, and the weekly email follows it.</p></div><div class="card tint lift reveal">{icon("proven")}<h3>Honest about what it measures</h3><p>Readiness comes from the skill check and real answers, by area. We say plainly that it isn't a grade or a prediction, and it moves as people practise.</p></div></div>
+    <div class="grid g3"><div class="card tint lift reveal">{icon("assess")}<h3>It starts with where each person is</h3><p>A short skill check across seven product and AI areas sets each person's starting level. Nobody sits through what they already know.</p></div><div class="card tint lift reveal">{icon("eye")}<h3>Every suggestion shows its evidence</h3><p>Compass, the built in coach, names one next step and why: the score behind it, the recent answers and how long it takes. People see the reasoning, not a black box.</p></div><div class="card tint lift reveal">{icon("search")}<h3>It finds the kind of gap, not just the topic</h3><p>It tracks which kind of question someone misses: understanding the idea, applying it, making the call or reading the evidence. Knowing the idea but missing it in practice needs a different fix.</p></div><div class="card tint lift reveal">{icon("scale")}<h3>Practice adapts as you go</h3><p>Two right in a row brings harder questions; two misses brings an offer to teach the idea first. Every answer explains why.</p></div><div class="card tint lift reveal">{icon("calendar")}<h3>A plan around real goals</h3><p>Each person tells Compass what they're working toward, by when and how much time they have. It plans each week, ticks it off from real activity, and the weekly email follows it.</p></div><div class="card tint lift reveal">{icon("proven")}<h3>Honest about what it measures</h3><p>Readiness comes from the skill check and real answers, by area. We say plainly that it isn't a grade or a prediction, and it moves as people practise.</p></div></div>
     <div class="card reveal fg-card" style="margin-top:24px">{framework_graphic("sv", ASSESS, EXT)}</div>
     <div class="btn-row" style="margin-top:28px"><a class="btn" href="{ASSESS}lms-dashboard?demo=1&amp;src=site-services" {EXT}>See a live demo</a><a class="btn ghost" href="book.html?service={quote("Custom Assessments & Interactive Learning")}">See it on a call</a><a class="btn ghost" href="{ASSESS}" {EXT}>Try the skill check</a></div>
     <p class="muted" style="margin-top:12px;font-size:.92rem">The live demo opens Product Advisory Learning as a sample learner. A free account is needed to open it; nothing you do there is saved.</p>
@@ -442,7 +442,7 @@ def services():
 
 <section id="packages">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">Service packages</div><h2>For early-stage startups and enterprises</h2><p>Packaged engagements you can start with, scoped to your stage and budget.</p></div>
+    <div class="section-head reveal"><div class="eyebrow">Service packages</div><h2>For early stage startups and enterprises</h2><p>Packaged engagements you can start with, scoped to your stage and budget.</p></div>
     <div class="pkg-grid">{pk}</div>
   </div>
 </section>
@@ -461,7 +461,7 @@ def services():
       <div class="card tint lift reveal">{icon("years")}<h3>Expertise</h3><p>Years of experience across diverse industries, bringing proven, practical solutions.</p></div>
       <div class="card tint lift reveal">{icon("practitioner")}<h3>Customization</h3><p>Services tailored to your specific business needs and goals.</p></div>
       <div class="card tint lift reveal">{icon("proven")}<h3>Results-oriented</h3><p>Committed to measurable results that align with your business objectives.</p></div>
-      <div class="card tint lift reveal">{icon("chat")}<h3>Collaboration</h3><p>Working side by side with your team in an open, hands-on process to ensure success.</p></div>
+      <div class="card tint lift reveal">{icon("chat")}<h3>Collaboration</h3><p>Working side by side with your team in an open, hands on process to ensure success.</p></div>
     </div>
   </div>
 </section>
@@ -497,7 +497,7 @@ def toolkits():
     <p class="deep"><b>Use it when:</b> the backlog is longer than the quarter, and every stakeholder thinks their feature is first.</p>
     <p class="deep"><b>You walk away with:</b> a ranked list, the criteria behind it, and a link or file you can share.</p>
     <div class="btn-row"><a class="btn sm" href="scorecard.html">Open the scorecard</a><a class="btn sm ghost" href="assets/toolkits/feature-prioritization-scorecard.xlsx" download>Excel template</a><a class="btn sm ghost" href="assets/toolkits/which-prioritization-method.pdf" {EXT}>Download the cheat sheet (PDF)</a></div>
-    <p class="deep" style="margin-top:10px"><b>New:</b> the one-page <i>Which prioritization method?</i> cheat sheet: when to use RICE, weighted scoring or ICE, and six rules for a ranking you can defend.</p>
+    <p class="deep" style="margin-top:10px"><b>New:</b> the one page <i>Which prioritization method?</i> cheat sheet: when to use RICE, weighted scoring or ICE, and six rules for a ranking you can defend.</p>
   </div>
 </article>'''
     uc_rows = "".join(f'<span class="uc-thumb-row q-{q}"><i></i><b>{n}</b><em>{lbl}</em></span>' for q, n, lbl in
@@ -553,14 +553,14 @@ def toolkits():
     <h3 style="font-size:1.5rem">Playbook Templates <span class="pill">New · 10 templates</span></h3>
     <div>{pt_tags}</div>
     <ul class="meta"><li><b>Time needed:</b> 10 to 30 minutes each</li><li><b>Formats:</b> Fill in your browser, a Word document (works in Google Docs) or a PDF</li></ul>
-    <p>The ten templates from <a href="/{playbook.LANDING}"><i>The Product Manager's Playbook</i></a>: problem statement, one-page product strategy, product brief, one-page roadmap, business case, pilot agreement, launch readiness checklist, customer health score, AI feature evaluation plan and AI agent job description.</p>
+    <p>The ten templates from <a href="/{playbook.LANDING}"><i>The Product Manager's Playbook</i></a>: problem statement, one page product strategy, product brief, one page roadmap, business case, pilot agreement, launch readiness checklist, customer health score, AI feature evaluation plan and AI agent job description.</p>
     <p class="deep"><b>Use it when:</b> you need a starting point for a strategy, a brief, a launch or an AI feature, and don't want to start from a blank page.</p>
-    <p class="deep"><b>You walk away with:</b> a filled-in template you can copy into your own docs, print or share, with the book chapter that explains it.</p>
+    <p class="deep"><b>You walk away with:</b> a filled in template you can copy into your own docs, print or share, with the book chapter that explains it.</p>
     <div class="btn-row"><a class="btn sm" href="playbook-templates.html">Open the templates</a><a class="btn sm ghost" href="{PT_FILES[0]}" download>Word</a><a class="btn sm ghost" href="{PT_FILES[1]}" {EXT}>PDF</a></div>
   </div>
 </article>'''
     tools = interactive + ai_tool + rd_tool + pt_tool + template_tool("build-buy-partner", "build-buy-partner.html", "Build, Buy, or Partner Decision Matrix", ["practitioner", "leader", "executive"], "About 30 to 60 minutes",
-                 "Decide whether to build a capability yourself, buy it, or partner for it. Score the options against ten criteria, compare the real three-year cost, and record your decision with its risks and tripwires.",
+                 "Decide whether to build a capability yourself, buy it, or partner for it. Score the options against ten criteria, compare the real three year cost, and record your decision with its risks and tripwires.",
                  "You are weighing a platform, a vendor, a new feature area, or an AI capability and the team is split.",
                  "A scored comparison, a cost view, and a written decision you can share.", BBP_FILES,
                  f'<a class="tool-thumb art-thumb-link" href="build-buy-partner.html" tabindex="-1" aria-hidden="true">{toolkit_thumb("bbp")}</a>') + \
@@ -582,10 +582,10 @@ def toolkits():
                   "Question sets and a note template for discovery interviews that surface real problems, not polite opinions.", ["starter", "practitioner"], "Considering") + \
         soon_card("competitive-analysis-matrix", "search", "Competitive Analysis Matrix",
                   "Compare the alternatives on the dimensions customers care about, and spot the open positions.", ["practitioner", "leader"], "Considering") + \
-        soon_card("go-to-market-launch-checklist", "gtm", "Go-to-Market Launch Checklist",
+        soon_card("go-to-market-launch-checklist", "gtm", "Go to Market Launch Checklist",
                   "A readiness check across product, sales, support and marketing before you ship.", ["practitioner", "leader"], "Considering") + \
         soon_card("product-metrics-tree", "scale", "Product Metrics Tree",
-                  "Break one north-star metric into the inputs your team can actually influence.", ["practitioner", "leader"], "Considering") + \
+                  "Break one north star metric into the inputs your team can actually influence.", ["practitioner", "leader"], "Considering") + \
         soon_card("stakeholder-map", "chat", "Stakeholder Map",
                   "Map who shapes a decision, what each person needs to hear, and how you will keep them close.", ["practitioner", "leader"], "Considering")
     lsteps = [("Assess", "Answer a few questions about your product and AI experience across seven skill areas."),
@@ -617,7 +617,7 @@ def toolkits():
         <h2>Next in line</h2>
         <p>These are next in line. Tell us which one you need most and we will build it first.</p>
       </div>
-      <article class="card soon reveal" id="soon-guides" style="margin-bottom:20px" data-levels="practitioner leader executive" data-ask="Guides: step-by-step guides for your team's software (coming soon)" data-kind="Toolkit" data-keywords="guides guided tutorial walkthrough onboarding training software how to steps recorder practice sandbox ai builder">
+      <article class="card soon reveal" id="soon-guides" style="margin-bottom:20px" data-levels="practitioner leader executive" data-ask="Guides: step by step guides for your team's software (coming soon)" data-kind="Toolkit" data-keywords="guides guided tutorial walkthrough onboarding training software how to steps recorder practice sandbox ai builder">
         {icon("training")}<span class="pill">In build</span>
         <h3>Guides: show your team how to use any software</h3>
         <p>Record a task once, or let AI draft the steps from the page, and turn it into a guide your team can follow live on screen, practise safely, or download as a PDF. Sensitive details are hidden in your browser before anything is saved. Built for companies, and switched on per company.</p>
@@ -641,12 +641,12 @@ def toolkits():
       </ol>
     </div>
     <div class="grid g2" style="margin-top:20px">
-      <div class="card reveal" data-ask="Download every toolkit file in one ZIP" data-kind="Toolkit" data-keywords="download zip all templates pdf excel spreadsheet worksheet"><h3>Download everything</h3><p>Every template, spreadsheet and worked example in one ZIP, with links to the interactive versions. Free, no sign-up.</p><a class="btn sm ghost" href="{ZIP_NAME}" download>Download all (ZIP, {toolkit_zip_label()})</a></div>
+      <div class="card reveal" data-ask="Download every toolkit file in one ZIP" data-kind="Toolkit" data-keywords="download zip all templates pdf excel spreadsheet worksheet"><h3>Download everything</h3><p>Every template, spreadsheet and worked example in one ZIP, with links to the interactive versions. Free, no sign up.</p><a class="btn sm ghost" href="{ZIP_NAME}" download>Download all (ZIP, {toolkit_zip_label()})</a></div>
       <div class="card reveal"><h3>Have a tool you'd like built for your team?</h3><p>We build custom tools and assessments for clients, too.</p><a class="btn sm ghost" href="contact.html?reason=toolkits#message">Talk to us</a></div>
     </div>
     <div class="cta-band reveal" style="margin-top:32px" data-ask="Free toolkits, with no strings" data-kind="Toolkit" data-keywords="free cost price license">
       <div><h2 style="font-size:1.6rem">Free, with no strings</h2><p>We built these because good tools shouldn't depend on a big budget. Use them, share them with your team, and adapt them to your work. If you want a second set of eyes on a decision, or help building a product practice, we're happy to talk.</p></div>
-      <a class="btn" href="{BOOK}">Book a free 30-minute call</a>
+      <a class="btn" href="{BOOK}">Book a free 30 minute call</a>
     </div>
     <p class="muted" style="font-size:.9rem;margin-top:20px"><i>Free to use and share for personal and internal business purposes. Please keep the Product Advisory branding. Not for resale. Our tools support decision making and are not legal, financial, or tax advice. See the <a href="terms-of-use.html">Terms of Use</a>.</i></p>
   </div>
@@ -661,11 +661,11 @@ def toolkits():
     </div>
     <div class="grid g4">{lsteps_html}</div>
     <div class="showcase" style="margin-top:48px" id="assessment">
-      <div class="reveal" data-ask="Skill check: how well-rounded is your product + AI practice?" data-kind="Learning" data-keywords="assessment quiz test 14 questions seven competencies">
+      <div class="reveal" data-ask="Skill check: how well rounded is your product + AI practice?" data-kind="Learning" data-keywords="assessment quiz test 14 questions seven competencies">
         <div class="eyebrow">Skill check</div>
-        <h2 style="font-size:1.8rem">How well-rounded is your product + AI practice?</h2>
+        <h2 style="font-size:1.8rem">How well rounded is your product + AI practice?</h2>
         <p>Answer 14 quick questions covering core product management skills plus how you're using AI, both personally and across your organization. You'll get a skill breakdown and specific learning recommendations for the areas with the most room to grow.</p>
-        <ul class="check">{"".join(f"<li>{escape(d)}</li>" for d, _ in DOMAINS)}</ul>
+        <ul class="check">{"".join(f"<li>{escape(label(d))}</li>" for d, _ in DOMAINS)}</ul>
         <div class="btn-row"><a class="btn" href="{ASSESS}" {EXT}>Take the assessment</a><a class="link-arrow" href="{ASSESS}framework" {EXT}>About the product framework</a></div>
       </div>
       {mock()}
@@ -730,7 +730,7 @@ def toolkits():
   </div>
 </section>
 {cta_band("Ready to see where you stand?", "Take the free skill check in about ten minutes, or talk to us about benchmarking your whole team.")}'''
-    body = body.replace(f'<a class="btn" href="{BOOK}">Book a free 30-minute call</a><a class="btn ghost" href="contact.html">Send a message</a></div>\n    </div>\n  </div>\n</section>',
+    body = body.replace(f'<a class="btn" href="{BOOK}">Book a free 30 minute call</a><a class="btn ghost" href="contact.html">Send a message</a></div>\n    </div>\n  </div>\n</section>',
                         f'<a class="btn" href="{ASSESS}" {EXT}>Take the assessment</a><a class="btn ghost" href="{ASSESS}request-info?src=site-learning&amp;who=org" {EXT}>Team assessments</a></div>\n    </div>\n  </div>\n</section>')
     write("toolkits.html", page("toolkits.html", "Product Management Toolkits and Free Templates | Product Advisory", "Free product management toolkits and templates: scorecards, decision matrices, AI readiness and playbook templates, plus a free seven domain product and AI skill check.", body,
           extra_head=ld({"@type": "CollectionPage", "name": "Product Management Toolkits and Free Templates", "url": SITE + "toolkits", "publisher": ORG, "hasPart": [
@@ -759,9 +759,9 @@ def about():
       <hr style="border:0;border-top:1px solid var(--line);margin:32px 0">
       <p>Product Advisory is a product management consulting firm built to help startups and enterprises turn market insight into products people actually want.</p>
       <p>We started with a simple belief: too many products fail not because teams can't build, but because they build the wrong thing. Our approach starts outside your organization, in the market and with your end users, before a single roadmap decision gets made.</p>
-      <p>Our team brings over 50 years of combined technology and product experience to every engagement, spanning healthcare, data strategy, and enterprise software. We've built product organizations from the ground up, scaled them through growth, and know what it takes to go from an early-stage idea to an enterprise-ready platform.</p>
-      <p>We don't believe in one-size-fits-all consulting. Whether you need a single strategic engagement or an embedded, end-to-end product partner, we scale our involvement to match what you need, complementing your team's strengths rather than replacing them.</p>
-      <p><b>Building market-driven products, together.</b></p>
+      <p>Our team brings over 50 years of combined technology and product experience to every engagement, spanning healthcare, data strategy, and enterprise software. We've built product organizations from the ground up, scaled them through growth, and know what it takes to go from an early stage idea to an enterprise ready platform.</p>
+      <p>We don't believe in one size fits all consulting. Whether you need a single strategic engagement or an embedded, end to end product partner, we scale our involvement to match what you need, complementing your team's strengths rather than replacing them.</p>
+      <p><b>Building market driven products, together.</b></p>
     </div>
   </div>
 </section>
@@ -848,7 +848,7 @@ def contact():
     <aside class="contact-side">
       <div class="card tint reveal" data-ask="Contact Product Advisory: call, phone, email" data-kind="Contact" data-keywords="email phone schedule call book booking calendar meeting linkedin slack newsletter chicago">
         <h3>Rather talk?</h3>
-        <p>Book a free 30-minute consultation at a time that suits you.</p>
+        <p>Book a free 30 minute consultation at a time that suits you.</p>
         <a class="btn" href="{BOOK}">Book a free call</a>
         <hr class="rule">
         <h3>Prefer email?</h3>
@@ -864,7 +864,7 @@ def contact():
     </aside>
   </div>
 </section>'''
-    write("contact.html", page("contact.html", "Contact Us: Free Consultation", "Let's talk: send Product Advisory a message, book a free 30-minute consultation, or email, call or find us on LinkedIn and Slack.", body,
+    write("contact.html", page("contact.html", "Contact Us: Free Consultation", "Let's talk: send Product Advisory a message, book a free 30 minute consultation, or email, call or find us on LinkedIn and Slack.", body,
           extra_head=ld({"@type": "ContactPage", "name": "Contact Product Advisory", "url": SITE + "contact", "about": ORG}, crumbs=[("Contact", "contact")]), image=og("contact")))
 
 
@@ -874,8 +874,14 @@ BOOKING_NEEDS = [d[0] for d in DOMAINS] + ["Team skills & training"]
 BOOKING_SERVICES = [s[2] for s in SERVICES] + [p[2] for p in PACKAGES] + ["Not sure yet"]
 
 
+def label(x):
+    """A choice as people see it: no dashes (an em dash between a name and its kind reads as a colon). The value the
+    page sends, and apps-script/ask.gs checks, stays as written in src/content.py."""
+    return nodash(x.replace(" \u2014 ", ": "))
+
+
 def assist_chips(items):
-    return "".join(f'<button type="button" class="chip" aria-pressed="false" data-value="{escape(x)}">{escape(x)}</button>' for x in items)
+    return "".join(f'<button type="button" class="chip" aria-pressed="false" data-value="{escape(x)}">{escape(label(x))}</button>' for x in items)
 
 
 # ---------------------------------------------------------------- feature prioritization scorecard
@@ -883,10 +889,10 @@ def scorecard():
     """The first interactive toolkit (top voted on the Tool Roadmap). The scoring is assets/js/scorecard-core.js,
     the page behaviour assets/js/scorecard.js; everything stays in the visitor's browser."""
     tmpl = "".join(f'<button type="button" role="radio" aria-checked="false" data-template="{k}">{n}</button>'
-                   for k, n in [("balanced", "Balanced"), ("customer", "Customer-led"), ("growth", "Growth"), ("ice", "ICE")])
+                   for k, n in [("balanced", "Balanced"), ("customer", "Customer led"), ("growth", "Growth"), ("ice", "ICE")])
     body = f'''<header class="page-head">
   <div class="wrap">
-    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>Feature Prioritization Scorecard</h1><p>Rank features with criteria you can change, or with RICE, and compare the two, so your roadmap reflects your goals and not the loudest voice. About 20 minutes, no sign-up, and nothing leaves your browser.</p>{tour_link("scorecard")}{tools_nav("scorecard")}</div>
+    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>Feature Prioritization Scorecard</h1><p>Rank features with criteria you can change, or with RICE, and compare the two, so your roadmap reflects your goals and not the loudest voice. About 20 minutes, no sign up, and nothing leaves your browser.</p>{tour_link("scorecard")}{tools_nav("scorecard")}</div>
     <div class="art">{toolkit_tool("scorecard")}</div>
   </div>
 </header>
@@ -936,7 +942,7 @@ def scorecard():
             <li><b>Reach</b>: how many people it affects in a set period, for example users per quarter. Use the same period for every feature.</li>
             <li><b>Impact</b>: how much it moves each of them: massive (3), high (2), medium (1), low (0.5) or minimal (0.25).</li>
             <li><b>Confidence</b>: how sure you are of the other numbers: high (100%), medium (80%) or low (50%).</li>
-            <li><b>Effort</b>: how much work it takes, in person-months.</li>
+            <li><b>Effort</b>: how much work it takes, in person months.</li>
           </ul>
         </div>
         <div class="card sc-card" role="region" aria-labelledby="sc-rice-h">
@@ -966,13 +972,13 @@ def scorecard():
           <ul class="book-list">
             <li><b>Argue about weights, not scores.</b> Agree what matters first; the ranking follows.</li>
             <li><b>Write down why.</b> The CSV or PDF is your record when someone asks later.</li>
-            <li><b>Re-run it each quarter.</b> Goals change, and so should the weights.</li>
+            <li><b>Rerun it each quarter.</b> Goals change, and so should the weights.</li>
             <li><b>Score it as a team.</b> Everyone scores alone, then you reveal the scores side by side and talk through the gaps. Save the scorecard to your account, then choose <a href="{ASSESS}my-tools" {EXT}>Score as a team</a>.</li>
           </ul>
-          <p class="muted" style="margin-top:12px">Not sure which method fits? <a href="assets/toolkits/which-prioritization-method.pdf" {EXT}>Download the one-page cheat sheet</a> or read <a href="/insights/rice-vs-weighted-scoring">RICE or weighted scoring?</a></p>
+          <p class="muted" style="margin-top:12px">Not sure which method fits? <a href="assets/toolkits/which-prioritization-method.pdf" {EXT}>Download the one page cheat sheet</a> or read <a href="/insights/rice-vs-weighted-scoring">RICE or weighted scoring?</a></p>
           <hr class="rule">
           <p>Want a hand running this with your team?</p>
-          <a class="btn sm" href="{BOOK}">Book a free 30-minute call</a>
+          <a class="btn sm" href="{BOOK}">Book a free 30 minute call</a>
         </div>
       </div>
     </div>
@@ -1003,7 +1009,7 @@ def ai_use_cases():
                     for k, n, q, lo, hi in factors)
     body = f'''<header class="page-head">
   <div class="wrap">
-    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>AI Use Case Prioritization</h1><p>List your AI ideas, answer five questions for each, and see which to pilot first, which to fix before you start, and which to park. About 15 minutes, no sign-up, and nothing leaves your browser.</p>{tour_link("ai-use-cases")}{tools_nav("ai")}</div>
+    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>AI Use Case Prioritization</h1><p>List your AI ideas, answer five questions for each, and see which to pilot first, which to fix before you start, and which to park. About 15 minutes, no sign up, and nothing leaves your browser.</p>{tour_link("ai-use-cases")}{tools_nav("ai")}</div>
     <div class="art">{toolkit_tool("ai")}</div>
   </div>
 </header>
@@ -1052,12 +1058,12 @@ def ai_use_cases():
       <ul class="book-list">
         <li><b>Score with the people who'd use it.</b> Team readiness is a guess until they've weighed in.</li>
         <li><b>Pilot one thing at a time.</b> One team, four to six weeks, one number to judge it by.</li>
-        <li><b>Re-run it after each pilot.</b> What you learn changes the scores for the rest.</li>
+        <li><b>Rerun it after each pilot.</b> What you learn changes the scores for the rest.</li>
       </ul>
       <p class="muted" style="margin-top:12px">Read <a href="/insights/stop-enabling-individuals">Stop enabling individuals. Start enabling the organization.</a> and <a href="/insights/beyond-automation">Beyond Automation</a>, or see where your team stands with the free <a href="{ASSESS}" {EXT}>PM + AI skill assessment</a>.</p>
       <hr class="rule">
       <p>Want help choosing and running your first AI pilot?</p>
-      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30-minute call</a><a class="btn sm ghost" href="services.html#ai">AI Enablement</a></div>
+      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30 minute call</a><a class="btn sm ghost" href="services.html#ai">AI Enablement</a></div>
     </div>
     {tools_nav("ai", bottom=True)}
   </div>
@@ -1081,7 +1087,7 @@ def ai_readiness():
         ("Team traction", "Share wins, peer learning spreads"), ("Org capability", "Standardized, tied to business goals")])
     body = f'''<header class="page-head">
   <div class="wrap">
-    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>AI Readiness Checklist</h1><p>Check whether your team, data, tools and guardrails are ready for AI work. Answer 24 statements in six areas, see where you are on the AI adoption journey, and get your next three moves. About 10 minutes, no sign-up, and nothing leaves your browser.</p>{tour_link("ai-readiness")}{tools_nav("ready")}</div>
+    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>AI Readiness Checklist</h1><p>Check whether your team, data, tools and guardrails are ready for AI work. Answer 24 statements in six areas, see where you are on the AI adoption journey, and get your next three moves. About 10 minutes, no sign up, and nothing leaves your browser.</p>{tour_link("ai-readiness")}{tools_nav("ready")}</div>
     <div class="art">{toolkit_tool("ready")}</div>
   </div>
 </header>
@@ -1126,12 +1132,12 @@ def ai_readiness():
       <ul class="book-list">
         <li><b>Answer it together.</b> A leader, someone who does the work and someone from IT or security will each see different gaps.</li>
         <li><b>Act on one move at a time.</b> Then pick your first use case with <a href="ai-use-cases.html">AI Use Case Prioritization</a>.</li>
-        <li><b>Re-run it each quarter.</b> The score matters less than the direction it is moving.</li>
+        <li><b>Rerun it each quarter.</b> The score matters less than the direction it is moving.</li>
       </ul>
       <p class="muted" style="margin-top:12px">Read <a href="/insights/ai-is-a-practice">AI Is Not a Project. It's a Practice.</a> and <a href="/insights/stop-enabling-individuals">Stop enabling individuals. Start enabling the organization.</a>, or see where each person stands with the free <a href="{ASSESS}" {EXT}>PM + AI skill assessment</a>.</p>
       <hr class="rule">
       <p>Want help turning the gaps into a plan?</p>
-      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30-minute call</a><a class="btn sm ghost" href="services.html#ai">AI Enablement</a></div>
+      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30 minute call</a><a class="btn sm ghost" href="services.html#ai">AI Enablement</a></div>
     </div>
     {tools_nav("ready", bottom=True)}
   </div>
@@ -1266,7 +1272,7 @@ def playbook_templates():
     book = f"/{playbook.LANDING}"
     body = f'''<header class="page-head">
   <div class="wrap">
-    <div><div class="eyebrow">Free toolkit · From the book</div><h1>Playbook Templates</h1><p>The ten templates from <a href="{book}"><i>{escape(playbook.TITLE)}</i></a>: problem statement, one-page strategy, product brief, roadmap, business case, pilot agreement, launch checklist, customer health score, AI feature evaluation plan and AI agent job description. Fill them in here, copy them into your own docs, print them, or download all ten. No sign-up, and nothing leaves your browser.</p>
+    <div><div class="eyebrow">Free toolkit · From the book</div><h1>Playbook Templates</h1><p>The ten templates from <a href="{book}"><i>{escape(playbook.TITLE)}</i></a>: problem statement, one page strategy, product brief, roadmap, business case, pilot agreement, launch checklist, customer health score, AI feature evaluation plan and AI agent job description. Fill them in here, copy them into your own docs, print them, or download all ten. No sign up, and nothing leaves your browser.</p>
       <div class="btn-row"><a class="btn sm" href="{PT_FILES[0]}" download>Download all 10 (Word)</a><a class="btn sm ghost" href="{PT_FILES[1]}" {EXT}>Download all 10 (PDF)</a><a class="btn sm ghost" href="{book}">Read the book, free</a></div>
       {tools_nav("templates")}</div>
     <div class="art"><a href="{book}" tabindex="-1" aria-hidden="true"><img class="pt-cover" src="/{playbook.ASSETS}/cover.webp" alt="Cover of {escape(playbook.TITLE)}" width="720" height="1080"></a></div>
@@ -1295,7 +1301,7 @@ def playbook_templates():
       </ul>
       <hr class="rule">
       <p>Want help putting the playbook to work with your team?</p>
-      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30-minute call</a><a class="btn sm ghost" href="{book}">Read the book</a></div>
+      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30 minute call</a><a class="btn sm ghost" href="{book}">Read the book</a></div>
     </div>
     {tools_nav("templates", bottom=True)}
   </div>
@@ -1325,7 +1331,7 @@ def tools_nav(current, bottom=False):
     """Quick links to the other free tools: under the page title, and again at the end of the page."""
     links = "".join(f'<a href="{h}">{n}</a>' for k, h, n in TOOL_LINKS if k != current)
     if bottom:
-        return (f'<nav class="card tool-more" aria-label="More free tools"><div><h3>Try another free tool</h3><p class="muted">Same idea: no sign-up, and nothing leaves your browser.</p></div>'
+        return (f'<nav class="card tool-more" aria-label="More free tools"><div><h3>Try another free tool</h3><p class="muted">Same idea: no sign up, and nothing leaves your browser.</p></div>'
                 f'<div class="tool-links">{links}<a href="toolkits.html">All toolkits</a></div></nav>')
     return f'<nav class="tool-links tool-links-top" aria-label="Other free tools"><span>Other free tools:</span>{links}</nav>'
 
@@ -1360,7 +1366,7 @@ def sheet_menu(files, label="Get the spreadsheet"):
 
 
 def tour_link(tid, label="New here? Take the quick tour", small=False):
-    """New here? The tool's quick tour: a click-through guide on the page itself (assets/js/guide.js), with the steps
+    """New here? The tool's quick tour: a click through guide on the page itself (assets/js/guide.js), with the steps
     from src/guides.json built into the button. No video or audio to download."""
     with open(os.path.join(ROOT, "src", "guides.json")) as f:
         g = json.load(f).get(tid)
@@ -1407,11 +1413,11 @@ def build_buy_partner():
     PDF and spreadsheet), the page assets/js/bbp.js; everything stays in the visitor's browser."""
     opts = [("build", "Build", "Your team designs, develops and owns it.", "Leans Build: capabilities that set you apart."),
             ("buy", "Buy", "License or subscribe to a finished product, then configure it.", "Leans Buy: commodity capabilities."),
-            ("partner", "Partner", "Deliver it with an outside party: co-development, white label, resale, an alliance or a managed service.", "Leans Partner: specialized or time-critical, with a strong outside expert.")]
+            ("partner", "Partner", "Deliver it with an outside party: joint development, white label, resale, an alliance or a managed service.", "Leans Partner: specialized or time critical, with a strong outside expert.")]
     opt_html = "".join(f'<div class="bb-opt o-{k}"><b>{n}</b><p>{d}</p><small>{h}</small></div>' for k, n, d, h in opts)
     body = f'''<header class="page-head">
   <div class="wrap">
-    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>Build, Buy, or Partner Decision Matrix</h1><p>Decide how to deliver a capability: build it, buy it or partner for it. Score the three options against ten criteria, compare the real three-year cost, and record a decision your team can stand behind. About 30 minutes, no sign-up, and nothing leaves your browser.</p>{tour_link("build-buy-partner")}{tools_nav("bbp")}</div>
+    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>Build, Buy, or Partner Decision Matrix</h1><p>Decide how to deliver a capability: build it, buy it or partner for it. Score the three options against ten criteria, compare the real three year cost, and record a decision your team can stand behind. About 30 minutes, no sign up, and nothing leaves your browser.</p>{tour_link("build-buy-partner")}{tools_nav("bbp")}</div>
     <div class="art">{toolkit_tool("bbp")}</div>
   </div>
 </header>
@@ -1421,7 +1427,7 @@ def build_buy_partner():
     {tool_bar("bb", "For example: Customer analytics dashboard", "Name this decision")}
 
     <div class="card sc-card">
-      <div class="sc-step"><span class="num">1</span><div><h2>Frame it</h2><p class="muted">Be specific about the capability and your must-haves. A starting hypothesis, not an answer: the scoring tests it.</p></div></div>
+      <div class="sc-step"><span class="num">1</span><div><h2>Frame it</h2><p class="muted">Be specific about the capability and your must haves. A starting hypothesis, not an answer: the scoring tests it.</p></div></div>
       <div class="bb-opts">{opt_html}</div>
     </div>
 
@@ -1432,7 +1438,7 @@ def build_buy_partner():
     </div>
 
     <div class="card sc-card" role="region" aria-labelledby="bb-cost-h">
-      <div class="sc-step"><span class="num">3</span><div><h2 id="bb-cost-h">Compare the three-year cost</h2><p class="muted">Your best estimate in dollars. Years two and three often decide the outcome.</p></div></div>
+      <div class="sc-step"><span class="num">3</span><div><h2 id="bb-cost-h">Compare the three year cost</h2><p class="muted">Your best estimate in dollars. Years two and three often decide the outcome.</p></div></div>
       <div class="sc-table-wrap"><table class="sc-table bb-cost" id="bb-cost"></table></div>
     </div>
 
@@ -1470,7 +1476,7 @@ def build_buy_partner():
       </ul>
       <hr class="rule">
       <p>We help product teams make build, buy and partner decisions as part of Fractional CPO+ and Product Strategy engagements, from framing the question to negotiating the outcome.</p>
-      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30-minute call</a><a class="btn sm ghost" href="services.html#pkg-cpo">Fractional CPO+</a></div>
+      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30 minute call</a><a class="btn sm ghost" href="services.html#pkg-cpo">Fractional CPO+</a></div>
     </div>
     {tools_nav("bbp", bottom=True)}
   </div>
@@ -1478,11 +1484,11 @@ def build_buy_partner():
 <script src="assets/js/save.js"></script>
 <script src="assets/js/bbp-core.js"></script>
 <script src="assets/js/bbp.js"></script>'''
-    write("build-buy-partner.html", page("build-buy-partner.html", "Build Buy or Partner Decision Matrix | Product Advisory", "Free Build, Buy, or Partner decision matrix: score each option on ten weighted criteria, compare the three-year cost, and record the decision and its risks.", body,
+    write("build-buy-partner.html", page("build-buy-partner.html", "Build Buy or Partner Decision Matrix | Product Advisory", "Free Build, Buy, or Partner decision matrix: score each option on ten weighted criteria, compare the three year cost, and record the decision and its risks.", body,
           extra_head=ld({"@type": "WebApplication", "name": "Build, Buy, or Partner Decision Matrix", "url": SITE + "build-buy-partner", "applicationCategory": "BusinessApplication",
                          "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-                         "description": "Score building, buying or partnering for a capability against ten weighted criteria, compare the three-year cost and time to first value, and record the decision with its risks and tripwires.",
-                         "featureList": ["Ten weighted criteria, editable", "Three-year cost comparison", "Tie and sensitivity checks", "A decision record with risks and tripwires", "Share link, CSV download and print", "Fillable PDF, Google Sheet and Excel versions"],
+                         "description": "Score building, buying or partnering for a capability against ten weighted criteria, compare the three year cost and time to first value, and record the decision with its risks and tripwires.",
+                         "featureList": ["Ten weighted criteria, editable", "Three year cost comparison", "Tie and sensitivity checks", "A decision record with risks and tripwires", "Share link, CSV download and print", "Fillable PDF, Google Sheet and Excel versions"],
                          "publisher": ORG}, crumbs=[("Toolkits", "toolkits"), ("Build, Buy, or Partner Decision Matrix", "build-buy-partner")]), image=og("build-buy-partner")))
 
 
@@ -1495,7 +1501,7 @@ def impact_score():
         ("Ease", "How hard it is to deliver, from 1 (very hard) to 5 (easy). It separates big bets from quick wins.")])
     body = f'''<header class="page-head">
   <div class="wrap">
-    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>Organizational Impact Score</h1><p>Rate initiatives against the KPIs your organization already tracks, adjust for how sure you are, and see which work moves the numbers that matter most, and what to do with each. About 30 minutes, no sign-up, and nothing leaves your browser.</p>{tour_link("impact-score")}{tools_nav("impact")}</div>
+    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>Organizational Impact Score</h1><p>Rate initiatives against the KPIs your organization already tracks, adjust for how sure you are, and see which work moves the numbers that matter most, and what to do with each. About 30 minutes, no sign up, and nothing leaves your browser.</p>{tour_link("impact-score")}{tools_nav("impact")}</div>
     <div class="art">{toolkit_tool("impact")}</div>
   </div>
 </header>
@@ -1530,7 +1536,7 @@ def impact_score():
         </div>
       </div>
       <div class="card sc-card uc-plan-card">
-        <div class="sc-step"><span class="num">4</span><div><h2>The ranking</h2><p class="muted">By confidence-adjusted score, with a suggested action. Scores within 5 points are effectively tied.</p></div></div>
+        <div class="sc-step"><span class="num">4</span><div><h2>The ranking</h2><p class="muted">By confidence adjusted score, with a suggested action. Scores within 5 points are effectively tied.</p></div></div>
         <ol class="uc-plan" id="im-plan" aria-live="polite"></ol>
       </div>
     </div>
@@ -1557,7 +1563,7 @@ def impact_score():
       </ul>
       <hr class="rule">
       <p>We help leadership teams tie product investment to the KPIs that matter, as part of Fractional CPO+ and Product Strategy engagements.</p>
-      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30-minute call</a><a class="btn sm ghost" href="services.html#strategy">Product Strategy</a></div>
+      <div class="btn-row"><a class="btn sm" href="{BOOK}">Book a free 30 minute call</a><a class="btn sm ghost" href="services.html#strategy">Product Strategy</a></div>
     </div>
     {tools_nav("impact", bottom=True)}
   </div>
@@ -1569,7 +1575,7 @@ def impact_score():
           extra_head=ld({"@type": "WebApplication", "name": "Organizational Impact Score", "url": SITE + "impact-score", "applicationCategory": "BusinessApplication",
                          "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                          "description": "Rate initiatives against weighted KPIs, adjust for confidence and ease, and get a ranking with a suggested action for each initiative.",
-                         "featureList": ["Weighted KPIs you can edit", "Confidence-adjusted impact scores", "Do now, big bet, quick win or revisit for each initiative", "Sensitivity and tie checks", "Share link, CSV download and print", "Fillable PDF, Google Sheet and Excel versions"],
+                         "featureList": ["Weighted KPIs you can edit", "Confidence adjusted impact scores", "Do now, big bet, quick win or revisit for each initiative", "Sensitivity and tie checks", "Share link, CSV download and print", "Fillable PDF, Google Sheet and Excel versions"],
                          "publisher": ORG}, crumbs=[("Toolkits", "toolkits"), ("Organizational Impact Score", "impact-score")]), image=og("impact-score")))
 
 
@@ -1579,7 +1585,7 @@ def book():
     Calendar, then books one; a link in the confirmation email (?b=…&k=…) opens this page to cancel or move it."""
     body = f'''<header class="page-head">
   <div class="wrap">
-    <div><div class="eyebrow">Book a call</div><h1>Book a free 30-minute call.</h1><p>Pick a time that suits you. We'll talk through what you're working on and where we could help, on Google Meet. No preparation needed.</p></div>
+    <div><div class="eyebrow">Book a call</div><h1>Book a free 30 minute call.</h1><p>Pick a time that suits you. We'll talk through what you're working on and where we could help, on Google Meet. No preparation needed.</p></div>
     <div class="art">{conversation()}</div>
   </div>
 </header>
@@ -1647,7 +1653,7 @@ def book():
     </aside>
   </div>
 </section>'''
-    write("book.html", page("book.html", "Book a free call", "Book a free 30-minute call with Product Advisory: pick a time that suits you and talk through your product strategy, pricing or AI question on Google Meet.", body, image=og("book"),
+    write("book.html", page("book.html", "Book a free call", "Book a free 30 minute call with Product Advisory: pick a time that suits you and talk through your product strategy, pricing or AI question on Google Meet.", body, image=og("book"),
           extra_head=ld({"@type": "ContactPage", "name": "Book a free call", "url": SITE + "book", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Book a free call", "book")])))
 
 
@@ -1671,11 +1677,11 @@ def preferences():
     {block("Accent", "The colour for highlights, labels and the dot.", ACCENTS)}
     {block("Where are you today?", "The site highlights the toolkits and first steps that fit you.", level_picker(True, "levels lens-picks"))}
     {block("Read, listen or watch", "How you like Product+ articles. Insights open straight to the player or the video when there is one.", FORMAT_PICK)}
-    {block("Reading depth", "Brief shows the one-line summaries. Full shows every detail.", seg("depth", "Reading depth", [("brief", "Brief"), ("full", "Full detail")]))}
+    {block("Reading depth", "Brief shows the one line summaries. Full shows every detail.", seg("depth", "Reading depth", [("brief", "Brief"), ("full", "Full detail")]))}
     {block("Colour mode", "Follow your device, or choose.", seg("theme", "Colour mode", [("", "System"), ("light", "Light"), ("dark", "Dark")]))}
     {block("Text size", "Scales every word on the site.", seg("text", "Text size", [("s", '<span style="font-size:.8rem">Aa</span> Small'), ("m", '<span style="font-size:.95rem">Aa</span> Default'), ("l", '<span style="font-size:1.1rem">Aa</span> Large'), ("xl", '<span style="font-size:1.25rem">Aa</span> Larger')]))}
     {block("Density", "More breathing room, or more on screen.", seg("density", "Density", [("comfortable", "Comfortable"), ("compact", "Compact")]))}
-    {block("Motion", "The drawing network lines, counters and fade-ins.", seg("motion", "Motion", [("full", "On"), ("reduced", "Off")]))}
+    {block("Motion", "The drawing network lines, counters and fade ins.", seg("motion", "Motion", [("full", "On"), ("reduced", "Off")]))}
     <div class="pref-actions">
       <a class="btn" href="index.html">See it on the home page →</a>
       <button type="button" class="btn ghost" id="prefs-share">Share this view</button>
@@ -1876,10 +1882,10 @@ def related_services(a):
 FINDER_TOOLS = [
     {"name": "Feature Prioritization Scorecard", "kind": "Free · interactive", "href": "/scorecard",
      "desc": "Rank your features with weighted scoring or RICE, and compare the two side by side.",
-     "also": ["Which prioritization method? (one-page PDF)", "/assets/toolkits/which-prioritization-method.pdf"],
-     "keys": "prioritization prioritize priorities backlog rank ranking rice ice weighted scoring score features feature tradeoffs trade-offs framework method stakeholders roadmap decide build next"},
+     "also": ["Which prioritization method? (one page PDF)", "/assets/toolkits/which-prioritization-method.pdf"],
+     "keys": "prioritization prioritize priorities backlog rank ranking rice ice weighted scoring score features feature tradeoffs tradeoffs framework method stakeholders roadmap decide build next"},
     {"name": "Build, Buy, or Partner Decision Matrix", "kind": "Free · interactive, PDF, Sheet or Excel", "href": "/build-buy-partner",
-     "desc": "Score building, buying or partnering against ten criteria and compare the real three-year cost.",
+     "desc": "Score building, buying or partnering against ten criteria and compare the real three year cost.",
      "keys": "build buy partner vendor vendors make outsource partnership integration capability platform tool tools cost decision"},
     {"name": "Organizational Impact Score", "kind": "Free · interactive, PDF, Sheet or Excel", "href": "/impact-score",
      "desc": "Rate initiatives against the KPIs you already track and see which work moves the numbers that matter.",
@@ -1971,7 +1977,7 @@ def insights():
     {playbook.promo()}
     {('<aside class="listen-promo ereader-promo" aria-label="E-books"><span class="listen-promo-icon" aria-hidden="true">'
       '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>'
-      f'<div><b>Read on your e-reader.</b> Every Product+ article in one free e-book, for Kindle, Kobo and Apple Books.</div>'
+      f'<div><b>Read on your ereader.</b> Every Product+ article in one free ebook, for Kindle, Kobo and Apple Books.</div>'
       f'<p class="listen-subscribe"><a href="{playbook.ESSAYS}" download>Product+ Essays <small>({os.path.getsize(os.path.join(ROOT, playbook.ESSAYS)) / 1e6:.1f} MB)</small></a> · <a href="/{playbook.GUIDE}">How it works</a></p></aside>')
       if os.path.exists(os.path.join(ROOT, playbook.ESSAYS)) else ""}
     <div class="format-pick"><span>Read, listen or watch</span>{FORMAT_PICK}<small>Saved in Make it yours.</small></div>
@@ -2355,14 +2361,14 @@ NOTES_JS = '<script src="assets/js/notes.js" defer></script>\n<script src="asset
 
 
 def ereader_line(a):
-    """On each article: the article as an e-book, every article in one, and how to read them on an e-reader."""
+    """On each article: the article as an ebook, every article in one, and how to read them on an ereader."""
     mine, coll = f"assets/insights/{a['slug']}/{a['slug']}.epub", playbook.ESSAYS
     if not os.path.exists(os.path.join(ROOT, mine)):
         return ""
     mb = lambda p: f"{os.path.getsize(os.path.join(ROOT, p)) / 1e6:.1f} MB"   # noqa: E731
     return (f'<p class="post-ereader"><b>Read it on your Kindle, Kobo or iPad.</b> '
-            f'<a href="{mine}" download>This article as an e-book <small>{mb(mine)}</small></a> · '
-            f'<a href="{coll}" download>Every article in one e-book <small>{mb(coll)}</small></a> · '
+            f'<a href="{mine}" download>This article as an ebook <small>{mb(mine)}</small></a> · '
+            f'<a href="{coll}" download>Every article in one ebook <small>{mb(coll)}</small></a> · '
             f'<a href="/{playbook.GUIDE}">How to send it</a></p>')
 
 
@@ -2431,7 +2437,7 @@ def article_page(a, full):
       <p>This article is part of <b>Product+</b>, the Product Advisory newsletter: product thinking, plus the AI and collaboration that turn it into results. {f' It is also <a href="{a["linkedin"]}" {EXT}>on LinkedIn</a>.' if a.get("linkedin") else ""}</p>
       {ereader_line(a)}
       {subscribe_form("article")}
-      <p class="post-call">Want to talk it through? <a href="{BOOK}">Book a free 30-minute call</a>.</p>
+      <p class="post-call">Want to talk it through? <a href="{BOOK}">Book a free 30 minute call</a>.</p>
     </aside>
   </div>
   </div>
@@ -2483,13 +2489,13 @@ def llms():
 
 ## Free resources
 - [Toolkits]({SITE}toolkits): free interactive decision tools, with fillable PDF, Google Sheet and Excel versions of the decision templates.
-- [Build, Buy, or Partner Decision Matrix]({SITE}build-buy-partner): a free interactive tool that scores build, buy and partner against ten weighted criteria, compares the three-year cost, and records the decision with its risks and tripwires.
+- [Build, Buy, or Partner Decision Matrix]({SITE}build-buy-partner): a free interactive tool that scores build, buy and partner against ten weighted criteria, compares the three year cost, and records the decision with its risks and tripwires.
 - [Organizational Impact Score]({SITE}impact-score): a free interactive tool that rates initiatives against weighted KPIs, adjusts for confidence, and suggests an action for each: do now, big bet, quick win or revisit.
 - [Feature Prioritization Scorecard]({SITE}scorecard): a free interactive tool that ranks features with weighted scoring or RICE and compares the two rankings side by side.
 - [AI Use Case Prioritization]({SITE}ai-use-cases): a free interactive tool that scores AI ideas on value, data readiness, cost, team readiness and risk, maps them by value and feasibility, and names the first pilot to run.
 - [AI Readiness Checklist]({SITE}ai-readiness): a free interactive checklist of 24 statements across strategy, data, people, use cases, tools and guardrails, with a readiness score and the next three moves.
-- [Playbook Templates]({SITE}playbook-templates): the ten templates from The Product Manager's Playbook (problem statement, one-page product strategy, product brief, one-page roadmap, business case, pilot agreement, launch readiness checklist, customer health score, AI feature evaluation plan, AI agent job description), to fill in online or download as Word or PDF.
-- [Which prioritization method? cheat sheet]({SITE}assets/toolkits/which-prioritization-method.pdf): a one-page PDF on when to use RICE, weighted scoring or ICE.
+- [Playbook Templates]({SITE}playbook-templates): the ten templates from The Product Manager's Playbook (problem statement, one page product strategy, product brief, one page roadmap, business case, pilot agreement, launch readiness checklist, customer health score, AI feature evaluation plan, AI agent job description), to fill in online or download as Word or PDF.
+- [Which prioritization method? cheat sheet]({SITE}assets/toolkits/which-prioritization-method.pdf): a one page PDF on when to use RICE, weighted scoring or ICE.
 - Coming soon: Product Strategy One Pager. [Vote or request a tool]({ASSESS}tool-requests)
 - [Seven Domain Product and AI Skill Assessment]({ASSESS}): 14 questions across seven product and AI competencies, with a personalized learning path.
 
@@ -2511,7 +2517,7 @@ def llms():
 {faq}
 
 ## Contact
-- [Book a free 30-minute call]({SITE}book)
+- [Book a free 30 minute call]({SITE}book)
 - Email: info@productadvisory.co (sales: sales@productadvisory.co)
 - [About]({SITE}about) · [Contact]({SITE}contact)
 - [LinkedIn]({LINKEDIN}) · [Product+ Newsletter]({NEWSLETTER}) · [Slack Community]({SLACK})
@@ -2551,7 +2557,7 @@ Google Sheets (File, then Import).
 
 1 Feature Prioritization Scorecard
   - feature-prioritization-scorecard.xlsx: rank features with weighted criteria or RICE, and compare the two.
-  - which-prioritization-method.pdf: a one-page cheat sheet on when to use RICE, weighted scoring or ICE.
+  - which-prioritization-method.pdf: a one page cheat sheet on when to use RICE, weighted scoring or ICE.
 
 2 AI Use Case Prioritization
   - ai-use-case-prioritization.xlsx: score AI ideas on value, feasibility and risk, and find your first pilot.
@@ -2562,12 +2568,12 @@ Google Sheets (File, then Import).
 4 Build, Buy, or Partner
   - build-buy-partner-matrix.pdf: the printable decision matrix.
   - build-buy-partner-matrix.xlsx: the same matrix as a spreadsheet that does the math (Excel or Google Sheets).
-  - build-buy-partner-worked-example.pdf: a filled-in example.
+  - build-buy-partner-worked-example.pdf: a filled in example.
 
 5 Organizational Impact Score
   - organizational-impact-score.pdf: the printable scorecard.
   - organizational-impact-score.xlsx: the spreadsheet version, with the scoring built in.
-  - organizational-impact-score-worked-example.pdf: a filled-in example.
+  - organizational-impact-score-worked-example.pdf: a filled in example.
 
 6 Playbook Templates
   - playbook-templates.docx: the ten templates from The Product Manager's Playbook, ready to fill in (Word or Google Docs).

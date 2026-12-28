@@ -98,7 +98,7 @@
     j.textContent = "";
     R.LEVELS.forEach(function (l) {
       var li = el("li", { "class": "rd-j-" + l.key + (r.answered && r.level.key === l.key ? " is-here" : "") });
-      li.append(el("b", {}, l.name), el("small", {}, l.min + (l.min === 75 ? "-100" : "-" + (l.min + 24))));
+      li.append(el("b", {}, l.name), el("small", {}, l.min + (l.min === 75 ? " to 100" : " to " + (l.min + 24))));
       j.appendChild(li);
     });
 
@@ -108,14 +108,14 @@
       var li = el("li", { "class": (r.answered && a.key === r.weakest ? "is-weak" : r.answered && a.key === r.strongest ? "is-strong" : "") });
       var bar = el("span", { "class": "rd-bar-track" }), fill = el("i");
       fill.style.width = a.score + "%"; bar.appendChild(fill);
-      li.append(el("b", {}, a.name), bar, el("em", {}, a.answered ? a.score + "%" : "–"));
+      li.append(el("b", {}, a.name), bar, el("em", {}, a.answered ? a.score + "%" : "Not answered"));
       bars.appendChild(li);
     });
 
     var moves = $("#rd-moves");
     moves.textContent = "";
     if (!r.moves.length) {
-      moves.appendChild(el("li", { "class": "muted sc-none" }, r.answered ? "No gaps marked No or Not sure. Look at the Partly answers next, then re-run this in a quarter." : "Your next moves appear here as you answer."));
+      moves.appendChild(el("li", { "class": "muted sc-none" }, r.answered ? "No gaps marked No or Not sure. Look at the Partly answers next, then rerun this in a quarter." : "Your next moves appear here as you answer."));
     } else {
       r.moves.forEach(function (m, i) {
         var li = el("li", {});

@@ -102,7 +102,7 @@
       tr.appendChild(el("td", { "class": "im-w" }, String(k.weight)));
       state.items.forEach(function (it, j) {
         var td = el("td");
-        td.appendChild(select({ "data-j": j, "data-i": i, "aria-label": itemName(it, j) + ": impact on " + (k.name || "KPI " + (i + 1)) + ", 0 to 5" }, 0, 5, it.impacts[i], "–"));
+        td.appendChild(select({ "data-j": j, "data-i": i, "aria-label": itemName(it, j) + ": impact on " + (k.name || "KPI " + (i + 1)) + ", 0 to 5" }, 0, 5, it.impacts[i], "Choose"));
         tr.appendChild(td);
       });
       body.appendChild(tr);
@@ -110,7 +110,7 @@
     var foot = el("tfoot");
     var rowImpact = el("tr", { "class": "im-calc" }); rowImpact.append(el("th", { scope: "row" }, "Impact score (0 to 100)"), el("td"));
     var rowConf = el("tr"); rowConf.append(el("th", { scope: "row" }, "Confidence in estimates"), el("td"));
-    var rowAdj = el("tr", { "class": "im-calc" }); rowAdj.append(el("th", { scope: "row" }, "Confidence-adjusted score"), el("td"));
+    var rowAdj = el("tr", { "class": "im-calc" }); rowAdj.append(el("th", { scope: "row" }, "Confidence adjusted score"), el("td"));
     var rowEase = el("tr"); rowEase.append(el("th", { scope: "row" }, "Ease (1 very hard, 5 easy)"), el("td"));
     state.items.forEach(function (it, j) {
       var a = el("td"); a.appendChild(el("output", { "data-impact": j })); rowImpact.appendChild(a);
@@ -119,7 +119,7 @@
       (known ? I.CONFIDENCE : I.CONFIDENCE.concat([[it.confidence, "Your own"]])).forEach(function (p) { var o = el("option", { value: p[0], title: p[1] }, p[0] + "%"); if (p[0] === it.confidence) o.selected = true; cs.appendChild(o); });
       c.appendChild(cs); rowConf.appendChild(c);
       var d = el("td"); d.appendChild(el("output", { "data-adj": j })); rowAdj.appendChild(d);
-      var e = el("td"); e.appendChild(select({ "data-j": j, "data-f": "ease", "aria-label": itemName(it, j) + ": ease, 1 very hard to 5 easy" }, 1, 5, it.ease || null, "–")); rowEase.appendChild(e);
+      var e = el("td"); e.appendChild(select({ "data-j": j, "data-f": "ease", "aria-label": itemName(it, j) + ": ease, 1 very hard to 5 easy" }, 1, 5, it.ease || null, "Choose")); rowEase.appendChild(e);
     });
     foot.append(rowImpact, rowConf, rowAdj, rowEase);
     t.append(head, body, foot);
@@ -176,7 +176,7 @@
       var li = el("li", { "class": "uc-row q-" + (r.action || "none") });
       li.appendChild(el("span", { "class": "sc-rank", "aria-label": "Rank " + r.rank }, String(r.rank)));
       var main = el("div", { "class": "sc-res-main" }), line = el("div", { "class": "sc-res-line" });
-      line.append(el("b", {}, r.name), el("span", { "class": "sc-score", title: "Confidence-adjusted score, 0 to 100" }, String(r.adjusted)));
+      line.append(el("b", {}, r.name), el("span", { "class": "sc-score", title: "Confidence adjusted score, 0 to 100" }, String(r.adjusted)));
       var tags = el("div", { "class": "uc-tags" });
       tags.appendChild(el("span", { "class": "uc-tag q-" + (r.action || "none") }, r.actionName));
       tags.appendChild(el("span", { "class": "uc-meta" }, "Impact " + r.impact + " · " + r.confidence + "% confidence" + (r.ease ? " · Ease " + r.ease : "")));
@@ -196,8 +196,8 @@
     rows.forEach(function (r) { by[r.index] = r; });
     state.items.forEach(function (it, j) {
       var r = by[j];
-      root.querySelector('[data-impact="' + j + '"]').textContent = r ? r.impact : "–";
-      root.querySelector('[data-adj="' + j + '"]').textContent = r ? r.adjusted : "–";
+      root.querySelector('[data-impact="' + j + '"]').textContent = r ? r.impact : "Not scored";
+      root.querySelector('[data-adj="' + j + '"]').textContent = r ? r.adjusted : "Not scored";
     });
     var list = $("#im-checks");
     list.textContent = "";

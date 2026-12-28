@@ -19,7 +19,7 @@ ASSETS = "assets/books/playbook"
 PDF = f"{ASSETS}/the-product-managers-playbook-second-edition.pdf"
 ESS_PDF = f"{ASSETS}/the-product-managers-playbook-essentials.pdf"
 PDF_PAGES = 219
-EPUB = f"{ASSETS}/the-product-managers-playbook-second-edition.epub"      # e-books: src/books/make_epubs.py
+EPUB = f"{ASSETS}/the-product-managers-playbook-second-edition.epub"      # ebooks: src/books/make_epubs.py
 ESS_EPUB = f"{ASSETS}/the-product-managers-playbook-essentials.epub"
 ESSAYS = "assets/insights/product-plus-essays.epub"
 GUIDE = "books/read-on-your-e-reader"
@@ -94,12 +94,12 @@ DL = ('<svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4
 
 def download_buttons(cls="btn", epub=True):
     return (f'<a class="{cls}" href="{PDF}" download>{DL}Download the PDF <small>{size(PDF)}</small></a>'
-            + (f'<a class="{cls}" href="{EPUB}" download title="For Kindle, Kobo, Apple Books and other e-readers">{DL}E-book (EPUB) <small>{size(EPUB)}</small></a>' if epub and size(EPUB) else ""))
+            + (f'<a class="{cls}" href="{EPUB}" download title="For Kindle, Kobo, Apple Books and other ereaders">{DL}E-book (EPUB) <small>{size(EPUB)}</small></a>' if epub and size(EPUB) else ""))
 
 
 def ess_download(cls="btn ghost", epub=True):
     return (f'<a class="{cls}" href="{ESS_PDF}" download>{DL}Essentials PDF <small>{size(ESS_PDF)}</small></a>'
-            + (f'<a class="{cls}" href="{ESS_EPUB}" download title="For Kindle, Kobo, Apple Books and other e-readers">{DL}Essentials e-book <small>{size(ESS_EPUB)}</small></a>' if epub and size(ESS_EPUB) else ""))
+            + (f'<a class="{cls}" href="{ESS_EPUB}" download title="For Kindle, Kobo, Apple Books and other ereaders">{DL}Essentials ebook <small>{size(ESS_EPUB)}</small></a>' if epub and size(ESS_EPUB) else ""))
 
 
 def how_link(text="Reading on a Kindle, Kobo or iPad? Here's how"):
@@ -173,7 +173,7 @@ def landing(page, write, ld, ORG, SITE, cta_band):
       <p>{BLURB}</p>
       <ul class="book-stats"><li><b>18</b> chapters</li><li><b>49</b> figures</li><li><b>10</b> templates</li><li><b>{words // 1000}k</b> words</li></ul>
       <div class="btn-row"><a class="btn" href="{url(first)}">Read online</a>{download_buttons("btn ghost")}</div>
-      <p class="book-by">By {AUTHOR}, Product Advisory. The e-book works on Kindle, Kobo, Apple Books and other e-readers.{audio_line}</p>
+      <p class="book-by">By {AUTHOR}, Product Advisory. The ebook works on Kindle, Kobo, Apple Books and other ereaders.{audio_line}</p>
       <p class="book-by">{how_link()}</p>
       <p class="book-tpl"><a href="/playbook-templates"><b>Use the 10 templates</b> Fill them in online, or download them for Word or as a PDF →</a></p>
     </div>
@@ -311,7 +311,7 @@ def chapter_page(e, page, write, ld, ORG, SITE):
     {TEMPLATES_ASIDE if e["kind"] == "appendix" else ""}
     {tools_aside(e["slug"])}
     <aside class="post-foot book-foot">
-      <p><b>Read it your way.</b> Download the whole book as a PDF or an e-book for your Kindle, Kobo or iPad, or read The Essentials: every chapter on a page or two. {how_link("How to send it to your e-reader")}</p>
+      <p><b>Read it your way.</b> Download the whole book as a PDF or an ebook for your Kindle, Kobo or iPad, or read The Essentials: every chapter on a page or two. {how_link("How to send it to your ereader")}</p>
       <div class="btn-row">{download_buttons("btn sm")}<a class="btn sm ghost" href="/{DIR}/essentials">The Essentials</a></div>
     </aside>
   </div>
@@ -372,22 +372,22 @@ def promo():
         <h2><a href="/{LANDING}">{TITLE}</a></h2>
         <p>{SUBTITLE}. Eighteen chapters on building and leading products, with AI inside every one. Read it online, listen to it, download it, or start with The Essentials.</p>
         <div class="btn-row"><a class="btn sm" href="{START}">Read online</a><a class="btn sm ghost" href="/{LANDING}#listen">Listen</a><a class="btn sm ghost" href="/{DIR}/essentials">The Essentials</a></div>
-        <p class="bp-dl"><span>Download:</span> <a href="{PDF}" download>PDF <small>{size(PDF)}</small></a> · <a href="{EPUB}" download>E-book <small>{size(EPUB)}</small></a> · <a href="{ESS_PDF}" download>Essentials PDF <small>{size(ESS_PDF)}</small></a> · <a href="{ESS_EPUB}" download>Essentials e-book <small>{size(ESS_EPUB)}</small></a> · <a href="/{GUIDE}">Kindle, Kobo or iPad?</a></p>
+        <p class="bp-dl"><span>Download:</span> <a href="{PDF}" download>PDF <small>{size(PDF)}</small></a> · <a href="{EPUB}" download>Ebook <small>{size(EPUB)}</small></a> · <a href="{ESS_PDF}" download>Essentials PDF <small>{size(ESS_PDF)}</small></a> · <a href="{ESS_EPUB}" download>Essentials ebook <small>{size(ESS_EPUB)}</small></a> · <a href="/{GUIDE}">Kindle, Kobo or iPad?</a></p>
       </div>
     </aside>'''
 
 
 def guide(page, write, ld, ORG, SITE, articles):
-    """How to read the e-books on a Kindle, Kobo, iPad or phone, and every e-book in one list."""
+    """How to read the ebooks on a Kindle, Kobo, iPad or phone, and every ebook in one list."""
     def row(href, title, sub):
         return (f'<li><a href="{href}" download>{DL}<span><b>{escape(title)}</b><small>{escape(sub)} · EPUB, {size(href)}</small></span></a></li>' if size(href) else "")
     arts = "".join(row(f"assets/insights/{a['slug']}/{a['slug']}.epub", a["title"], a["topic"]) for a in articles)
     body = f'''<section class="ereader">
   <div class="wrap narrow">
     <a class="link-back" href="insights.html">← Insights</a>
-    <div class="eyebrow">Free e-books</div>
+    <div class="eyebrow">Free ebooks</div>
     <h1>Read on your Kindle, Kobo or iPad</h1>
-    <p class="dek">Every Product+ article and <i>{TITLE}</i> come as e-books (EPUB files). The text fits your screen, and your reader's own fonts, sizes and night mode all work.</p>
+    <p class="dek">Every Product+ article and <i>{TITLE}</i> come as ebooks (EPUB files). The text fits your screen, and your reader's own fonts, sizes and night mode all work.</p>
     <div class="seg er-pick" role="radiogroup" aria-label="Show the steps for" data-er-pick>
       <button type="button" role="radio" aria-checked="true" data-device="all">All</button>
       <button type="button" role="radio" aria-checked="false" data-device="kindle">Kindle</button>
@@ -396,12 +396,12 @@ def guide(page, write, ld, ORG, SITE, articles):
       <button type="button" role="radio" aria-checked="false" data-device="android">Android</button>
     </div>
     <div class="er-steps" id="er-steps" aria-live="polite">
-      <section data-device="apple"><h2>iPad, iPhone or Mac</h2><ol><li>Tap <b>Download</b> on the e-book you want.</li><li>Open the file and choose <b>Books</b> (on iPhone and iPad, from the Share button).</li><li>It's in your library, on every Apple device you use.</li></ol></section>
-      <section data-device="kindle"><h2>Kindle</h2><ol><li>Download the e-book.</li><li>Send it with Amazon's <b>Send to Kindle</b>: drag it onto <a href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener">amazon.com/sendtokindle</a>, share it to the Kindle app on your phone, or email it to your Kindle's address.</li><li>Amazon converts it, and it appears on your Kindle and in the Kindle app.</li></ol><p class="small">Emailing it? Add your own address to the approved list in your Amazon account first (Manage your content and devices, then Preferences, then Personal document settings).</p></section>
-      <section data-device="kobo"><h2>Kobo</h2><ol><li>Download the e-book on your computer.</li><li>Connect your Kobo by USB and drag the file onto it, or save it to your Dropbox or Google Drive if you've linked one to your Kobo.</li><li>Eject the Kobo; the book is in your library.</li></ol></section>
-      <section data-device="android"><h2>Android and others</h2><ol><li>Download the e-book.</li><li>Open it in Google Play Books (choose <b>Upload files</b>) or any e-book app.</li></ol><p class="small">Prefer a fixed page you can print? Every book is also a PDF.</p></section>
+      <section data-device="apple"><h2>iPad, iPhone or Mac</h2><ol><li>Tap <b>Download</b> on the ebook you want.</li><li>Open the file and choose <b>Books</b> (on iPhone and iPad, from the Share button).</li><li>It's in your library, on every Apple device you use.</li></ol></section>
+      <section data-device="kindle"><h2>Kindle</h2><ol><li>Download the ebook.</li><li>Send it with Amazon's <b>Send to Kindle</b>: drag it onto <a href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener">amazon.com/sendtokindle</a>, share it to the Kindle app on your phone, or email it to your Kindle's address.</li><li>Amazon converts it, and it appears on your Kindle and in the Kindle app.</li></ol><p class="small">Emailing it? Add your own address to the approved list in your Amazon account first (Manage your content and devices, then Preferences, then Personal document settings).</p></section>
+      <section data-device="kobo"><h2>Kobo</h2><ol><li>Download the ebook on your computer.</li><li>Connect your Kobo by USB and drag the file onto it, or save it to your Dropbox or Google Drive if you've linked one to your Kobo.</li><li>Eject the Kobo; the book is in your library.</li></ol></section>
+      <section data-device="android"><h2>Android and others</h2><ol><li>Download the ebook.</li><li>Open it in Google Play Books (choose <b>Upload files</b>) or any ebook app.</li></ol><p class="small">Prefer a fixed page you can print? Every book is also a PDF.</p></section>
     </div>
-    <h2 id="all">Every e-book</h2>
+    <h2 id="all">Every ebook</h2>
     <ul class="er-list">
       {row(EPUB, TITLE, "The full book, second edition")}
       {row(ESS_EPUB, "The Essentials", "The book in brief")}
@@ -412,9 +412,9 @@ def guide(page, write, ld, ORG, SITE, articles):
   </div>
 </section>'''
     write(f"{GUIDE}.html", page(f"{GUIDE}.html", "Read on your Kindle, Kobo or iPad",
-          "Free e-books of every Product+ article and The Product Manager's Playbook, with how to read them on a Kindle, Kobo, iPad or phone.", body,
+          "Free ebooks of every Product+ article and The Product Manager's Playbook, with how to read them on a Kindle, Kobo, iPad or phone.", body,
           extra_head=ld({"@type": "WebPage", "name": "Read on your Kindle, Kobo or iPad", "url": SITE + GUIDE, "publisher": ORG},
-                        crumbs=[("Insights", "insights"), ("Read on your e-reader", GUIDE)]),
+                        crumbs=[("Insights", "insights"), ("Read on your ereader", GUIDE)]),
           image=f"{ASSETS}/cover-og.jpg", nav="insights.html"))
 
 
@@ -438,7 +438,7 @@ def sitemap_paths():
 def llms_lines(SITE):
     return "\n".join([f"- [{TITLE}]({SITE}{LANDING}): {SUBTITLE}. A free book, online and as a PDF ({SITE}{PDF}).",
                       f"- [The Essentials]({SITE}{DIR}/essentials): the book in brief, every chapter's big idea, key points and checklist (PDF: {SITE}{ESS_PDF}).",
-                      f"- [Read on your Kindle, Kobo or iPad]({SITE}{GUIDE}): free e-books (EPUB) of the book, The Essentials and every Product+ article ({SITE}{ESSAYS})."]
+                      f"- [Read on your Kindle, Kobo or iPad]({SITE}{GUIDE}): free ebooks (EPUB) of the book, The Essentials and every Product+ article ({SITE}{ESSAYS})."]
                      + [f"  - [{label(e)}: {e['title']}]({SITE}{url(e)[1:]})" for e in pages()])
 
 

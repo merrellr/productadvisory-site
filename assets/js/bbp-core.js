@@ -4,7 +4,7 @@
 
      weighted score   weight x score (1 to 5) / 100 for each criterion; the total is out of 5.00
      leading option   the top total, unless another is within 0.25 points: then "too close to call"
-     three-year cost  upfront + years 1 to 3 + integration and migration + training and change management
+     three year cost  upfront + years 1 to 3 + integration and migration + training and change management
    For cost, risk and effort criteria, 5 means lowest cost, lowest risk or lowest effort. Weights should total 100.
    A blank score leaves that criterion out for that option. Everything stays in the browser; a shared link carries the
    whole matrix in its #. */
@@ -17,13 +17,13 @@
   var DEFAULT_CRITERIA = [
     ["Strategic differentiation", "Does this capability set you apart from competitors?", 15],
     ["Time to market", "How quickly can customers get value?", 15],
-    ["Total cost of ownership", "Three-year cost. 5 = lowest cost.", 12],
-    ["Fit to requirements", "How well does it meet your must-haves?", 10],
+    ["Total cost of ownership", "Three year cost. 5 = lowest cost.", 12],
+    ["Fit to requirements", "How well does it meet your must haves?", 10],
     ["Control and roadmap flexibility", "Can you shape the features and the timing?", 8],
     ["Delivery and vendor risk", "Execution, vendor, security, regulatory. 5 = lowest risk.", 10],
     ["Team capacity and skills", "Do you have the people and skills right now?", 8],
     ["Integration and data effort", "Effort to connect to your stack. 5 = lowest effort.", 8],
-    ["Scalability and long-term viability", "Will it hold up as you grow?", 8],
+    ["Scalability and long term viability", "Will it hold up as you grow?", 8],
     ["Exit flexibility", "How easily could you switch later? 5 = easiest.", 6]
   ];
   var COSTS = [
@@ -42,7 +42,7 @@
     scores: [[4, 2, 3], [2, 5, 4], [2, 4, 3], [5, 3, 4], [5, 2, 3], [2, 4, 3], [2, 4, 4], [3, 3, 4], [4, 4, 3], [5, 2, 3]],
     costs: { build: [220000, 60000, 60000, 60000, 20000, 10000], buy: [40000, 90000, 95000, 100000, 35000, 15000], partner: [80000, 70000, 70000, 70000, 25000, 10000] },
     months: { build: 9, buy: 3, partner: 5 },
-    decision: { choice: "partner", why: "Lowest three-year cost, the second-fastest path to value, and the top score by a hair. Build is slowest and most expensive.",
+    decision: { choice: "partner", why: "Lowest three year cost, the second-fastest path to value, and the top score by a hair. Build is slowest and most expensive.",
       tripwires: "The partner raises prices more than 15 percent, misses the five-month milestone, or usage doubles the forecast." }
   };
 
@@ -172,7 +172,7 @@
     var s = normalize(state), r = results(s), L = [];
     var line = function (a) { L.push(a.map(csvCell).join(",")); };
     if (s.title) { line(["Build, Buy, or Partner Decision Matrix", s.title]); line([]); }
-    line(["Criterion", "Weight", "Build (1-5)", "Buy (1-5)", "Partner (1-5)", "Build weighted", "Buy weighted", "Partner weighted"]);
+    line(["Criterion", "Weight", "Build (1 to 5)", "Buy (1 to 5)", "Partner (1 to 5)", "Build weighted", "Buy weighted", "Partner weighted"]);
     s.criteria.forEach(function (c) {
       if (!c.name && !c.weight) return;
       line([c.name, c.weight].concat(KEYS.map(function (o) { return c[o] || ""; }), KEYS.map(function (o) { return c.weight && c[o] ? round2(c.weight * c[o] / 100) : ""; })));
@@ -183,7 +183,7 @@
     line([]);
     line(["Cost item", "Build", "Buy", "Partner"]);
     COSTS.forEach(function (c) { line([c.name].concat(KEYS.map(function (o) { return s.costs[o][c.key] == null ? "" : s.costs[o][c.key]; }))); });
-    line(["Total three-year cost"].concat(KEYS.map(function (o) { return r.costTotal[o] == null ? "" : r.costTotal[o]; })));
+    line(["Total three year cost"].concat(KEYS.map(function (o) { return r.costTotal[o] == null ? "" : r.costTotal[o]; })));
     line(["Months to first customer value"].concat(KEYS.map(function (o) { return s.months[o] == null ? "" : s.months[o]; })));
     var d = s.decision;
     if (d.choice || d.why || d.risks || d.tripwires || d.next) {

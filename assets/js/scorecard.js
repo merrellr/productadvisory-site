@@ -119,7 +119,7 @@
     var t = $("#sc-rice-table");
     t.textContent = "";
     var head = el("thead"), hr = el("tr");
-    [["Feature", ""], ["Reach", "people per period"], ["Impact", ""], ["Confidence", ""], ["Effort", "person-months"], ["", ""]].forEach(function (h) {
+    [["Feature", ""], ["Reach", "people per period"], ["Impact", ""], ["Confidence", ""], ["Effort", "person months"], ["", ""]].forEach(function (h) {
       var th = el("th", { scope: "col" });
       if (h[0]) th.appendChild(el("span", { "class": "sc-th-name" }, h[0]));
       if (h[1]) th.appendChild(el("small", { "class": "sc-th-off" }, h[1]));

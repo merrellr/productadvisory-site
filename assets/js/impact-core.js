@@ -35,7 +35,7 @@
   var EXAMPLE = {
     title: "Annual roadmap planning (example)",
     items: [   // [name, confidence, ease, impact on each default KPI]
-      ["Self-serve onboarding", 80, 3, [5, 5, 2, 4, 3, 0, 1, 3]],
+      ["Self serve onboarding", 80, 3, [5, 5, 2, 4, 3, 0, 1, 3]],
       ["Usage dashboard", 70, 3, [3, 4, 1, 3, 2, 0, 1, 5]],
       ["SSO and audit logs", 90, 2, [4, 4, 1, 4, 4, 5, 0, 1]],
       ["Release automation", 90, 4, [0, 1, 4, 3, 0, 3, 5, 2]],
@@ -164,7 +164,7 @@
     var s = normalize(state), rows = rank(s), L = [];
     var line = function (a) { L.push(a.map(csvCell).join(",")); };
     if (s.title) { line(["Organizational Impact Score", s.title]); line([]); }
-    line(["Rank", "Initiative", "Impact score (0-100)", "Confidence (%)", "Adjusted score", "Ease (1-5)", "Suggested action", "Biggest contributor"]);
+    line(["Rank", "Initiative", "Impact score (0 to 100)", "Confidence (%)", "Adjusted score", "Ease (1 to 5)", "Suggested action", "Biggest contributor"]);
     rows.forEach(function (r) { line([r.rank, r.name, r.impact, r.confidence, r.adjusted, r.ease || "", r.actionName, r.driver]); });
     line([]);
     line(["KPI", "Weight"].concat(s.items.map(function (it, i) { return it.name || "Initiative " + (i + 1); })));

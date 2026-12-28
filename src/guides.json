@@ -1,5 +1,5 @@
 {
-  "_about": "The quick tour on each tool page: a click-through guide on the page itself (assets/js/guide.js). Each step highlights `s` (a CSS selector; a step whose element isn't on the page is skipped) with a title `t` and a tip `p`. `act` clicks something first (for example a tab); `restore` names what to click when the tour ends so the page is left as it was. Built into each tool page by build.py tour_link(). `help` is how Help lists the tour (its name, a line about it, and a link that starts it). `v` (on the tour and on its new steps) brings a taken tour back as \"New on this page\": raise the tour's `v` and give each new step the same `v`; the button then walks just those steps.",
+  "_about": "The quick tour on each tool page: a click through guide on the page itself (assets/js/guide.js). Each step highlights `s` (a CSS selector; a step whose element isn't on the page is skipped) with a title `t` and a tip `p`. `act` clicks something first (for example a tab); `restore` names what to click when the tour ends so the page is left as it was. Built into each tool page by build.py tour_link(). `help` is how Help lists the tour (its name, a line about it, and a link that starts it). `v` (on the tour and on its new steps) brings a taken tour back as \"New on this page\": raise the tour's `v` and give each new step the same `v`; the button then walks just those steps.",
   "scorecard": {
     "title": "the Scorecard",
     "restore": ".sc-methods [aria-checked=true]",
@@ -105,7 +105,7 @@
       {
         "s": ".uc-tips",
         "t": "Make it stick",
-        "p": "Score it with the people who'd use it, pilot one thing at a time, and re-run it after each pilot."
+        "p": "Score it with the people who'd use it, pilot one thing at a time, and rerun it after each pilot."
       }
     ],
     "help": {
@@ -151,7 +151,7 @@
       {
         "s": ".sc-actions",
         "t": "Save, share, export",
-        "p": "Save it, share a link, export it, or download the Excel version. Answer it together, act on one move at a time, and re-run it each quarter."
+        "p": "Save it, share a link, export it, or download the Excel version. Answer it together, act on one move at a time, and rerun it each quarter."
       }
     ],
     "help": {
@@ -181,7 +181,7 @@
       },
       {
         "s": "#bb-cost",
-        "t": "Three-year cost",
+        "t": "Three year cost",
         "p": "Compare the cost over three years. Years two and three often decide the outcome."
       },
       {
@@ -238,7 +238,7 @@
       {
         "s": "#im-matrix",
         "t": "3 · Where they land",
-        "p": "The confidence-adjusted score against ease: do now, big bets, quick wins and revisit."
+        "p": "The confidence adjusted score against ease: do now, big bets, quick wins and revisit."
       },
       {
         "s": "#im-plan",
@@ -300,7 +300,7 @@
         "s": ".nav-links a[href=\"/toolkits\"]",
         "alt": ".menu-btn",
         "t": "Free toolkits",
-        "p": "Interactive tools for prioritizing features, AI use cases, build-buy-partner decisions and more. No sign-up."
+        "p": "Interactive tools for prioritizing features, AI use cases, build-buy-partner decisions and more. No sign up."
       },
       {
         "s": ".nav-links a[href=\"/insights\"]",
@@ -324,7 +324,7 @@
         "s": ".nav-cta",
         "alt": ".menu-btn",
         "t": "Book a call",
-        "p": "A free 30-minute call to talk through where you're stuck. No pitch deck required."
+        "p": "A free 30 minute call to talk through where you're stuck. No pitch deck required."
       }
     ],
     "help": {

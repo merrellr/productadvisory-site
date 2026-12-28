@@ -13,7 +13,7 @@
 
   /* ---------- settings: change these in one place ---------- */
   var EMAIL = "info@productadvisory.co";
-  var BOOK = "/book";   // the booking page: a free 30-minute call, times from the Google Calendar (see initBooking)
+  var BOOK = "/book";   // the booking page: a free 30 minute call, times from the Google Calendar (see initBooking)
   var ASSESSMENT = "https://assessment.productadvisory.co/";
   var NEWSLETTER = "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7391081463410196482";
   // A Google Apps Script web app that writes AI answers and receives contact messages
@@ -354,7 +354,7 @@
   var INTENT = /\b(help (us|our|me|my)|hire|we need|i need|our (team|company|product|roadmap|startup)|my (team|company)|cost|price|pricing|budget|engage|work with|available|proposal|quote)\b/i;
   function handoff(q, strong) {
     var href = "/contact?topic=" + encodeURIComponent(q) + "#message";
-    return '<div class="ask-handoff"><p>' + (strong ? "Sounds like a project. Tell us about it, or book a free 30-minute call." : "Want a straight answer from a person?") +
+    return '<div class="ask-handoff"><p>' + (strong ? "Sounds like a project. Tell us about it, or book a free 30 minute call." : "Want a straight answer from a person?") +
       '</p><div class="btn-row"><a class="btn sm" href="' + href + '">Send this question</a><a class="btn sm ghost" href="' + BOOK + '">Book a call</a></div></div>';
   }
 
@@ -539,7 +539,7 @@
     { g: "Go to", t: "About", i: "i", run: go("about.html") },
     { g: "Go to", t: "Contact", i: "✉", run: go("contact.html") },
     { g: "Do", t: "Help and tours", i: "?", hint: "Take a quick tour of any page", run: function () { openHelp(); } },
-    { g: "Do", t: "Book a free 30-minute call", i: "☎", hint: "Pick a time", run: go("book.html") },
+    { g: "Do", t: "Book a free 30 minute call", i: "☎", hint: "Pick a time", run: go("book.html") },
     { g: "Do", t: "Take the PM + AI skill assessment", i: "↗", hint: "assessment.productadvisory.co", run: open(ASSESSMENT) },
     { g: "Do", t: "Copy our email address", i: "@", hint: EMAIL, run: function () { copyText(EMAIL, "Email copied: " + EMAIL); } },
     { g: "Do", t: "Follow the newsletter on LinkedIn", i: "+", run: open(NEWSLETTER) },
@@ -630,7 +630,7 @@
     starter: { name: "Starter", t: "New to product, or to this kind of decision", p: "Start with the free skill check to see where you stand, then pick a Starter toolkit. Plain language, clear steps.", a: "Take the free skill check", href: ASSESSMENT },
     practitioner: { name: "Practitioner", t: "You make product decisions every week", p: "The toolkits give you a repeatable way to score options and defend the call. The Organizational Impact Score is a good first one.", a: "Browse the toolkits", href: "/toolkits#tools" },
     leader: { name: "Leader", t: "You guide a team or a portfolio", p: "Benchmark your team across the seven competencies, then close the gaps with coaching and training built around what you find.", a: "See team coaching", href: "/services#coaching" },
-    executive: { name: "Executive", t: "You set direction and funding", p: "A Fractional CPO gives you senior product leadership without a full-time hire: vision, roadmap discipline and a team that can run without us.", a: "See Fractional CPO+", href: "services.html#pkg-cpo" }
+    executive: { name: "Executive", t: "You set direction and funding", p: "A Fractional CPO gives you senior product leadership without a full time hire: vision, roadmap discipline and a team that can run without us.", a: "See Fractional CPO+", href: "services.html#pkg-cpo" }
   };
   function setPref(key, value) {
     if (!window.SitePrefs) return;
@@ -795,7 +795,7 @@
   var PACKAGES = {
     cpo: { t: "Fractional CPO+", p: "Senior product leadership embedded in your team: vision, roadmap process and mentoring, scaled to your stage and budget.", id: "pkg-cpo" },
     validation: { t: "Market Validation", p: "Customer interviews, competitive positioning and demand signals, so you know you're building the right thing before you build it.", id: "pkg-validation" },
-    training: { t: "Training & Education", p: "Hands-on workshops and a curriculum built around where your team actually is, starting with a skills benchmark.", id: "pkg-training" },
+    training: { t: "Training & Education", p: "Hands on workshops and a curriculum built around where your team actually is, starting with a skills benchmark.", id: "pkg-training" },
     gtm: { t: "Go to Market", p: "Positioning, messaging, channel strategy and launch sequencing, so the release lands with impact.", id: "pkg-gtm" },
     ai: { t: "AI Enablement", p: "Turn scattered AI experiments into an organizational capability: the right first use case, a real pilot, and habits that stick.", id: "ai" }
   };
@@ -821,7 +821,7 @@
       if (picks.problem === "skills" && picks.help === "lead") key = "cpo";
       if (picks.problem === "guess" && picks.help === "lead" && picks.stage !== "enterprise") key = "cpo";
       var P = PACKAGES[key];
-      var stage = { early: "an early-stage team", scaling: "a scaling team", enterprise: "an enterprise team" }[picks.stage];
+      var stage = { early: "an early stage team", scaling: "a scaling team", enterprise: "an enterprise team" }[picks.stage];
       $("h3", res).textContent = P.t;
       $("p", res).textContent = P.p + (stage ? " A common starting point for " + stage + "." : "");
       $("a.btn.ghost", res).href = "#" + P.id;
@@ -959,7 +959,7 @@
           form.innerHTML = '<div class="sent"><h3>Thanks' + (d.name ? ", " + esc(d.name.split(" ")[0]) : "") + ".</h3><p>" +
             (d.reason === "feedback" ? "Your feedback is on its way to us. It helps make this site better." :
               "Your message is on its way, and we'll reply to " + esc(d.email) + " within one business day. You'll also get a short confirmation by email.") +
-            '</p><div class="btn-row"><a class="btn" href="' + BOOK + '">Book a free 30-minute call</a><a class="btn ghost" href="/">Back to home</a></div></div>';
+            '</p><div class="btn-row"><a class="btn" href="' + BOOK + '">Book a free 30 minute call</a><a class="btn ghost" href="/">Back to home</a></div></div>';
         })
         .catch(function () {
           btn.disabled = false;
@@ -1982,7 +1982,7 @@
   var HELP_FAQ = [
     ["Are the toolkits free?", "Yes. Every toolkit is free and runs right here in your browser, with nothing to sign up for. Each one also comes as a spreadsheet template."],
     ["Can I listen to or watch the articles?", "Yes. Every Insights article has a Listen button, and many have a video. The audio is also a podcast, Product+ Audio, on Spotify."],
-    ["How do I talk to someone?", "Book a free 30-minute call at a time that suits you, or send us a note from the Contact page."],
+    ["How do I talk to someone?", "Book a free 30 minute call at a time that suits you, or send us a note from the Contact page."],
     ["Can I change how the site looks?", "Yes. Make it yours (the sliders button) sets text size, contrast, motion and light or dark, and remembers it."]
   ];
   function buildHelp() {
@@ -1994,7 +1994,7 @@
       '<div class="help-head"><h2 id="helpTitle">Help</h2><button type="button" class="help-x" aria-label="Close Help">&times;</button></div>' +
       '<div class="help-body">' +
       '<button type="button" class="help-this" hidden><span class="help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.75 6.75v13L9 17.5l6 2.25 5.25-2.25v-13L15 6.75Z" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4.5v13M15 6.75v13" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
-      '<span><b><em class="help-new" hidden>New</em>Take the tour of this page</b><small>A click-through guide, about a minute</small></span></button>' +
+      '<span><b><em class="help-new" hidden>New</em>Take the tour of this page</b><small>A click through guide, about a minute</small></span></button>' +
       '<h3>Tours</h3><ul class="help-tours"></ul>' +
       '<h3>Find something</h3><button type="button" class="help-search"><span>Search the site, or ask Compass</span><kbd>' + (mac ? "⌘" : "Ctrl") + "</kbd><kbd>K</kbd></button>" +
       '<h3>Quick answers</h3><div class="help-faq">' + faq + "</div></div>" +
@@ -2026,7 +2026,7 @@
     var me = $(".help-this", helpEl);
     me.hidden = !here;
     $(".help-new", me).hidden = here !== "new";
-    $("small", me).textContent = here === "new" ? "Updated with what’s new on this page" : "A click-through guide, about a minute";
+    $("small", me).textContent = here === "new" ? "Updated with what’s new on this page" : "A click through guide, about a minute";
     $(".help-tours", helpEl).innerHTML = helpTours().filter(function (t) { return t.id !== hereId; }).map(function (t) {
       var got = taken[t.id] || 0, tag = got && got < t.v ? '<em class="help-new">New</em>' : got ? '<span class="help-done">Taken</span>' : "";
       return '<li><a href="' + esc(t.h) + '" data-id="' + esc(t.id) + '"><span><b>' + esc(t.n) + "</b><small>" + esc(t.a) + "</small></span>" + tag + "</a></li>";

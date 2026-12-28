@@ -49,7 +49,7 @@ console.log('--- safe input, CSV and links ---');
   t('at most ' + A.MAX_CASES + ' ideas', A.normalize({ cases: Array.from({ length: 40 }, () => uc('a', 3, 3, 3, 3, 3)) }).cases.length === A.MAX_CASES);
   const csv = A.toCSV({ cases: [uc('=SUM(A1)', 4, 4, 4, 4, 1), uc('Has, comma', 2, 2, 2, 2, 5)] });
   const lines = csv.trim().split('\r\n');
-  t('CSV: a header and one line per idea', lines.length === 3 && /^Rank,AI use case,Priority/.test(lines[0]) && /Risk if wrong \(1-5, lower is better\)/.test(lines[0]));
+  t('CSV: a header and one line per idea', lines.length === 3 && /^Rank,AI use case,Priority/.test(lines[0]) && /Risk if wrong \(1 to 5, lower is better\)/.test(lines[0]));
   t('CSV: a formula never runs in the spreadsheet, and commas are quoted', /'=SUM/.test(lines[1]) && /"Has, comma"/.test(csv));
   const s = { title: 'Ünïcode ✓', cases: [uc('Résumé screening', 4, 3, 2, 5, 5), uc('', 1, 1, 1, 1, 1)] };
   const back = A.decode(A.encode(s));

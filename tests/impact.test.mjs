@@ -9,11 +9,11 @@ console.log('--- the worked example (same numbers as the PDF) ---');
 {
   const ex = I.fromExample(), r = I.rank(ex), by = Object.fromEntries(r.map(x => [x.name, x]));
   t('default KPIs total 100', I.totalWeight(ex) === 100);
-  t('impact scores match: 64, 47, 62, 42, 50, 35', ['Self-serve onboarding', 'Usage dashboard', 'SSO and audit logs', 'Release automation', 'AI assistant', 'Marketplace'].map(n => by[n].impact).join() === '64,47,62,42,50,35', r.map(x => x.name + ':' + x.impact).join());
-  t('adjusted scores match: 51.2, 32.9, 55.8, 37.8, 25, 21', ['Self-serve onboarding', 'Usage dashboard', 'SSO and audit logs', 'Release automation', 'AI assistant', 'Marketplace'].map(n => by[n].adjusted).join() === '51.2,32.9,55.8,37.8,25,21');
-  t('ranks match: SSO 1, onboarding 2, release 3, usage 4, AI 5, marketplace 6', r.map(x => x.rank + ':' + x.name).join() === '1:SSO and audit logs,2:Self-serve onboarding,3:Release automation,4:Usage dashboard,5:AI assistant,6:Marketplace', r.map(x => x.rank + ':' + x.name).join());
-  t('actions match: Do now, Revisit, Big bet, Quick win, Revisit, Quick win', ['Self-serve onboarding', 'Usage dashboard', 'SSO and audit logs', 'Release automation', 'AI assistant', 'Marketplace'].map(n => by[n].actionName).join() === 'Do now,Revisit,Big bet,Quick win,Revisit,Quick win');
-  t('the biggest contributor is named', by['Self-serve onboarding'].driver === 'Revenue growth');
+  t('impact scores match: 64, 47, 62, 42, 50, 35', ['Self serve onboarding', 'Usage dashboard', 'SSO and audit logs', 'Release automation', 'AI assistant', 'Marketplace'].map(n => by[n].impact).join() === '64,47,62,42,50,35', r.map(x => x.name + ':' + x.impact).join());
+  t('adjusted scores match: 51.2, 32.9, 55.8, 37.8, 25, 21', ['Self serve onboarding', 'Usage dashboard', 'SSO and audit logs', 'Release automation', 'AI assistant', 'Marketplace'].map(n => by[n].adjusted).join() === '51.2,32.9,55.8,37.8,25,21');
+  t('ranks match: SSO 1, onboarding 2, release 3, usage 4, AI 5, marketplace 6', r.map(x => x.rank + ':' + x.name).join() === '1:SSO and audit logs,2:Self serve onboarding,3:Release automation,4:Usage dashboard,5:AI assistant,6:Marketplace', r.map(x => x.rank + ':' + x.name).join());
+  t('actions match: Do now, Revisit, Big bet, Quick win, Revisit, Quick win', ['Self serve onboarding', 'Usage dashboard', 'SSO and audit logs', 'Release automation', 'AI assistant', 'Marketplace'].map(n => by[n].actionName).join() === 'Do now,Revisit,Big bet,Quick win,Revisit,Quick win');
+  t('the biggest contributor is named', by['Self serve onboarding'].driver === 'Revenue growth');
   t('counts per action', JSON.stringify(I.counts(ex)) === '{"do-now":1,"big-bet":1,"quick-win":2,"revisit":2}');
 }
 
@@ -36,7 +36,7 @@ console.log('--- checks before you commit ---');
 {
   const ex = I.fromExample();
   const c = I.checks(ex).map(x => x.text).join(' | ');
-  t('the example names the near-tied pairs', /effectively tied: SSO and audit logs and Self-serve onboarding; Release automation and Usage dashboard/.test(c), c);
+  t('the example names the near-tied pairs', /effectively tied: SSO and audit logs and Self serve onboarding; Release automation and Usage dashboard/.test(c), c);
   const off = I.fromExample(); off.kpis[0].weight = 40;
   t('weights not totalling 100 are flagged, and a weight over 30', /total 120/.test(I.checks(off).map(x => x.text).join()) && /more than 30/.test(I.checks(off).map(x => x.text).join()));
   const guess = { kpis: [{ name: 'A', weight: 100 }], items: [{ name: 'Bold', impacts: [5], confidence: 50, ease: 3 }] };

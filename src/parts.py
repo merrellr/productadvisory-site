@@ -1,5 +1,5 @@
 # Shared pieces for the page generator: settings, icons, header, footer.
-BOOK = "book.html"   # the booking page (book a free 30-minute call), built by book() in build.py
+BOOK = "book.html"   # the booking page (book a free 30 minute call), built by book() in build.py
 ASSESS = "https://assessment.productadvisory.co/"
 NEWSLETTER = "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7391081463410196482"
 LINKEDIN = "https://www.linkedin.com/company/productadvisory"
@@ -15,13 +15,13 @@ PERSON = {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": "Robe
 GUIDE = "https://guide.productadvisory.co/"
 BRAND = " | Product Advisory"
 # Words that keep their meaning closed up rather than split by a space.
-_CLOSED = {"e-reader": "ereader", "e-readers": "ereaders", "e-book": "ebook", "e-books": "ebooks", "E-book": "Ebook", "E-books": "Ebooks",
+_CLOSED = {"e-reader": "ereader", "e-readers": "ereaders", "e-book": "ebook", "e-books": "ebooks", "Ebook": "Ebook", "E-books": "Ebooks",
            "re-run": "rerun", "co-pilot": "copilot", "co-pilots": "copilots", "Co-pilot": "Copilot"}
 
 
 def nodash(text):
     """Words people see in titles, descriptions, headings and labels: no hyphens, en dashes or em dashes.
-    Hyphenated words open up (Go-to-Market becomes Go to Market), number ranges read "to" (2–3 becomes 2 to 3) and a
+    Hyphenated words open up (Go to Market becomes Go to Market), number ranges read "to" (2–3 becomes 2 to 3) and a
     dash between clauses becomes a comma. Only for plain text: never pass a URL, an attribute or markup through it."""
     import re
     for k, v in _CLOSED.items():

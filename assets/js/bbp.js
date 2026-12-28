@@ -43,7 +43,7 @@
 
   function scoreSelect(i, o, c) {
     var sel = el("select", { "data-i": i, "data-o": o, "aria-label": (c.name || "Criterion " + (i + 1)) + ": " + o + " score, 1 to 5" });
-    sel.appendChild(el("option", { value: "" }, "–"));
+    sel.appendChild(el("option", { value: "" }, "Choose"));
     for (var v = 1; v <= 5; v++) { var opt = el("option", { value: v }, String(v)); if (c[o] === v) opt.selected = true; sel.appendChild(opt); }
     return sel;
   }
@@ -106,7 +106,7 @@
       body.appendChild(tr);
     });
     var foot = el("tfoot");
-    var tot = el("tr", { "class": "bb-cost-total" }); tot.appendChild(el("th", { scope: "row" }, "Total three-year cost"));
+    var tot = el("tr", { "class": "bb-cost-total" }); tot.appendChild(el("th", { scope: "row" }, "Total three year cost"));
     B.KEYS.forEach(function (o) { var td = el("td"); td.appendChild(el("output", { "data-cost": o })); tot.appendChild(td); });
     var diff = el("tr", { "class": "bb-cost-diff" }); diff.appendChild(el("th", { scope: "row" }, "Difference from the lowest"));
     B.KEYS.forEach(function (o) { var td = el("td"); td.appendChild(el("output", { "data-diff": o })); diff.appendChild(td); });
@@ -128,9 +128,9 @@
     var wt = $("#bb-wtotal");
     wt.textContent = r.totalWeight + (r.totalWeight === 100 ? " ✓" : " of 100");
     wt.className = "bb-wtotal" + (r.totalWeight === 100 ? " is-ok" : " is-off");
-    B.KEYS.forEach(function (o) { var out = root.querySelector('[data-total="' + o + '"]'); out.textContent = r.totals[o] == null ? "–" : r.totals[o].toFixed(2); });
+    B.KEYS.forEach(function (o) { var out = root.querySelector('[data-total="' + o + '"]'); out.textContent = r.totals[o] == null ? "Not scored" : r.totals[o].toFixed(2); });
     B.KEYS.forEach(function (o) {
-      root.querySelector('[data-cost="' + o + '"]').textContent = r.costTotal[o] == null ? "–" : usd(r.costTotal[o]);
+      root.querySelector('[data-cost="' + o + '"]').textContent = r.costTotal[o] == null ? "No cost yet" : usd(r.costTotal[o]);
       root.querySelector('[data-diff="' + o + '"]').textContent = r.costDiff[o] == null ? "" : r.costDiff[o] === 0 && r.lowestCost.length ? "Lowest" : r.costDiff[o] ? "+" + usd(r.costDiff[o]) : "";
     });
     box.textContent = "";
@@ -143,7 +143,7 @@
     B.OPTIONS.forEach(function (o) {
       var row = el("div", { "class": "bb-bar-row o-" + o.key + (r.leader.options.indexOf(o.key) > -1 ? " is-lead" : "") });
       var top = el("div", { "class": "sc-res-line" });
-      top.append(el("b", {}, o.name), el("span", { "class": "sc-score" }, r.totals[o.key] == null ? "–" : r.totals[o.key].toFixed(2)));
+      top.append(el("b", {}, o.name), el("span", { "class": "sc-score" }, r.totals[o.key] == null ? "Not scored" : r.totals[o.key].toFixed(2)));
       var track = el("div", { "class": "sc-bar-track" }), fill = el("span");
       fill.style.width = (r.totals[o.key] ? r.totals[o.key] / 5 * 100 : 0) + "%";
       track.appendChild(fill);

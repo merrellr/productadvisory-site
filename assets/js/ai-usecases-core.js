@@ -121,8 +121,8 @@
   function toCSV(state) {
     var s = normalize(state);
     var q = function (v) { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var head = ["Rank", "AI use case", "Priority (0-100)", "Where it lands", "Value (0-100)", "Feasibility (0-100)"]
-      .concat(FACTORS.map(function (f) { return f.name + " (1-5" + (f.cost ? ", lower is better" : "") + ")"; }), ["Next step", "Guardrails"]);
+    var head = ["Rank", "AI use case", "Priority (0 to 100)", "Where it lands", "Value (0 to 100)", "Feasibility (0 to 100)"]
+      .concat(FACTORS.map(function (f) { return f.name + " (1 to 5" + (f.cost ? ", lower is better" : "") + ")"; }), ["Next step", "Guardrails"]);
     var lines = [head.map(q).join(",")];
     rank(s).forEach(function (r) {
       var c = s.cases[r.index];
