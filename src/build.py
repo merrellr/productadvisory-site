@@ -107,6 +107,23 @@ def ld(*nodes, crumbs=None):
     return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script>\n'
 
 
+def ecosystem_ld():
+    """The three Product Advisory properties as one ecosystem: this site plus the Learning and Guide sites, all
+    published by the one organization, so search and answer engines connect them (home page only)."""
+    import json
+    learn, guide = ASSESS.rstrip("/"), GUIDE.rstrip("/")
+    graph = [
+        {"@type": "WebSite", "@id": SITE + "#website", "name": "Product Advisory", "url": SITE, "publisher": ORG, "inLanguage": "en",
+         "description": "Product management consulting, free toolkits, the free book The Product Manager’s Playbook and Product+ insights.",
+         "hasPart": [{"@id": learn + "/#site"}, {"@id": guide + "/#site"}]},
+        {"@type": "WebSite", "@id": learn + "/#site", "name": "Product Advisory Learning", "url": ASSESS, "publisher": ORG, "isPartOf": {"@id": SITE + "#website"},
+         "description": "The free seven domain product and AI skill assessment, courses, templates, playbooks and AI Plugin Packs."},
+        {"@type": "WebSite", "@id": guide + "/#site", "name": "Product Advisory Guide", "url": GUIDE, "publisher": ORG, "isPartOf": {"@id": SITE + "#website"},
+         "description": "Guided LMS: turn a workflow into a live walkthrough, a practice sandbox and a branded PDF."},
+    ]
+    return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script>\n'
+
+
 def faq_ld(faq):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faq]}
 
@@ -353,9 +370,9 @@ def home():
 </section>
 
 {cta_band()}'''
-    write("index.html", page("index.html", "Product Advisory · Building Market Driven Products",
+    write("index.html", page("index.html", "Product Management Consulting and AI Enablement | Product Advisory",
                              "Product management consulting for startups and enterprises: strategy, AI enablement, research, coaching and skill assessments. Book a free 30-minute call.",
-                             body, jsonld))
+                             body, jsonld + ecosystem_ld()))
 
 
 # ---------------------------------------------------------------- services
@@ -672,6 +689,28 @@ def toolkits():
   </div>
 </section>
 
+<section id="companions" data-ask="Companion playbooks, AI Plugin Packs and the skill check" data-kind="Toolkit" data-keywords="playbooks packs prompts governance kit guide skill check learning">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">Across Product Advisory</div><h2>Companion playbooks, AI Plugin Packs and the skill check</h2>
+      <p>Each toolkit here pairs with a free playbook or AI Plugin Pack on Product Advisory Learning. Start with the skill check to see which ones fit where you are.</p></div>
+    <div class="grid g3">
+      <div class="card reveal"><h3>Playbooks and guides</h3><ul class="check">
+        <li><a href="{ASSESS}when-agile-stops-being-agile" {EXT}>When Agile Stops Being Agile</a></li>
+        <li><a href="{ASSESS}turning-ai-doubt-into-ai-strategy" {EXT}>Turning AI Doubt into AI Strategy</a></li>
+        <li><a href="{ASSESS}uniting-people-and-ai-in-healthcare" {EXT}>Uniting People and AI in Healthcare</a></li>
+        <li><a href="{ASSESS}healthcare-and-regulated-ai-governance-starter-kit" {EXT}>Healthcare and Regulated AI Governance Starter Kit</a></li></ul></div>
+      <div class="card reveal"><h3>AI Plugin Packs and prompts</h3><ul class="check">
+        <li><a href="{ASSESS}ai-prd-and-guardrail-builder" {EXT}>AI PRD and Guardrail Builder</a></li>
+        <li><a href="{ASSESS}executive-portfolio-health-and-roi-pack" {EXT}>Executive Portfolio Health and ROI Pack</a></li>
+        <li><a href="{ASSESS}clinical-and-customer-feedback-intelligence" {EXT}>Clinical and Customer Feedback Intelligence</a></li>
+        <li><a href="{ASSESS}templates" {EXT}>Every template and downloadable prompt</a></li></ul></div>
+      <div class="card reveal"><h3>Check your skills, then teach the workflow</h3>
+        <p>The free skill check scores you across seven product and AI domains in about five minutes. Guided LMS turns a workflow your team repeats into a live walkthrough, a practice run and a PDF.</p>
+        <div class="btn-row"><a class="btn sm" href="{ASSESS}" {EXT}>Take the skill check</a><a class="btn sm ghost" href="{GUIDE}" {EXT}>Open Guided LMS</a></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="grow" data-ask="Two ways to grow: individual and enterprise learning" data-kind="Learning" data-keywords="team assessment enterprise organization benchmark account login">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">Two ways to grow</div><h2>For you, or for your whole team</h2></div>
@@ -693,8 +732,8 @@ def toolkits():
 {cta_band("Ready to see where you stand?", "Take the free skill check in about ten minutes, or talk to us about benchmarking your whole team.")}'''
     body = body.replace(f'<a class="btn" href="{BOOK}">Book a free 30-minute call</a><a class="btn ghost" href="contact.html">Send a message</a></div>\n    </div>\n  </div>\n</section>',
                         f'<a class="btn" href="{ASSESS}" {EXT}>Take the assessment</a><a class="btn ghost" href="{ASSESS}request-info?src=site-learning&amp;who=org" {EXT}>Team assessments</a></div>\n    </div>\n  </div>\n</section>')
-    write("toolkits.html", page("toolkits.html", "Toolkits & Learning", "Free fillable toolkits for product decisions, and a free 14-question product + AI skill check matched to a learning path.", body,
-          extra_head=ld({"@type": "CollectionPage", "name": "Toolkits & Learning", "url": SITE + "toolkits", "publisher": ORG, "hasPart": [
+    write("toolkits.html", page("toolkits.html", "Product Management Toolkits and Free Templates | Product Advisory", "Free product management toolkits and templates: scorecards, decision matrices, AI readiness and playbook templates, plus a free seven domain product and AI skill check.", body,
+          extra_head=ld({"@type": "CollectionPage", "name": "Product Management Toolkits and Free Templates", "url": SITE + "toolkits", "publisher": ORG, "hasPart": [
               {"@type": "WebApplication", "name": "Feature Prioritization Scorecard", "url": SITE + "scorecard", "applicationCategory": "BusinessApplication", "isAccessibleForFree": True},
               {"@type": "WebApplication", "name": "AI Use Case Prioritization", "url": SITE + "ai-use-cases", "applicationCategory": "BusinessApplication", "isAccessibleForFree": True},
               {"@type": "WebApplication", "name": "Build, Buy, or Partner Decision Matrix", "url": SITE + "build-buy-partner", "applicationCategory": "BusinessApplication", "isAccessibleForFree": True},
@@ -706,7 +745,7 @@ def toolkits():
               {"@type": "DigitalDocument", "name": "Which prioritization method? cheat sheet", "url": SITE + "assets/toolkits/which-prioritization-method.pdf", "encodingFormat": "application/pdf", "isAccessibleForFree": True},
               {"@type": "DigitalDocument", "name": "Build, Buy, or Partner Decision Matrix", "url": SITE + "assets/toolkits/build-buy-partner-matrix.pdf", "encodingFormat": "application/pdf", "isAccessibleForFree": True},
               {"@type": "DigitalDocument", "name": "Organizational Impact Score", "url": SITE + "assets/toolkits/organizational-impact-score.pdf", "encodingFormat": "application/pdf", "isAccessibleForFree": True},
-              {"@type": "WebApplication", "name": "PM + AI skill assessment", "url": ASSESS, "applicationCategory": "EducationalApplication", "isAccessibleForFree": True}]},
+              {"@type": "WebApplication", "name": "Seven Domain Product and AI Skill Assessment", "url": ASSESS, "applicationCategory": "BusinessApplication", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]},
               crumbs=[("Toolkits", "toolkits")]), image=og("toolkits")))
 
 
@@ -1439,7 +1478,7 @@ def build_buy_partner():
 <script src="assets/js/save.js"></script>
 <script src="assets/js/bbp-core.js"></script>
 <script src="assets/js/bbp.js"></script>'''
-    write("build-buy-partner.html", page("build-buy-partner.html", "Build, Buy, or Partner Decision Matrix", "Free Build, Buy, or Partner decision matrix: score each option on ten weighted criteria, compare the three-year cost, and record the decision and its risks.", body,
+    write("build-buy-partner.html", page("build-buy-partner.html", "Build Buy or Partner Decision Matrix | Product Advisory", "Free Build, Buy, or Partner decision matrix: score each option on ten weighted criteria, compare the three-year cost, and record the decision and its risks.", body,
           extra_head=ld({"@type": "WebApplication", "name": "Build, Buy, or Partner Decision Matrix", "url": SITE + "build-buy-partner", "applicationCategory": "BusinessApplication",
                          "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                          "description": "Score building, buying or partnering for a capability against ten weighted criteria, compare the three-year cost and time to first value, and record the decision with its risks and tripwires.",
@@ -1608,7 +1647,8 @@ def book():
     </aside>
   </div>
 </section>'''
-    write("book.html", page("book.html", "Book a free call", "Book a free 30-minute call with Product Advisory: pick a time that suits you and talk through your product strategy, pricing or AI question on Google Meet.", body, image=og("book")))
+    write("book.html", page("book.html", "Book a free call", "Book a free 30-minute call with Product Advisory: pick a time that suits you and talk through your product strategy, pricing or AI question on Google Meet.", body, image=og("book"),
+          extra_head=ld({"@type": "ContactPage", "name": "Book a free call", "url": SITE + "book", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Book a free call", "book")])))
 
 
 # ---------------------------------------------------------------- preferences
@@ -1671,9 +1711,11 @@ ACCENTS = '<div class="swatches" role="radiogroup" aria-label="Accent colour" da
 # ---------------------------------------------------------------- legal + 404
 def legal():
     write("privacy-policy.html", page("privacy-policy.html", "Privacy Policy", "How Product Advisory, LLC collects, uses, protects and shares information on productadvisory.co and assessment.productadvisory.co.",
-                                      page_head("Privacy Policy", "Effective Date: 10/24/2026", "") + f'<section><div class="wrap prose">{PRIVACY}</div></section>'))
+                                      page_head("Privacy Policy", "Effective Date: 10/24/2026", "") + f'<section><div class="wrap prose">{PRIVACY}</div></section>',
+                                      extra_head=ld({"@type": "WebPage", "name": "Privacy Policy", "url": SITE + "privacy-policy", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Privacy Policy", "privacy-policy")])))
     write("terms-of-use.html", page("terms-of-use.html", "Terms of Use", "The terms for using productadvisory.co and assessment.productadvisory.co, including the free toolkits, assessment and learning content.",
-                                    page_head("Terms of Use", "Effective Date: 10/17/2026", "") + f'<section><div class="wrap prose">{TERMS}</div></section>'))
+                                    page_head("Terms of Use", "Effective Date: 10/17/2026", "") + f'<section><div class="wrap prose">{TERMS}</div></section>',
+                                    extra_head=ld({"@type": "WebPage", "name": "Terms of Use", "url": SITE + "terms-of-use", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Terms of Use", "terms-of-use")])))
 
 
 def notfound():
@@ -2268,7 +2310,8 @@ def listen_page():
     write("listen.html", page("listen.html", "Product+ Audio: listen in your podcast app",
                               "Every Product+ article from Product Advisory, read aloud. Follow Product+ Audio in Apple Podcasts, "
                               "Overcast, Pocket Casts or any podcast app, step by step.", body, nav="insights.html",
-                              extra_head=f'<link rel="alternate" type="application/rss+xml" title="{PODCAST_TITLE}" href="{FEED}">'))
+                              extra_head=f'<link rel="alternate" type="application/rss+xml" title="{PODCAST_TITLE}" href="{FEED}">\n' +
+                              ld({"@type": "WebPage", "name": "Product+ Audio", "url": SITE + "listen", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Insights", "insights"), ("Listen", "listen")])))
 
 
 def podcast():
@@ -2406,13 +2449,19 @@ def article_page(a, full):
           image=f"assets/insights/{a['slug']}/og.jpg", nav="insights.html", og_type="article"))
 
 
+# When the pages without their own date last changed (bump with any change to the shared header, footer or a page),
+# and when the free book's pages last changed. Articles carry their own date.
+PAGES_UPDATED = "2026-12-28"
+BOOK_UPDATED = "2026-12-28"
+
+
 def sitemap():
     """Every public page; articles carry their date (or last update), and the Insights list its newest article's."""
     arts = published()
     newest = max((a.get("updated") or a["date"] for a in arts), default="")
-    pages = [("", ""), ("services", ""), ("toolkits", ""), ("insights", newest)] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in arts] + \
-            [(p, "") for p in playbook.sitemap_paths()] + \
-            [(p, "") for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "privacy-policy", "terms-of-use")]
+    pages = [("", PAGES_UPDATED), ("services", PAGES_UPDATED), ("toolkits", PAGES_UPDATED), ("insights", max(newest, PAGES_UPDATED))] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in arts] + \
+            [(p, BOOK_UPDATED) for p in playbook.sitemap_paths()] + \
+            [(p, PAGES_UPDATED) for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "privacy-policy", "terms-of-use")]
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
@@ -2442,7 +2491,14 @@ def llms():
 - [Playbook Templates]({SITE}playbook-templates): the ten templates from The Product Manager's Playbook (problem statement, one-page product strategy, product brief, one-page roadmap, business case, pilot agreement, launch readiness checklist, customer health score, AI feature evaluation plan, AI agent job description), to fill in online or download as Word or PDF.
 - [Which prioritization method? cheat sheet]({SITE}assets/toolkits/which-prioritization-method.pdf): a one-page PDF on when to use RICE, weighted scoring or ICE.
 - Coming soon: Product Strategy One Pager. [Vote or request a tool]({ASSESS}tool-requests)
-- [PM + AI skill assessment]({ASSESS}): 14 questions across seven product and AI competencies, with a personalized learning path.
+- [Seven Domain Product and AI Skill Assessment]({ASSESS}): 14 questions across seven product and AI competencies, with a personalized learning path.
+
+## Across Product Advisory
+- [Product Advisory Learning]({ASSESS}): the skill assessment, courses and free templates. Its own summary is at {ASSESS}llms.txt.
+- [Templates and AI Plugin Packs]({ASSESS}templates): free templates, playbooks, AI Plugin Packs and the Healthcare and Regulated AI Governance Starter Kit, each with its own page.
+- [AI PRD and Guardrail Builder]({ASSESS}ai-prd-and-guardrail-builder): an AI Plugin Pack that drafts a PRD with its risk register, eval criteria and fallback states.
+- [Healthcare and Regulated AI Governance Starter Kit]({ASSESS}healthcare-and-regulated-ai-governance-starter-kit): a risk and governance register, a vendor security and BAA readiness checklist, and an escalation flow.
+- [Guided LMS]({GUIDE}): turn a workflow into a live walkthrough, a practice sandbox and a branded PDF.
 
 ## Insights (Product+ articles)
 - [Insights]({SITE}insights): articles from the Product+ Newsletter on product strategy, AI agents and AI enablement.

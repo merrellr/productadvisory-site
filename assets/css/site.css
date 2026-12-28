@@ -1732,6 +1732,9 @@ html.fig-open { overflow: hidden; }
 .post-body blockquote p { font-size: 1.2rem; font-style: italic; color: var(--navy); margin: 0; }
 .post-foot { margin: 48px 0 64px; padding: 26px 28px; border-radius: var(--radius); background: var(--tint); }
 .post-foot p { color: var(--ink); }
+.book-tools { margin-bottom: 24px; }
+.book-tools h2 { font-size: 1.2rem; margin: 0 0 10px; }
+.book-tools + .book-foot { margin-top: 0; }
 .related-reading { margin-top: 18px; padding: 14px 18px; border-left: 3px solid var(--cyan); background: var(--band); border-radius: 0 12px 12px 0; }
 .related-reading h3 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
 .related-reading ul { list-style: none; padding: 0; }

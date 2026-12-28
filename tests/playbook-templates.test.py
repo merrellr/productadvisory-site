@@ -8,6 +8,8 @@ import sys
 import zipfile
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from parts import nodash  # noqa: E402
 passed = failed = 0
 
 
@@ -67,7 +69,7 @@ t("every label, hint, checklist line and table cell is in the book's appendix, u
 t("every template names the chapter(s) the book points to", all(all(f"chapter{'s' if len(x['chapters']) > 1 else ''} " in sections[x["letter"]] and str(n) in re.search(r"see chapters? ([\d and,]+)", sections[x["letter"]]).group(1) for n in x["chapters"]) for x in T))
 
 page = read("playbook-templates.html")
-t("the page has a section and an h2 for each template", all(f'id="{x["id"]}"' in page and f'{x["title"]} template</h2>' in page for x in T))
+t("the page has a section and an h2 for each template", all(f'id="{x["id"]}"' in page and f'{nodash(x["title"])} template</h2>' in page for x in T))   # headings are dash free (parts.nodash)
 keys = re.findall(r'data-k="([^"]+)"', page)
 t("every field has its own key (so drafts never overwrite each other)", len(keys) == len(set(keys)) and len(keys) > 80, str(len(keys)))
 t("each template links to its chapter of the book", all(page.count('href="/books/playbook/') >= len(T) for _ in [0]))
