@@ -12,6 +12,34 @@ PERSON = {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": "Robe
           "sameAs": ["https://www.linkedin.com/in/robertmerrell/", PORTFOLIO]}
 
 
+GUIDE = "https://guide.productadvisory.co/"
+BRAND = " | Product Advisory"
+# Words that keep their meaning closed up rather than split by a space.
+_CLOSED = {"e-reader": "ereader", "e-readers": "ereaders", "e-book": "ebook", "e-books": "ebooks", "E-book": "Ebook", "E-books": "Ebooks",
+           "re-run": "rerun", "co-pilot": "copilot", "co-pilots": "copilots", "Co-pilot": "Copilot"}
+
+
+def nodash(text):
+    """Words people see in titles, descriptions, headings and labels: no hyphens, en dashes or em dashes.
+    Hyphenated words open up (Go-to-Market becomes Go to Market), number ranges read "to" (2–3 becomes 2 to 3) and a
+    dash between clauses becomes a comma. Only for plain text: never pass a URL, an attribute or markup through it."""
+    import re
+    for k, v in _CLOSED.items():
+        text = re.sub(r"\b" + re.escape(k) + r"\b", v, text)
+    text = re.sub(r"(\d)\s*[\u2013\u2014-]\s*(\d)", r"\1 to \2", text)
+    text = re.sub(r"\s*[\u2014\u2013]\s*", ", ", text)
+    text = re.sub(r"(\w)[-\u2010\u2011\u2012\u2212](?=\w)", r"\1 ", text)
+    return re.sub(r" {2,}", " ", text).replace(" ,", ",")
+
+
+def nodash_html(fragment):
+    """nodash() on the text of h1 to h3 headings and on aria-label values in a piece of HTML; tags and URLs untouched."""
+    import re
+    texts = lambda inner: re.sub(r"(>|^)([^<]+)", lambda m: m.group(1) + nodash(m.group(2)), inner)
+    fragment = re.sub(r"(<h([1-3])\b[^>]*>)(.*?)(</h\2>)", lambda m: m.group(1) + texts(m.group(3)) + m.group(4), fragment, flags=re.S)
+    return re.sub(r'aria-label="([^"]*)"', lambda m: 'aria-label="' + nodash(m.group(1)) + '"', fragment)
+
+
 def meta_desc(desc, limit=160):
     """The meta description, at most `limit` characters (Google cuts longer ones off mid-sentence): whole sentences
     when that keeps most of it, else whole words and an ellipsis. og:description keeps the full text."""
@@ -205,8 +233,10 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 
 def page(file, title, desc, body, extra_head="", image="assets/img/og.png", nav=None, og_type="website", noindex=False):
     url = SITE + ("" if file == "index.html" else file[:-5])   # the clean address: /services, not /services.html
-    # Google shows about 60 characters of a title: the brand is added only when it still fits.
-    full = title if file == "index.html" or len(title) > 44 else f"{title} · Product Advisory"
+    title, desc = nodash(title), nodash(desc)
+    # Google shows about 60 to 70 characters of a title: the brand is added only when it still fits.
+    full = title if "Product Advisory" in title or len(title + BRAND) > 70 else title + BRAND
+    body = nodash_html(body)
     if noindex:
         extra_head = '<meta name="robots" content="noindex">\n' + extra_head
     # A double quote would end the attribute early (search engines then read "Waiting for " as the whole snippet).
@@ -234,7 +264,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{image}">
 <meta property="og:site_name" content="Product Advisory">
+<meta property="og:image:alt" content="{q(full)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{q(full)}">
+<meta name="twitter:description" content="{q(meta_desc(desc))}">
+<meta name="twitter:image" content="{SITE}{image}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1526" media="(prefers-color-scheme: dark)">

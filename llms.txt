@@ -22,7 +22,14 @@
 - [Playbook Templates](https://www.productadvisory.co/playbook-templates): the ten templates from The Product Manager's Playbook (problem statement, one-page product strategy, product brief, one-page roadmap, business case, pilot agreement, launch readiness checklist, customer health score, AI feature evaluation plan, AI agent job description), to fill in online or download as Word or PDF.
 - [Which prioritization method? cheat sheet](https://www.productadvisory.co/assets/toolkits/which-prioritization-method.pdf): a one-page PDF on when to use RICE, weighted scoring or ICE.
 - Coming soon: Product Strategy One Pager. [Vote or request a tool](https://assessment.productadvisory.co/tool-requests)
-- [PM + AI skill assessment](https://assessment.productadvisory.co/): 14 questions across seven product and AI competencies, with a personalized learning path.
+- [Seven Domain Product and AI Skill Assessment](https://assessment.productadvisory.co/): 14 questions across seven product and AI competencies, with a personalized learning path.
+
+## Across Product Advisory
+- [Product Advisory Learning](https://assessment.productadvisory.co/): the skill assessment, courses and free templates. Its own summary is at https://assessment.productadvisory.co/llms.txt.
+- [Templates and AI Plugin Packs](https://assessment.productadvisory.co/templates): free templates, playbooks, AI Plugin Packs and the Healthcare and Regulated AI Governance Starter Kit, each with its own page.
+- [AI PRD and Guardrail Builder](https://assessment.productadvisory.co/ai-prd-and-guardrail-builder): an AI Plugin Pack that drafts a PRD with its risk register, eval criteria and fallback states.
+- [Healthcare and Regulated AI Governance Starter Kit](https://assessment.productadvisory.co/healthcare-and-regulated-ai-governance-starter-kit): a risk and governance register, a vendor security and BAA readiness checklist, and an escalation flow.
+- [Guided LMS](https://guide.productadvisory.co/): turn a workflow into a live walkthrough, a practice sandbox and a branded PDF.
 
 ## Insights (Product+ articles)
 - [Insights](https://www.productadvisory.co/insights): articles from the Product+ Newsletter on product strategy, AI agents and AI enablement.

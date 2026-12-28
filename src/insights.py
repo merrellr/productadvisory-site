@@ -539,7 +539,7 @@ ARTICLES = [
         "faq": [
             ("Where should AI fit in product discovery?", "After the conversations, not instead of them. People on the product team talk to customers directly; agents then organize and synthesize what was heard, and help generate and challenge hypotheses. Humans decide what matters and validate it with customers again."),
             ("Can AI agents replace customer interviews?", "No. Customers rarely describe problems cleanly: they reveal priorities through frustration, hesitation and workarounds. A transcript doesn't capture tone, a summary doesn't capture tension, and a cluster doesn't capture why something feels urgent."),
-            ("How do you keep the voice of the customer in AI-synthesized insights?", "Review and rewrite the labels agents put on clusters, and keep customers' own language. A simple test: if an insight sounds like internal jargon rather than something a customer would say, step in."),
+            ("How do you keep the voice of the customer in AI synthesized insights?", "Review and rewrite the labels agents put on clusters, and keep customers' own language. A simple test: if an insight sounds like internal jargon rather than something a customer would say, step in."),
             ("What is the most common mistake with AI in discovery?", "Replacing messy conversations with clean outputs. Polished summaries feel authoritative, but if your insights feel generic or interchangeable with your competitors', you have probably lost the voice of the customer."),
         ],
         "body": [

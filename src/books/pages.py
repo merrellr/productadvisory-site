@@ -211,6 +211,66 @@ TEMPLATES_ASIDE = ('<aside class="post-foot book-foot book-tpl-foot"><p><b>Fill 
                    '<div class="btn-row"><a class="btn sm" href="/playbook-templates">Open the Playbook Templates</a></div></aside>')
 
 
+REVIEWED = ("2026-12-28", "December 28, 2026")   # when the online chapters were last reviewed (shown on each page)
+_L = "https://assessment.productadvisory.co/"
+# Each chapter's live tools, AI Plugin Packs and downloadable prompts, across productadvisory.co and Product Advisory
+# Learning. (label, href, what it does). Only pages that exist: see tests/seo-geo.test.py.
+_T = {"scorecard": ("Feature Prioritization Scorecard", "/scorecard", "weighted scoring and RICE side by side"),
+      "impact": ("Organizational Impact Score", "/impact-score", "rate initiatives against your KPIs"),
+      "bbp": ("Build Buy or Partner Decision Matrix", "/build-buy-partner", "score the three options on ten criteria"),
+      "ready": ("AI Readiness Checklist", "/ai-readiness", "24 statements and your next three moves"),
+      "usecases": ("AI Use Case Prioritization", "/ai-use-cases", "find the first AI pilot to run"),
+      "templates": ("Playbook Templates", "/playbook-templates", "the ten templates from this book"),
+      "check": ("Seven domain skill check", _L, "free, scores you across seven product and AI domains"),
+      "ost": ("Opportunity Solution Tree", _L + "opportunity-solution-tree", "free template on Product Advisory Learning"),
+      "roi": ("Initiative ROI Scorecard", _L + "initiative-roi-scorecard", "free template on Product Advisory Learning"),
+      "health": ("Portfolio Health Check", _L + "portfolio-health-check", "free template on Product Advisory Learning"),
+      "roipack": ("Executive Portfolio Health and ROI Pack", _L + "executive-portfolio-health-and-roi-pack", "AI Plugin Pack with ready commands"),
+      "prd": ("AI PRD and Guardrail Builder", _L + "ai-prd-and-guardrail-builder", "AI Plugin Pack: PRD, risks, evals and fallbacks"),
+      "kit": ("Healthcare and Regulated AI Governance Starter Kit", _L + "healthcare-and-regulated-ai-governance-starter-kit", "register, vendor checklist and escalation flow"),
+      "guardrails": ("AI Evaluation and Guardrails Kit", _L + "ai-guardrails-kit", "define good and test real cases before launch"),
+      "feedback": ("Clinical and Customer Feedback Intelligence", _L + "clinical-and-customer-feedback-intelligence", "AI Plugin Pack for masked feedback"),
+      "metrics": ("Product Growth Metrics Cheat Sheet", _L + "product-growth-metrics-cheat-sheet", "free template on Product Advisory Learning"),
+      "loops": ("AI Driven Growth Loops Canvas", _L + "ai-driven-growth-loops-canvas", "free template on Product Advisory Learning"),
+      "first90": ("First 90 Days Plan", _L + "first-90-days-plan", "free template on Product Advisory Learning"),
+      "interview": ("Executive Product Interview Prep Kit", _L + "executive-product-interview-prep-kit", "free template on Product Advisory Learning"),
+      "agile": ("When Agile Stops Being Agile", _L + "when-agile-stops-being-agile", "free playbook on Product Advisory Learning"),
+      "doubt": ("Turning AI Doubt into AI Strategy", _L + "turning-ai-doubt-into-ai-strategy", "free playbook on Product Advisory Learning"),
+      "oversight": ("AI User Flow and Human Oversight Map", _L + "ai-user-flow-and-human-oversight-map", "free template on Product Advisory Learning"),
+      "evals": ("Prompt and Eval Sheet", _L + "prompt-and-eval-sheet", "free template on Product Advisory Learning")}
+TOOLS_FOR = {
+    "the-product-leaders-job-now": ["check", "first90", "doubt"],
+    "finding-problems-worth-solving": ["ost", "feedback", "templates"],
+    "discovery-and-validation-from-interviews-to-mvp": ["ost", "feedback", "templates"],
+    "vision-strategy-and-positioning": ["impact", "templates", "check"],
+    "prioritization-and-outcome-roadmaps": ["scorecard", "roi", "impact"],
+    "the-numbers-pl-unit-economics-and-pricing": ["roi", "impact", "templates"],
+    "managing-a-product-portfolio": ["health", "roipack", "impact"],
+    "building-and-leading-the-product-team": ["check", "first90", "interview"],
+    "from-requirements-to-release-with-engineering-and-design": ["templates", "prd", "agile"],
+    "data-analytics-and-evidence-based-decisions": ["metrics", "scorecard", "evals"],
+    "trust-by-design-security-privacy-and-compliance": ["kit", "guardrails", "oversight"],
+    "designing-with-empathy": ["oversight", "feedback", "ost"],
+    "go-to-market-and-launch": ["templates", "metrics", "bbp"],
+    "customer-success-and-retention": ["metrics", "loops", "feedback"],
+    "partnerships-and-ecosystems": ["bbp", "impact", "templates"],
+    "scaling-the-product-and-the-company": ["impact", "health", "agile"],
+    "building-ai-products-and-leading-with-ai-agents": ["prd", "usecases", "ready", "guardrails"],
+    "the-integrated-playbook": ["check", "templates", "roipack"],
+}
+
+
+def tools_aside(slug):
+    """The chapter's matching live tools, packs and prompts, as a plain list of links (empty for front matter)."""
+    keys = TOOLS_FOR.get(slug)
+    if not keys:
+        return ""
+    ext = lambda h: ' target="_blank" rel="noopener"' if h.startswith("http") else ""
+    items = "".join(f'<li><a href="{_T[k][1]}"{ext(_T[k][1])}>{_T[k][0]}</a>, {_T[k][2]}</li>' for k in keys)
+    return (f'<aside class="post-foot book-tools" aria-labelledby="tools-{slug}"><h2 id="tools-{slug}">Put this chapter to work</h2>'
+            f'<ul class="check">{items}</ul></aside>')
+
+
 def chapter_page(e, page, write, ld, ORG, SITE):
     ps = pages()
     i = ps.index(e)
@@ -225,7 +285,8 @@ def chapter_page(e, page, write, ld, ORG, SITE):
         (f'<a class="next" href="{url(nxt)}"><small>Next →</small><b>{escape(nxt["title"])}</b></a>' if nxt else
          f'<a class="next" href="/{DIR}/essentials"><small>Next →</small><b>The Essentials</b></a>') + '</nav>'
     name = f"{label(e)}. {e['title']}" if e["kind"] == "chapter" else e["title"]
-    node = {"@type": "Chapter", "name": e["title"], "url": SITE + url(e)[1:], "isPartOf": {"@id": SITE + LANDING + "#book"}, "author": {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": AUTHOR, "url": "https://portfolio.productadvisory.co/"}}
+    node = {"@type": "Chapter", "name": e["title"], "url": SITE + url(e)[1:], "isPartOf": {"@id": SITE + LANDING + "#book"}, "author": {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": AUTHOR, "url": "https://portfolio.productadvisory.co/"},
+            "dateModified": REVIEWED[0], "publisher": ORG}
     if e["num"]:
         node["position"] = e["num"]
     body = f'''<article class="post book-page">
@@ -237,7 +298,7 @@ def chapter_page(e, page, write, ld, ORG, SITE):
       <div class="eyebrow">{eyebrow}</div>
       <h1>{escape(e["title"])}</h1>
       {epi}
-      <p class="byline"><a href="/{LANDING}">{TITLE}</a> · {minutes(e["words"])} min read</p>
+      <p class="byline">By <a href="/about">{AUTHOR}</a> · Last reviewed <time datetime="{REVIEWED[0]}">{REVIEWED[1]}</time> · <a href="/{LANDING}">{TITLE}</a> · {minutes(e["words"])} min read</p>
       {fmts}
     </div>
   </header>
@@ -248,6 +309,7 @@ def chapter_page(e, page, write, ld, ORG, SITE):
     </div>
     {pager}
     {TEMPLATES_ASIDE if e["kind"] == "appendix" else ""}
+    {tools_aside(e["slug"])}
     <aside class="post-foot book-foot">
       <p><b>Read it your way.</b> Download the whole book as a PDF or an e-book for your Kindle, Kobo or iPad, or read The Essentials: every chapter on a page or two. {how_link("How to send it to your e-reader")}</p>
       <div class="btn-row">{download_buttons("btn sm")}<a class="btn sm ghost" href="/{DIR}/essentials">The Essentials</a></div>
