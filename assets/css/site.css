@@ -2220,7 +2220,10 @@ html.pa-embed main .wrap { max-width: none; padding: 4px 4px 12px; margin: 0; }
   .book-hero .wrap { grid-template-columns: 1fr; gap: 28px; }
   .book-cover { max-width: 220px; }
   .book-hero { padding-top: 24px; }
-  .ess-card { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .ess-card { grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+  .ess-card img { width: 96px; }   /* cover above, so the text and buttons get the full width */
+  .ess-card .btn-row .btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }   /* Essentials PDF 2.3 MB on one line */
+  .ess-card .btn-row .btn svg { flex-shrink: 0; }
 }
 
 /* chapters */
@@ -2674,3 +2677,6 @@ html.pa-embed .pt-choosing .pt-tpl, html.pa-embed .pt-choosing .pt-embed-bar, ht
 .pt-pick .pt-letter { grid-row: span 2; }
 .pt-pick b { color: var(--navy); }
 .pt-pick small { color: var(--muted); font-size: .85rem; line-height: 1.4; }
+
+/* the footer's keyboard search tip, only where there is a keyboard */
+@media (hover: none) and (pointer: coarse) { .foot-k { display: none; } }

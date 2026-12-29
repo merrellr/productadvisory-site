@@ -244,7 +244,7 @@ FOOTER = f'''<footer class="site">
     </div>
     <div class="foot-base">
       <span>© <span id="year">2026</span> Product Advisory, LLC. All rights reserved.</span>
-      <span><a href="preferences.html">Make it yours</a> · <button type="button" class="linklike" data-action="cookies">Cookie settings</button> · Press <kbd class="mod-key">⌘</kbd> <kbd>K</kbd> to search</span>
+      <span><a href="preferences.html">Make it yours</a> · <button type="button" class="linklike" data-action="cookies">Cookie settings</button><span class="foot-k"> · Press <kbd class="mod-key">⌘</kbd> <kbd>K</kbd> to search</span></span>
     </div>
   </div>
 </footer>'''
