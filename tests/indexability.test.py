@@ -77,6 +77,12 @@ t("no redirect lands on another redirect (one hop only)", not chain, ", ".join(c
 anchors = [k for k, v in rmap.items() if "#" in v and f'id="{v.split("#")[1]}"' not in read(file_for(SITE + v))]
 t("a redirect to a section finds that section", not anchors, ", ".join(anchors))
 t("no sitemap address is a redirect source", not [u for u in locs if u[len(SITE):].strip("/") in rmap and u != SITE])
+stub = lambda k: f"{k}.html" if os.path.isfile(os.path.join(ROOT, f"{k}.html")) else None
+nostub = [k for k in rmap if not stub(k)]
+t("every old path has its own redirect page, so Google sees a redirect and not a Not found", not nostub, ", ".join(nostub))
+wrongto = [k for k in rmap if stub(k) and f'<meta http-equiv="refresh" content="0; url=/{rmap[k]}">' not in read(stub(k))]
+t("each redirect page sends at once to the same place as 404.html", not wrongto, ", ".join(wrongto))
+t("each redirect page is noindex and names its new page as canonical", all(noindex(read(stub(k))) and canon(read(stub(k))) == SITE + rmap[k].split("#")[0] for k in rmap if stub(k)))
 
 print("== header and mobile bar on every page ==")
 built = [f for f in pages if '<header class="nav">' in read(f)]

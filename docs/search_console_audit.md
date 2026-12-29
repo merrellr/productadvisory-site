@@ -100,15 +100,18 @@ The recent removals deleted no public page and no address. www removed the heade
 opens from Help and Ctrl K. games removed its links to Learning. The portfolio Contact page lost only its photo. So
 nothing new needs a redirect. The checks below prove that the old redirects still land in one hop.
 
-- www (`404.html`): old Google Sites paths. `/home`, `/learning` (to `/toolkits#learning`), `/toolkit`, `/about-us`,
-  `/contact-us`, `/privacy`, `/terms`, `/partners`. Checked: every target exists, one hop, the `#learning` section exists.
+- www: old Google Sites paths. `/home`, `/learning` (to `/toolkits#learning`), `/toolkit`, `/about-us`,
+  `/contact-us`, `/privacy`, `/terms`, `/partners`. Each has its own small page (`about-us.html` and so on, built from
+  `OLD_SITES_PATHS` in `src/build.py`) with an instant meta refresh, so Google reports it as "Page with redirect" and
+  links to the old page count for the new one. `404.html` keeps the same map for other spellings. Checked: every target
+  exists, one hop, the `#learning` section exists, every old path has its page, each page is noindex with the new
+  page as canonical.
 - portfolio (`404.html`): `/home`, `/portfolio`, `/blog`. Checked: every target exists, one hop.
 - games (`404.html`): `/merge`, `/strata`, `/stack`, `/bloom`, `/flip` go to the game on `/`. Checked: each game is
   on the page.
-- [ ] **Manual** GitHub Pages serves `404.html` with status 404, and the redirect runs in the browser. Google treats
-  that as a soft redirect. Inspect `https://www.productadvisory.co/learning` and confirm Google selected
-  `https://www.productadvisory.co/toolkits` as canonical, or that it shows as Not found. Either is fine. "Duplicate
-  without user selected canonical" is not.
+- [ ] **Manual** Inspect `https://www.productadvisory.co/learning` and confirm Google selected
+  `https://www.productadvisory.co/toolkits` as canonical, or that it shows as "Page with redirect". Either is fine.
+  "Duplicate without user selected canonical" or "Not found (404)" is not.
 - [ ] **Manual** Pages report on games: no `https://assessment.productadvisory.co/...` address appears under "Referring
   page" for games. The links to Learning are gone (`tests/indexability.test.mjs` fails if one comes back).
 - [ ] **Manual** `http://` and bare host requests (`http://productadvisory.co`) reach `https://www.productadvisory.co/`
