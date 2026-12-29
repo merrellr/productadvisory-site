@@ -2194,7 +2194,7 @@ html.pa-embed main .wrap { max-width: none; padding: 4px 4px 12px; margin: 0; }
 
 /* ---------- The Product Manager's Playbook: the book's landing page, chapters and The Essentials (src/books/pages.py) ---------- */
 .dl-ico { width: 1.05em; height: 1.05em; margin-right: 6px; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.btn small { font-weight: 500; opacity: .75; margin-left: 6px; font-size: .82em; }
+.btn small { font-weight: 500; opacity: .9; margin-left: 6px; font-size: .82em; }
 .book-hero { padding: 40px 0 56px; }
 .book-hero .wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: center; }
 .book-cover img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 18px 40px rgba(16,30,60,.28), 0 2px 6px rgba(16,30,60,.18); }
@@ -2231,7 +2231,9 @@ html.pa-embed main .wrap { max-width: none; padding: 4px 4px 12px; margin: 0; }
 .book-page .post-body h3 { scroll-margin-top: 90px; }
 .book-page .post-body figure { margin: 2.2em 0; }
 .book-page .post-body figcaption { text-align: left; }
-.book-page .post-body table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: .95rem; display: block; overflow-x: auto; }
+.book-page .post-body .tbl-scroll { overflow-x: auto; margin: 1.5em 0; }
+.book-page .post-body .tbl-scroll:focus-visible { outline: 2px solid var(--accent, #0b6f8a); outline-offset: 2px; }
+.book-page .post-body table { width: 100%; border-collapse: collapse; margin: 0; font-size: .95rem; }
 .book-page .post-body th, .book-page .post-body td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .book-page .post-body th { color: var(--navy); border-bottom-width: 2px; }
 .checklist { list-style: none; padding-left: 0; }

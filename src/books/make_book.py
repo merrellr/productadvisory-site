@@ -34,9 +34,14 @@ def to_html(path, prefix):
                 f'alt="{alt.replace(chr(34), "&quot;")}" width="{w}" height="{h}" loading="lazy" decoding="async">'
                 '<span class="fig-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button>')
     html = re.sub(r'<img src="\.\./fig/([0-9]+-[0-9]+)\.png"[^>]*?alt="([^"]*)"[^>]*>', fig, html)
+    # wide tables scroll sideways inside a box a keyboard can reach (tab to it, then use the arrow keys)
+    html = re.sub(r'<table(?=[\s>])', '<div class="tbl-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table', html)
+    html = html.replace('</table>', '</table></div>')
     # checklists: real checkboxes a reader can tick (not saved)
     html = html.replace('<ul class="task-list">', '<ul class="task-list checklist">')
-    html = html.replace('class="footnote-back"', 'class="footnote-back" aria-label="Back to the text"')
+    # the back link's arrow is decoration; its name is hidden words, so voice control and screen readers agree on it
+    html = re.sub(r'(<a\s[^>]*class="footnote-back"[^>]*>)\s*↩︎?\s*</a>',
+                  lambda m: m.group(1) + '<span aria-hidden="true">↩︎</span><span class="sr-only">Back to the text</span></a>', html)
     return html
 
 
@@ -57,6 +62,7 @@ def sections(body):
 
 
 def words(body):
+    body = re.sub(r'<span class="sr-only">.*?</span>', " ", body)   # words only screen readers hear
     return len(unescape(re.sub(r"<[^>]+>", " ", body)).split())
 
 

@@ -44,11 +44,13 @@ jobs:
           node-version: 22
       - name: Install Playwright and Chromium
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1
+          npm install --no-save --no-audit --no-fund playwright@1 axe-core@4.10.2
           npx playwright install --with-deps chromium
       - run: node tests/ui/mobile-dock.mjs
       # Help: taken tours behind Show all, and Ask Compass
       - run: node tests/ui/help-tours.mjs
+      # every page at phone and desktop width: no sideways scroll, no page errors, axe WCAG 2.2 AA with 24px tap targets
+      - run: node tests/ui/phone-a11y.mjs
       - name: Attach the screenshots
         if: always()
         uses: actions/upload-artifact@v4
