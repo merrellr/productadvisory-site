@@ -47,6 +47,8 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1
           npx playwright install --with-deps chromium
       - run: node tests/ui/mobile-dock.mjs
+      # Help: taken tours behind Show all, and Ask Compass
+      - run: node tests/ui/help-tours.mjs
       - name: Attach the screenshots
         if: always()
         uses: actions/upload-artifact@v4
