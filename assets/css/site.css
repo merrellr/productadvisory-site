@@ -425,7 +425,7 @@ section { padding: var(--section) 0; }
 .ask-form input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 1.05rem; color: var(--ink); padding: 12px 4px; }
 .ask-form input::placeholder { color: var(--muted); }
 .ask-form input:focus { outline: none; }
-.ask:focus-within { border-color: var(--cyan); }
+.ask:focus-within { border-color: var(--cyan); box-shadow: var(--shadow), 0 0 0 3px color-mix(in srgb, var(--cyan) 40%, transparent); }   /* the input has no ring of its own: the box shows focus */
 .ask-form .btn { padding: 10px 20px; }
 .ask-suggest { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; align-items: center; font-size: .9rem; color: var(--muted); }
 .ask-suggest button { font: inherit; font-size: .88rem; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: var(--pill); padding: 6px 12px; cursor: pointer; }
