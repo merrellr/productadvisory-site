@@ -1772,7 +1772,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "listen-here";
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>Listen from here <span>' + clock(starts[i]) + "</span>";
-      b.setAttribute("aria-label", "Listen from here: " + h.textContent);
+      b.setAttribute("aria-label", "Listen from here " + clock(starts[i]) + ", " + h.textContent);   // starts with what it shows
       b.addEventListener("click", function () { go(starts[i], "heading"); });
       h.insertAdjacentElement("afterend", b);
     });

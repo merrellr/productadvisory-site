@@ -191,7 +191,7 @@ def header(page):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="wm" href="index.html" aria-label="Product Advisory, home">{WORDMARK}</a>
+    <a class="wm" href="index.html"><span class="sr-only">Product Advisory, home</span><span aria-hidden="true">{WORDMARK}</span></a>
     <nav class="nav-links" aria-label="Main">{links}<button type="button" class="m-only linklike nav-help" data-action="help">Help</button><button type="button" class="m-only linklike nav-help" data-action="tour" hidden>Take the site tour</button><button type="button" class="m-only linklike nav-help" data-action="theme">Light / dark mode</button><a class="m-only" href="preferences.html">Make it yours</a><a class="m-only" href="{BOOK}">Book a free call</a></nav>
     <div class="nav-tools">
       <button type="button" class="icon-btn help-btn" data-action="help" data-help-anchor data-tours="{help_tours()}" aria-label="Help: tours of the site, answers and how to reach us" title="Help">{HELP}<span class="help-lbl">Help</span></button>
@@ -233,7 +233,7 @@ FOOTER = f'''<footer class="site">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="wm" href="index.html" aria-label="Product Advisory, home">{WORDMARK}</a>
+        <a class="wm" href="index.html"><span class="sr-only">Product Advisory, home</span><span aria-hidden="true">{WORDMARK}</span></a>
         <span class="tagline">Building Market Driven Products</span>
         <p>Product management consulting for startups and enterprises.</p>
       </div>

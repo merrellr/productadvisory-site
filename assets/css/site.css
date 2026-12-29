@@ -100,7 +100,7 @@
 
 /* Insights subjects: one colour each, wherever an article appears (Insights, home, the article, Related reading).
    Dark values are lighter so they keep their contrast. */
-:root { --cat-strategy: #b45309; --cat-agents: #6a45d6; --cat-enablement: #0b7a5c; }
+:root { --cat-strategy: #9a4508; --cat-agents: #6a45d6; --cat-enablement: #0a6b50; }   /* 4.5:1 or better on the tinted cards too */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --cat-strategy: #f2b25c; --cat-agents: #b9a2ff; --cat-enablement: #4fd1a5; }
 }
@@ -163,7 +163,8 @@ kbd { font: 600 .72rem var(--sans); border: 1px solid var(--line); border-bottom
 :root[data-depth="brief"] .brief-only { display: block; }
 
 /* ---------- the logo ---------- */
-.wm { display: inline-flex; align-items: center; gap: .42em; font-family: var(--logo); font-weight: 600; color: var(--navy); text-decoration: none; line-height: 1; font-size: 1.3rem; letter-spacing: .01em; }
+.wm { display: inline-flex; align-items: center; gap: .42em; font-family: var(--logo); font-weight: 600; color: var(--navy); text-decoration: none; line-height: 1; font-size: 1.3rem; letter-spacing: .01em; padding: 5px 0; min-height: 24px; }
+.wm > [aria-hidden="true"] { display: inline-flex; align-items: center; gap: .42em; }   /* the visible wordmark; the name is in .sr-only */
 .wm:hover { color: var(--navy); }
 .wm-box { border: 2px solid currentColor; border-radius: .26em; padding: .25em .31em .11em .25em; } /* Comfortaa sits high on its line box; this centres the ink */
 .wm-a { font-family: var(--logo); }
@@ -234,7 +235,7 @@ kbd { font: 600 .72rem var(--sans); border: 1px solid var(--line); border-bottom
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ext { margin-left: .3em; font-size: .9em; line-height: 1; }
 .link-arrow[target="_blank"]::after { content: none; }
-.link-arrow { font-weight: 700; color: var(--navy); text-decoration: none; }
+.link-arrow { font-weight: 700; color: var(--navy); text-decoration: none; display: inline-block; padding: 2px 0; }
 .link-arrow::after { content: " →"; transition: margin .15s; }
 .link-arrow:hover::after { margin-left: 4px; }
 
@@ -1232,7 +1233,7 @@ body.has-consent .shared-bar { bottom: 170px; }
 .mini .ml.s { width: 55%; }
 .mini .mb { width: 64px; height: 16px; border-radius: 999px; margin-top: 4px; }
 .mini-classic { background: #f2f4f7; color: #1c4587; border: 1px solid #dde3ea; font-family: "Lato", sans-serif; }
-.mini-classic em { color: #0b7ea6; font-style: normal; }
+.mini-classic em { color: #08708f; font-style: normal; }
 .mini-classic .mb { background: #1c4587; }
 .mini-editorial { background: #f6f3ed; color: #1a1c21; border: 1px solid #ddd5c8; }
 .mini-editorial .mh { font-family: "Fraunces", Georgia, serif; font-weight: 500; }
@@ -1262,7 +1263,7 @@ footer.site { padding: 56px 0 32px; border-top: 1px solid var(--line); margin-to
 .foot-brand .tagline { display: block; font-family: var(--logo); font-size: .82rem; color: var(--muted); margin-top: 10px; letter-spacing: .02em; }
 .foot-brand p { font-size: .95rem; margin-top: 10px; max-width: 32ch; }
 .foot-base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
-.foot-base a { color: var(--muted); }
+.foot-base a { color: var(--muted); display: inline-block; padding: 4px 0; }   /* a 24px tap target */
 @media (max-width: 860px) { .foot-grid { grid-template-columns: repeat(2, 1fr); } .foot-brand { grid-column: 1 / -1; } }
 
 /* book a call (book.html; behaviour in site.js initBooking) */
@@ -1482,7 +1483,7 @@ footer.site { padding: 56px 0 32px; border-top: 1px solid var(--line); margin-to
 .uc .q-bet { --q: var(--cat-agents); }
 .uc .q-easy { --q: var(--cyan-ink); }
 .uc .q-not-now { --q: var(--muted); }
-.uc { --uc-risk: #d0453b; }
+.uc { --uc-risk: #b3362d; }
 :root[data-theme="dark"] .uc { --uc-risk: #ff8a7a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .uc { --uc-risk: #ff8a7a; } }
 .uc-guide { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -1701,7 +1702,7 @@ footer.site { padding: 56px 0 32px; border-top: 1px solid var(--line); margin-to
 .post-faq { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
 .post-faq h3 { font-size: 1.1rem; margin: 22px 0 6px; }
 .post-faq p { margin: 0; }
-.eyebrow-link { color: inherit; text-decoration: none; }
+.eyebrow-link { color: inherit; text-decoration: none; display: inline-block; padding: 4px 0; }
 .eyebrow-link:hover { text-decoration: underline; }
 .post-head { padding: 48px 0 28px; }
 .post-head h1 { font-size: clamp(2rem, 4.4vw, 3rem); margin-top: 6px; }
@@ -2543,7 +2544,7 @@ details.assist > summary .cmark, .art-finder-head .cmark { margin-right: 4px; }
 
 /* The training framework graphic (src/framework_graphic.py), on Toolkits and Services; the same design as Learning's framework page */
 .fg-card { padding: 22px 24px; }
-.fg { --fg-core: #1f3b63; --fg-ai: #0f8a8a; }
+.fg { --fg-core: #1f3b63; --fg-ai: #0b7373; }
 .fg-levels { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 26px; }
 .fg-levels li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 8px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: .85rem; font-weight: 700; text-align: center; }
 .fg-levels li:not(:last-child)::after { content: '→'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 400; }
@@ -2557,7 +2558,7 @@ details.assist > summary .cmark, .art-finder-head .cmark { margin-right: 4px; }
 .fg-groups { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.25fr); gap: 16px; align-items: start; }
 .fg-group { min-width: 0; }
 .fg-gh { margin: 0 0 10px; padding: 9px 14px; border-radius: 10px; color: #fff; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
-.fg-gh span { font-weight: 400; opacity: .85; }
+.fg-gh span { font-weight: 400; opacity: .92; }
 .fg-core .fg-gh { background: var(--fg-core); } .fg-ai .fg-gh { background: var(--fg-ai); }
 .fg-tiles { display: grid; gap: 10px; }
 .fg-core .fg-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
