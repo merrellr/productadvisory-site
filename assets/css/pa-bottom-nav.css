@@ -5,6 +5,8 @@
 
 @media (max-width: 767px) {
   :root { --pa-bnav-h: 60px; --pa-bnav-space: calc(var(--pa-bnav-h) + env(safe-area-inset-bottom, 0px)); }
+  /* keyboard focus and in-page links stop above the bar, never behind it */
+  html { scroll-padding-bottom: calc(var(--pa-bnav-space) + 16px); }
   .pa-bnav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 49;
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
