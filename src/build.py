@@ -1721,10 +1721,10 @@ ACCENTS = '<div class="swatches" role="radiogroup" aria-label="Accent colour" da
 # ---------------------------------------------------------------- legal + 404
 def legal():
     write("privacy-policy.html", page("privacy-policy.html", "Privacy Policy", "How Product Advisory, LLC collects, uses, protects and shares information on productadvisory.co and assessment.productadvisory.co.",
-                                      page_head("Privacy Policy", "Effective Date: 10/24/2026", "") + f'<section><div class="wrap prose">{PRIVACY}</div></section>',
+                                      page_head("Privacy Policy", "Effective Date: 12/30/2026", "") + f'<section><div class="wrap prose">{PRIVACY}</div></section>',
                                       extra_head=ld({"@type": "WebPage", "name": "Privacy Policy", "url": SITE + "privacy-policy", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Privacy Policy", "privacy-policy")])))
     write("terms-of-use.html", page("terms-of-use.html", "Terms of Use", "The terms for using productadvisory.co and assessment.productadvisory.co, including the free toolkits, assessment and learning content.",
-                                    page_head("Terms of Use", "Effective Date: 10/17/2026", "") + f'<section><div class="wrap prose">{TERMS}</div></section>',
+                                    page_head("Terms of Use", "Effective Date: 12/30/2026", "") + f'<section><div class="wrap prose">{TERMS}</div></section>',
                                     extra_head=ld({"@type": "WebPage", "name": "Terms of Use", "url": SITE + "terms-of-use", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Terms of Use", "terms-of-use")])))
 
 
