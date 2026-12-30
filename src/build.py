@@ -1719,12 +1719,29 @@ ACCENTS = '<div class="swatches" role="radiogroup" aria-label="Accent colour" da
 
 
 # ---------------------------------------------------------------- legal + 404
+def legal_layout(html):
+    """The policy text beside an On this page list of its sections. Uses the full page width on tablets and
+    computers while each line stays a comfortable length; on phones the list sits above the text."""
+    toc = []
+    def add_id(m):
+        attrs, title = m.group(1), m.group(2)
+        plain = re.sub(r"<[^>]+>", "", title)
+        found = re.search(r'id="([^"]+)"', attrs)
+        slug = found.group(1) if found else re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
+        toc.append((slug, plain))
+        return m.group(0) if found else f'<h2 id="{slug}"{attrs}>{title}</h2>'
+    body = re.sub(r"<h2([^>]*)>(.*?)</h2>", add_id, html)
+    links = "".join(f'<li><a href="#{escape(slug)}">{escape(t)}</a></li>' for slug, t in toc)
+    return (f'<section><div class="wrap legal"><nav class="legal-toc" aria-label="On this page"><p>On this page</p><ul>{links}</ul></nav>'
+            f'<div class="prose legal-body">{body}</div></div></section>')
+
+
 def legal():
-    write("privacy-policy.html", page("privacy-policy.html", "Privacy Policy", "How Product Advisory, LLC collects, uses, protects and shares information on productadvisory.co and assessment.productadvisory.co.",
-                                      page_head("Privacy Policy", "Effective Date: 10/24/2026", "") + f'<section><div class="wrap prose">{PRIVACY}</div></section>',
+    write("privacy-policy.html", page("privacy-policy.html", "Privacy Policy", "How Product Advisory, LLC collects, uses, protects and shares information across productadvisory.co, the assessment, Datum, Games, Build and Guide.",
+                                      page_head("Privacy Policy", "Effective Date: 12/30/2026", "") + legal_layout(PRIVACY),
                                       extra_head=ld({"@type": "WebPage", "name": "Privacy Policy", "url": SITE + "privacy-policy", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Privacy Policy", "privacy-policy")])))
-    write("terms-of-use.html", page("terms-of-use.html", "Terms of Use", "The terms for using productadvisory.co and assessment.productadvisory.co, including the free toolkits, assessment and learning content.",
-                                    page_head("Terms of Use", "Effective Date: 10/17/2026", "") + f'<section><div class="wrap prose">{TERMS}</div></section>',
+    write("terms-of-use.html", page("terms-of-use.html", "Terms of Use", "The terms for using productadvisory.co, the assessment, Datum, Games, Build and Guide, including the free toolkits, learning content and Datum subscriptions.",
+                                    page_head("Terms of Use", "Effective Date: 12/30/2026", "") + legal_layout(TERMS),
                                     extra_head=ld({"@type": "WebPage", "name": "Terms of Use", "url": SITE + "terms-of-use", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Terms of Use", "terms-of-use")])))
 
 
