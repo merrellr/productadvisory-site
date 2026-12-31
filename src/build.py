@@ -2553,6 +2553,7 @@ def llms():
 - [AI PRD and Guardrail Builder]({ASSESS}ai-prd-and-guardrail-builder): an AI Plugin Pack that drafts a PRD with its risk register, eval criteria and fallback states.
 - [Healthcare and Regulated AI Governance Starter Kit]({ASSESS}healthcare-and-regulated-ai-governance-starter-kit): a risk and governance register, a vendor security and BAA readiness checklist, and an escalation flow.
 - [Guided LMS]({GUIDE}): turn a workflow into a live walkthrough, a practice sandbox and a branded PDF.
+- [Datum]({DATUM}): AI analytics and reporting for business teams, a separate Product Advisory product. Advisory services and toolkits stay on this site. Its own summary is at {DATUM}llms.txt.
 
 ## Insights (Product+ articles)
 - [Insights]({SITE}insights): articles from the Product+ Newsletter on product strategy, AI agents and AI enablement.

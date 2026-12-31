@@ -13,6 +13,7 @@ PERSON = {"@type": "Person", "@id": SITE + "about#robert-merrell", "name": "Robe
 
 
 GUIDE = "https://guide.productadvisory.co/"
+DATUM = "https://datum.productadvisory.co/"   # analytics and reporting; www keeps advisory and toolkits
 BRAND = " | Product Advisory"
 # Words that keep their meaning closed up rather than split by a space.
 _CLOSED = {"e-reader": "ereader", "e-readers": "ereaders", "e-book": "ebook", "e-books": "ebooks", "Ebook": "Ebook", "E-books": "Ebooks",
@@ -238,7 +239,7 @@ FOOTER = f'''<footer class="site">
         <p>Product management consulting for startups and enterprises.</p>
       </div>
       <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
-      <div><h4>Product</h4><ul><li><a href="services.html">Services</a></li><li><a href="toolkits.html">Toolkits</a></li><li><a href="toolkits.html#learning">Learning</a></li><li><a href="insights.html">Insights</a></li><li><a href="{ASSESS}" {EXT}>Product Skill Assessment ↗</a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="services.html">Services</a></li><li><a href="toolkits.html">Toolkits</a></li><li><a href="toolkits.html#learning">Learning</a></li><li><a href="insights.html">Insights</a></li><li><a href="{ASSESS}" {EXT}>Product Skill Assessment ↗</a></li><li><a href="{DATUM}" {EXT}>Datum reporting ↗</a></li></ul></div>
       <div><h4>Community</h4><ul><li><a href="{LINKEDIN}" {EXT}>LinkedIn</a></li><li><a href="{NEWSLETTER}" {EXT}>Newsletter</a></li><li><a href="{SLACK}" {EXT}>Slack Community</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms-of-use.html">Terms of Use</a></li></ul></div>
     </div>

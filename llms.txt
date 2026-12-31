@@ -30,6 +30,7 @@
 - [AI PRD and Guardrail Builder](https://assessment.productadvisory.co/ai-prd-and-guardrail-builder): an AI Plugin Pack that drafts a PRD with its risk register, eval criteria and fallback states.
 - [Healthcare and Regulated AI Governance Starter Kit](https://assessment.productadvisory.co/healthcare-and-regulated-ai-governance-starter-kit): a risk and governance register, a vendor security and BAA readiness checklist, and an escalation flow.
 - [Guided LMS](https://guide.productadvisory.co/): turn a workflow into a live walkthrough, a practice sandbox and a branded PDF.
+- [Datum](https://datum.productadvisory.co/): AI analytics and reporting for business teams, a separate Product Advisory product. Advisory services and toolkits stay on this site. Its own summary is at https://datum.productadvisory.co/llms.txt.
 
 ## Insights (Product+ articles)
 - [Insights](https://www.productadvisory.co/insights): articles from the Product+ Newsletter on product strategy, AI agents and AI enablement.
