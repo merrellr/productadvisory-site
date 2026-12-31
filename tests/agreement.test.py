@@ -31,7 +31,8 @@ for old in ("terms-of-use", "privacy-policy", "terms", "privacy"):
     t(f"/{old} sends people to the Agreement", 'url=/agreement' in read(old + ".html"))
 pages = [f for f in glob.glob(os.path.join(ROOT, "*.html")) if "Moved |" not in open(f, encoding="utf-8").read(400)]
 missing = [os.path.basename(f) for f in pages if 'href="/agreement"' not in open(f, encoding="utf-8").read() and 'href="agreement"' not in open(f, encoding="utf-8").read()]
-t("every page's footer links to the Agreement and Subprocessors", not missing, missing[:5])
+t("every page's footer links to the Terms of Use", not missing, missing[:5])
+t("the footer says Terms of Use, with no separate Subprocessors link", ">Terms of Use</a>" in read("index.html") and 'href="subprocessors"' not in read("index.html").split("<footer")[-1])
 print(f"{passed} passed, {len(failed)} failed")
 for f in failed: print("FAIL  " + f)
 sys.exit(1 if failed else 0)
