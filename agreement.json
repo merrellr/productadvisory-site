@@ -1,8 +1,9 @@
 {
- "version": "Version 4",
+ "version": "Version 5",
  "effectiveDate": "December 31, 2026",
  "effective": "2026-12-31",
  "changes": [
+  "When a paid workspace ends, its admins still have 30 days to export its data. We no longer promise to delete it automatically after that. An admin can ask us to delete it at any time.",
   "Our Terms of Use and Privacy Policy are now one Agreement that covers every Product Advisory website and app.",
   "New sections on intellectual property, limits of liability, and refunds, billing and cancellation.",
   "Enterprise customers can sign an Order Form with custom pricing and invoicing.",
