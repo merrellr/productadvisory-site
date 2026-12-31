@@ -19,6 +19,11 @@ AGREEMENT_TEXT_HASH = "eb5015642b39d6cc"
 # What changed in this version, in plain words. Shown at the top of the Agreement and in every app's sign in gate.
 AGREEMENT_CHANGES = [
     "When a paid workspace ends, its admins still have 30 days to export its data. We no longer promise to delete it automatically after that. An admin can ask us to delete it at any time.",
+    "Our Terms of Use and Privacy Policy are now one Agreement that covers every Product Advisory website and app.",
+    "New sections on intellectual property, limits of liability, and refunds, billing and cancellation.",
+    "Enterprise customers can sign an Order Form with custom pricing and invoicing.",
+    "A public Subprocessors page lists the vendors that process data for us.",
+    "We ask you to accept each new version of the Agreement when you next sign in.",
 ]
 
 # Where the gate lives in each app, for step 4 above.
