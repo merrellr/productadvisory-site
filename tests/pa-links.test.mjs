@@ -11,7 +11,7 @@ await p.route('https://www.productadvisory.co/**', (r) => r.fulfill({ contentTyp
 <section data-asset="Datum Tile"><a id="datum" href="https://datum.productadvisory.co/">Datum</a></section>
 <a id="same" href="/services">Services</a> <a id="ext" href="https://example.com/x">Ext</a>
 <a id="csv" href="/assets/toolkits/rice-tracker.csv?x=1">CSV</a> <a id="dl" href="/files/x" download>DL</a>
-<a id="book" href="/book">Book</a> <a id="mail" href="mailto:hello@example.com">Mail</a>
+<a id="book" href="/book">Book</a> <a id="blob" href="blob:https://www.productadvisory.co/abc" download="x.csv">Built</a> <a id="mail" href="mailto:hello@example.com">Mail</a>
 <form id="f" data-inquiry="contact" onsubmit="event.preventDefault()"><input name="email" value="fake@example.com"><button>Send</button></form>
 <form id="s" data-signup="datum" onsubmit="event.preventDefault()"><input name="pw" value="Secret123"><button>Go</button></form>
 <script>window.dataLayer = []; window.__ev = []; window.PAEvent = (n, p) => __ev.push([n, p]);</script>
@@ -29,7 +29,7 @@ t('data-asset names the asset', new URL(await href('datum')).searchParams.get('a
 for (const id of ['same', 'ext']) { await p.dispatchEvent('#' + id, 'contextmenu'); t(id + ' link is left alone', !/[?&]src=/.test(await href(id))); }
 t('the canonical stays clean', (await p.getAttribute('link[rel=canonical]', 'href')) === 'https://www.productadvisory.co/toolkits');
 await p.evaluate(() => { __ev.length = 0; dataLayer.length = 0; document.addEventListener('click', (e) => e.preventDefault()); });
-for (const id of ['csv', 'dl', 'book', 'mail']) await p.click('#' + id);
+for (const id of ['csv', 'dl', 'blob', 'book', 'mail']) await p.click('#' + id);
 await p.evaluate(() => { f.requestSubmit(); s.requestSubmit(); });
 const ev = await p.evaluate(() => __ev), dl = await p.evaluate(() => dataLayer.length);
 const names = ev.map((e) => e[0]);
