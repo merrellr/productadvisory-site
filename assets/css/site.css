@@ -2681,7 +2681,35 @@ html.pa-embed .pt-choosing .pt-tpl, html.pa-embed .pt-choosing .pt-embed-bar, ht
 /* the footer's keyboard search tip, only where there is a keyboard */
 @media (hover: none) and (pointer: coarse) { .foot-k { display: none; } }
 
-/* Privacy Policy and Terms of Use: the sections list beside the text, using the page width. */
+/* The Agreement: what changed in this version, above the text */
+.agr-changes { margin: 0 0 28px; padding: 16px 20px; border-radius: 12px; background: var(--tint, #eef4fb); border: 1px solid var(--line, #e3e9f0); }
+.agr-changes h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.agr-changes ul { margin: 0; padding-left: 1.2em; }
+
+/* Subprocessors: a full table on tablets and computers, one card per vendor on phones */
+.sub-page { max-width: 1180px; }
+.sub-table-wrap { margin: 20px 0 24px; border: 1px solid var(--line, #e3e9f0); border-radius: 12px; overflow: hidden; }
+.sub-table-wrap:focus-visible { outline: 3px solid var(--cyan, #35c2e8); outline-offset: 2px; }
+.sub-table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.45; }
+.sub-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sub-table th, .sub-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line, #e3e9f0); overflow-wrap: anywhere; }
+.sub-table thead th { font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #5b6575); background: var(--tint, #f4f7fb); }
+.sub-table tbody th { font-weight: 700; color: var(--ink, #16213e); }
+.sub-table tbody tr:last-child > * { border-bottom: 0; }
+@media (min-width: 768px) {
+  .sub-table th:nth-child(1) { width: 17%; } .sub-table th:nth-child(4) { width: 13%; }
+}
+@media (max-width: 767px) {
+  .sub-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sub-table, .sub-table tbody, .sub-table tr, .sub-table th, .sub-table td { display: block; width: auto; }
+  .sub-table tr { padding: 12px 14px; border-bottom: 1px solid var(--line, #e3e9f0); }
+  .sub-table tbody tr:last-child { border-bottom: 0; }
+  .sub-table tbody th { padding: 0 0 6px; border: 0; font-size: 1rem; }
+  .sub-table td { padding: 4px 0; border: 0; }
+  .sub-table td::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #5b6575); }
+}
+
+/* The Agreement: the sections list beside the text, using the page width. */
 .legal { display: block; }
 .legal .legal-body { max-width: none; }
 .legal-toc { margin: 0 0 28px; padding: 16px 18px; border: 1px solid var(--line, #e3e9f0); border-radius: 12px; }

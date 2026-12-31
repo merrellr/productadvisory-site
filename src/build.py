@@ -18,7 +18,8 @@ from html import escape
 
 from parts import *  # noqa
 from content import SERVICES, PACKAGES, LEVELS, DOMAINS, SERVICES_FAQ, CONTACT_COPY, CONTACT_HELP
-from legal import PRIVACY, TERMS
+from legal import AGREEMENT, AGREEMENT_VERSION, AGREEMENT_EFFECTIVE_DATE, AGREEMENT_EFFECTIVE_ISO, AGREEMENT_CHANGES
+from subprocessors import SUBPROCESSORS, SUBPROCESSORS_UPDATED, COLUMNS as SUBPROCESSOR_COLUMNS
 from art import path_art, flow_art, FLOW_STOPS, orbit, toolkit_open, toolkit_tool, toolkit_thumb, signal, conversation, insight_lens
 from insights import ARTICLES, CATEGORIES, category
 from books import pages as playbook
@@ -47,7 +48,7 @@ def mark_new_tabs(html):
     return re.sub(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)</a>', fix, html, flags=re.S)
 
 
-PAGE_FILES = ("index", "services", "toolkits", "insights", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "preferences", "privacy-policy", "terms-of-use")
+PAGE_FILES = ("index", "services", "toolkits", "insights", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "preferences", "agreement", "subprocessors")
 
 
 def clean_links(html):
@@ -846,7 +847,7 @@ def contact():
       {contact_assist()}
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-foot"><button class="btn" type="submit">Send message</button><p class="form-status" role="status" aria-live="polite"></p></div>
-      <p class="muted" style="font-size:.85rem;margin:0">We use your details only to reply. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+      <p class="muted" style="font-size:.85rem;margin:0">We use your details only to reply. See our <a href="agreement#data">Agreement</a>.</p>
     </form>
 
     <aside class="contact-side">
@@ -1631,7 +1632,7 @@ def book():
         </details>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-foot"><button class="btn" type="submit">Book the call</button><p class="form-status" role="status" aria-live="polite"></p></div>
-        <p class="muted" style="font-size:.85rem;margin:0">We use your details only for this call. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+        <p class="muted" style="font-size:.85rem;margin:0">We use your details only for this call. See our <a href="agreement#data">Agreement</a>.</p>
       </form>
 
       <div class="book-step book-done" data-step="done" hidden tabindex="-1"></div>
@@ -1737,19 +1738,42 @@ def legal_layout(html):
 
 
 def legal():
-    write("privacy-policy.html", page("privacy-policy.html", "Privacy Policy", "How Product Advisory, LLC collects, uses, protects and shares information across productadvisory.co, the assessment, Datum, Games, Build and Guide.",
-                                      page_head("Privacy Policy", "Effective Date: 12/30/2026", "") + legal_layout(PRIVACY),
-                                      extra_head=ld({"@type": "WebPage", "name": "Privacy Policy", "url": SITE + "privacy-policy", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Privacy Policy", "privacy-policy")])))
-    write("terms-of-use.html", page("terms-of-use.html", "Terms of Use", "The terms for using productadvisory.co, the assessment, Datum, Games, Build and Guide, including the free toolkits, learning content and Datum subscriptions.",
-                                    page_head("Terms of Use", "Effective Date: 12/30/2026", "") + legal_layout(TERMS),
-                                    extra_head=ld({"@type": "WebPage", "name": "Terms of Use", "url": SITE + "terms-of-use", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Terms of Use", "terms-of-use")])))
+    """The Agreement (one Terms of Use and Privacy Policy, legal.py), the Subprocessors page (subprocessors.py), and
+    agreement.json and subprocessors.json for the apps and for anyone checking which version is current."""
+    stamp = f"{AGREEMENT_VERSION} · Effective {AGREEMENT_EFFECTIVE_DATE}"
+    changes = ('<div class="agr-changes"><h2 id="whats-new">What changed in ' + escape(AGREEMENT_VERSION) + '</h2><ul>' +
+               "".join(f"<li>{escape(c)}</li>" for c in AGREEMENT_CHANGES) + "</ul></div>")
+    write("agreement.html", page("agreement.html", "Agreement: Terms of Use and Privacy Policy",
+                                 "The one Agreement for every Product Advisory website and app: our Terms of Use and Privacy Policy together, with how we handle data, AI features, billing, and enterprise order forms.",
+                                 page_head("Agreement", "Terms of Use and Privacy Policy · " + stamp, "") + legal_layout(changes + AGREEMENT),
+                                 extra_head=ld({"@type": "WebPage", "name": "Agreement: Terms of Use and Privacy Policy", "url": SITE + "agreement", "datePublished": AGREEMENT_EFFECTIVE_ISO,
+                                                "version": AGREEMENT_VERSION, "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Agreement", "agreement")])))
+    head = "".join(f'<th scope="col">{escape(label)}</th>' for _, label in SUBPROCESSOR_COLUMNS)
+    rows = "".join("<tr>" + "".join((f'<th scope="row">{escape(v[k])}</th>' if k == "vendor" else f'<td data-label="{escape(label)}">{escape(v[k])}</td>')
+                                    for k, label in SUBPROCESSOR_COLUMNS) + "</tr>" for v in SUBPROCESSORS)
+    body = (f'<section><div class="wrap prose sub-page"><p>These are the vendors that process data for Product Advisory, LLC to run our websites and apps, as described in our '
+            f'<a href="agreement#sharing">Agreement</a>. We update this list when it changes. Last updated {escape(SUBPROCESSORS_UPDATED)}.</p>'
+            f'<div class="sub-table-wrap" role="region" aria-labelledby="subCaption" tabindex="0"><table class="sub-table"><caption id="subCaption">Subprocessors</caption>'
+            f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p>Questions about a subprocessor, or want to know before the list changes? Email <a href="mailto:info@productadvisory.co">info@productadvisory.co</a>.</p></div></section>')
+    write("subprocessors.html", page("subprocessors.html", "Subprocessors", "The vendors that process data for Product Advisory websites and apps: what each one does, the data it handles, and where it is hosted.",
+                                     page_head("Subprocessors", "Vendors that process data for us · Updated " + SUBPROCESSORS_UPDATED, "") + body,
+                                     extra_head=ld({"@type": "WebPage", "name": "Subprocessors", "url": SITE + "subprocessors", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Subprocessors", "subprocessors")])))
+    with open(os.path.join(OUT, "agreement.json"), "w") as f:
+        json.dump({"version": AGREEMENT_VERSION, "effectiveDate": AGREEMENT_EFFECTIVE_DATE, "effective": AGREEMENT_EFFECTIVE_ISO, "changes": AGREEMENT_CHANGES,
+                   "url": SITE + "agreement", "subprocessorsUrl": SITE + "subprocessors"}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    with open(os.path.join(OUT, "subprocessors.json"), "w") as f:
+        json.dump({"updated": SUBPROCESSORS_UPDATED, "subprocessors": SUBPROCESSORS}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
 
 
 # Old Google Sites paths and their new homes. 404.html sends any other spelling of these in the browser, and each one
 # also gets its own small page, so Google sees a redirect (an instant meta refresh, which it treats as permanent)
 # instead of a Not found, and links to the old Google Sites pages count for the new ones.
 OLD_SITES_PATHS = {"home": "", "learning": "toolkits#learning", "toolkit": "toolkits", "about-us": "about", "contact-us": "contact",
-                   "privacy": "privacy-policy", "terms": "terms-of-use", "partners": "about"}
+                   "privacy": "agreement#data", "terms": "agreement", "partners": "about",
+                   "privacy-policy": "agreement#data", "terms-of-use": "agreement"}   # the two policies became one Agreement (Version 4)
 
 
 def old_redirects():
@@ -2515,7 +2539,7 @@ def sitemap():
     newest = max((a.get("updated") or a["date"] for a in arts), default="")
     pages = [("", PAGES_UPDATED), ("services", PAGES_UPDATED), ("toolkits", PAGES_UPDATED), ("insights", max(newest, PAGES_UPDATED))] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in arts] + \
             [(p, BOOK_UPDATED) for p in playbook.sitemap_paths()] + \
-            [(p, PAGES_UPDATED) for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "privacy-policy", "terms-of-use")]
+            [(p, PAGES_UPDATED) for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "agreement", "subprocessors")]
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
@@ -2569,6 +2593,10 @@ def llms():
 - [Book a free 30 minute call]({SITE}book)
 - Email: info@productadvisory.co (sales: sales@productadvisory.co)
 - [About]({SITE}about) · [Contact]({SITE}contact)
+
+## Legal
+- [Agreement]({SITE}agreement): one Terms of Use and Privacy Policy for every Product Advisory website and app ({AGREEMENT_VERSION}, effective {AGREEMENT_EFFECTIVE_DATE}). Machine readable copy: {SITE}agreement.json
+- [Subprocessors]({SITE}subprocessors): the vendors that process data for us, with purpose, data handled and hosting region. Machine readable copy: {SITE}subprocessors.json
 - [LinkedIn]({LINKEDIN}) · [Product+ Newsletter]({NEWSLETTER}) · [Slack Community]({SLACK})
 """
     with open(os.path.join(OUT, "llms.txt"), "w") as f:

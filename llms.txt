@@ -95,4 +95,8 @@
 - [Book a free 30 minute call](https://www.productadvisory.co/book)
 - Email: info@productadvisory.co (sales: sales@productadvisory.co)
 - [About](https://www.productadvisory.co/about) · [Contact](https://www.productadvisory.co/contact)
+
+## Legal
+- [Agreement](https://www.productadvisory.co/agreement): one Terms of Use and Privacy Policy for every Product Advisory website and app (Version 4, effective December 31, 2026). Machine readable copy: https://www.productadvisory.co/agreement.json
+- [Subprocessors](https://www.productadvisory.co/subprocessors): the vendors that process data for us, with purpose, data handled and hosting region. Machine readable copy: https://www.productadvisory.co/subprocessors.json
 - [LinkedIn](https://www.linkedin.com/company/productadvisory) · [Product+ Newsletter](https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7391081463410196482) · [Slack Community](https://join.slack.com/t/productadvisory-group/shared_invite/zt-44yvu9gg2-IKHEFs8A9CARJBsBhat2JQ)

@@ -21,6 +21,9 @@ jobs:
       - run: python3 src/build.py --check
       # visible text has no hyphens, en dashes or em dashes (file:line for each one)
       - run: node scripts/check_zero_dashes.mjs
+      # the Agreement: a material text change needs a new AGREEMENT_VERSION and AGREEMENT_EFFECTIVE_DATE (src/legal.py)
+      - run: python3 scripts/check_agreement_version.py
+      - run: python3 tests/agreement.test.py
       - run: python3 tests/indexnow.test.py
       - run: python3 tests/playbook-templates.test.py
       - run: python3 tests/seo-geo.test.py
