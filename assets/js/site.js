@@ -1574,7 +1574,7 @@
       if (away) { awayTick(t); return; }
       if (!dragging) seek.value = Math.floor(t);
       at.textContent = clock(t);
-      left.textContent = "-" + clock(duration - t);
+      left.textContent = clock(duration - t) + " left";
       var i = chapterAt(t);
       if (i !== cur) {
         cur = i;
@@ -1860,7 +1860,7 @@
     }
     function awayTick(t) {
       at.textContent = clock(t);
-      if (audio.duration) left.textContent = "-" + clock(audio.duration - t);
+      if (audio.duration) left.textContent = clock(audio.duration - t) + " left";
       if (Math.abs(t - lastSave) > 5) { lastSave = t; bookSave(away.url, away.title, t); }
       if ("mediaSession" in navigator && navigator.mediaSession.setPositionState && audio.duration) {
         try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate, position: Math.min(t, audio.duration) }); } catch (e) { }

@@ -1,0 +1,5 @@
+{
+  "include": ["."],
+  "exclude": ["src", "docs", "apps-script", "audio", "brand", "scripts"],
+  "allow": []
+}

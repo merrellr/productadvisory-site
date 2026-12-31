@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 src/build.py --check
+      # visible text has no hyphens, en dashes or em dashes (file:line for each one)
+      - run: node scripts/check_zero_dashes.mjs
       - run: python3 tests/indexnow.test.py
       - run: python3 tests/playbook-templates.test.py
       - run: python3 tests/seo-geo.test.py

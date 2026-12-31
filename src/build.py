@@ -859,7 +859,7 @@ def contact():
         <ul class="email-list">{"".join(f'<li><span class="email-label">{label}</span><a href="mailto:{addr}">{addr}</a><button class="btn ghost sm" type="button" data-action="copy-email" data-email="{addr}" aria-label="Copy {addr}">Copy</button></li>' for label, addr in (("General", "info@productadvisory.co"), ("Sales", "sales@productadvisory.co")))}</ul>
         <hr class="rule">
         <h3>Phone</h3>
-        <p>US <a href="tel:+17273866815">+1 (727) 386-6815</a></p>
+        <p>US <a href="tel:+17273866815">+1 (727) 386 6815</a></p>
         <hr class="rule">
         <h3>Elsewhere</h3>
         <p><a href="{LINKEDIN}" {EXT}>LinkedIn ↗</a><br><a href="{NEWSLETTER}" {EXT}>Product+ Newsletter ↗</a><br><a href="{SLACK}" {EXT}>Slack Community ↗</a></p>
@@ -2264,7 +2264,7 @@ def audio_player(a, m, book=None):
             f'<button type="button" class="listen-resume" hidden></button></div>'
             f'<div class="listen-track"><div class="listen-segs" aria-hidden="true">{segs}</div>'
             f'<input class="listen-seek" type="range" min="0" max="{int(dur)}" value="0" step="1" aria-label="Position in the audio"></div>'
-            f'<div class="listen-times"><span class="listen-at">0:00</span><span class="listen-left">-{clock(dur)}</span></div>'
+            f'<div class="listen-times"><span class="listen-at">0:00</span><span class="listen-left">{clock(dur)} left</span></div>'
             f'<div class="listen-controls">'
             f'<button type="button" class="listen-skip" data-skip="-15" aria-label="Back 15 seconds">{back}</button>'
             f'<button type="button" class="listen-prev" aria-label="Previous {unit.lower()}">{prev}</button>'
