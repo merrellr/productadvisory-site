@@ -11,18 +11,14 @@
 # The vendor list lives in subprocessors.py and changing it never needs a new version.
 # Visible text uses no hyphens or dashes.
 
-AGREEMENT_VERSION = "Version 4"
+AGREEMENT_VERSION = "Version 5"
 AGREEMENT_EFFECTIVE_DATE = "December 31, 2026"
 AGREEMENT_EFFECTIVE_ISO = "2026-12-31"   # the same date, for structured data
-AGREEMENT_TEXT_HASH = "75db6a908746dfb9"
+AGREEMENT_TEXT_HASH = "eb5015642b39d6cc"
 
 # What changed in this version, in plain words. Shown at the top of the Agreement and in every app's sign in gate.
 AGREEMENT_CHANGES = [
-    "Our Terms of Use and Privacy Policy are now one Agreement that covers every Product Advisory website and app.",
-    "New sections on intellectual property, limits of liability, and refunds, billing and cancellation.",
-    "Enterprise customers can sign an Order Form with custom pricing and invoicing.",
-    "A public Subprocessors page lists the vendors that process data for us.",
-    "We ask you to accept each new version of the Agreement when you next sign in.",
+    "When a paid workspace ends, its admins still have 30 days to export its data. We no longer promise to delete it automatically after that. An admin can ask us to delete it at any time.",
 ]
 
 # Where the gate lives in each app, for step 4 above.
@@ -112,14 +108,14 @@ AGREEMENT = """
 <p><b>Renewal and price changes.</b> Subscriptions renew for the same billing period until cancelled. We will tell you at least 30 days before a price change takes effect, and the new price applies from your next billing period.</p>
 <p><b>Cancellation.</b> You can cancel a subscription at any time, and the cancellation takes effect at the end of the billing period you have paid for. You keep access until then.</p>
 <p><b>Refunds.</b> Fees are not refundable, and we do not give refunds or credits for a partly used billing period, except where the law requires it, where an Order Form says otherwise, or where we end a paid Service without cause, in which case we refund the prepaid fees for the unused part of the period.</p>
-<p><b>30 day post cancellation retention.</b> After a paid workspace or subscription ends, its admins have 30 days to export its data. After those 30 days we permanently delete the workspace's data, including, for Datum, its connected datasets, workspace records, and datum_avatars uploads.</p>
+<p><b>30 day export window.</b> After a paid workspace or subscription ends, its admins have 30 days to export its data. After those 30 days we may delete it. An admin can ask us to delete it at any time.</p>
 <p><b>Late payment.</b> If a payment fails or is overdue, we may pause the paid Service after telling you and giving you a reasonable time to pay.</p>
 
 <h2 id="enterprise">Enterprise Order Form and Custom Invoicing</h2>
 <p><b>Order Forms.</b> An organization may sign an Enterprise Order Form with us. An Order Form can set custom pricing, the number of seats or workspaces, the subscription term, custom invoicing, service levels, data handling terms, and other commercial terms. Each Order Form becomes part of this Agreement for that organization. If an Order Form conflicts with this Agreement, the Order Form controls, but only for the matters it covers and only for that organization.</p>
 <p><b>Custom invoicing.</b> Where an Order Form provides for invoicing, we invoice the organization on the schedule it states, and invoices are due within the payment terms it states, or within 30 days of the invoice date if it states none. The organization may add a purchase order number, a billing contact, or a billing address to its invoices. Terms printed on a purchase order or the organization's own forms do not apply unless both parties sign them.</p>
 <p><b>Invoice questions.</b> If the organization disputes an invoice in good faith, it should tell us in writing within 15 days of receiving it and pay any part that is not in dispute. We will work with it to resolve the question promptly. Overdue amounts that are not in dispute may accrue interest at the lower of 1 percent per month or the highest rate the law allows, and we may pause the Service after written notice and 10 days to pay.</p>
-<p><b>Renewal and cancellation.</b> An Order Form's term renews only as the Order Form states. Refunds, cancellation, and the 30 day post cancellation retention in Refunds, Billing, and Cancellation apply unless the Order Form says otherwise.</p>
+<p><b>Renewal and cancellation.</b> An Order Form's term renews only as the Order Form states. Refunds, cancellation, and the 30 day export window in Refunds, Billing, and Cancellation apply unless the Order Form says otherwise.</p>
 
 <h2 id="liability">Warranties and Limitation of Liability</h2>
 <p><b>No professional advice.</b> Content in the Services is general information about product management. It is not legal, financial, tax, medical, or other professional advice, and using the Services does not create a consulting relationship. That begins only when we both sign a written agreement.</p>
@@ -128,7 +124,7 @@ AGREEMENT = """
 <p><b>Indemnity.</b> You agree to cover claims, losses, and costs that arise from your misuse of the Services or your breach of this Agreement.</p>
 
 <h2 id="privacy-rights">Retention, security, and your rights</h2>
-<p><b>Retention.</b> We keep messages and booking details as long as needed to follow up, then delete them within 24 months of our last contact. Account, assessment, and learning records are kept while your account is active, and we delete them within 12 months after you ask or stop using the account. Paid workspaces follow the 30 day post cancellation retention above. Vote and suggestion records are kept in anonymous form for as long as they are useful for planning.</p>
+<p><b>Retention.</b> We keep messages and booking details as long as needed to follow up, then delete them within 24 months of our last contact. Account, assessment, and learning records are kept while your account is active, and we delete them within 12 months after you ask or stop using the account. Paid workspaces follow the 30 day export window above. Vote and suggestion records are kept in anonymous form for as long as they are useful for planning.</p>
 <p><b>Security.</b> We rely on the security of our subprocessors, restrict access to the records we hold, and use sign in protection on accounts. No system is perfectly secure, so we cannot promise absolute protection.</p>
 <p><b>Your rights.</b> You can ask us to tell you what we hold about you, correct it, delete it, or export a copy. Email <a href="mailto:info@productadvisory.co">info@productadvisory.co</a> and we will respond within 45 days. We may need to confirm it is you first. Use the unsubscribe link in any email to stop marketing email, and clear your browser storage to remove the anonymous voting ID from your device. US state residents, including in California, Colorado, and Virginia, have rights to access, correct, delete, and opt out of sale or targeted advertising, and you will not be treated differently for using them. People in the EEA and UK can also object to or restrict processing and complain to their local data protection authority.</p>
 <p><b>Children.</b> Apart from a supervised family mode, the Services are not directed to anyone under 18, and we do not knowingly collect information from them. If you think we have, tell us and we will delete it.</p>

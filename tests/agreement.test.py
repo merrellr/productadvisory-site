@@ -12,13 +12,13 @@ def t(name, ok, extra=""):
 read = lambda f: open(os.path.join(ROOT, f), encoding="utf-8").read()
 agr, sub = read("agreement.html"), read("subprocessors.html")
 j = json.loads(read("agreement.json"))
-t("agreement.json carries the version and date", j["version"] == legal.AGREEMENT_VERSION == "Version 4" and j["effectiveDate"] == legal.AGREEMENT_EFFECTIVE_DATE == "December 31, 2026")
-t("the page shows the version and date", "Version 4 · Effective December 31, 2026" in agr)
+t("agreement.json carries the version and date", j["version"] == legal.AGREEMENT_VERSION == "Version 5" and j["effectiveDate"] == legal.AGREEMENT_EFFECTIVE_DATE == "December 31, 2026")
+t("the page shows the version and date", "Version 5 · Effective December 31, 2026" in agr)
 for sid, name in [("scope", "Scope"), ("accounts", "Accounts and Login Re Acceptance"), ("data", "Data Categories and AI Features"), ("ip", "Intellectual Property"),
                   ("billing", "Refunds, Billing, and Cancellation"), ("enterprise", "Enterprise Order Form and Custom Invoicing"), ("liability", "Limitation of Liability"), ("law", "Governing Law"), ("cookies", "Cookies")]:
     t(f"section {name}", re.search(rf'<h2 id="{sid}"[^>]*>[^<]*{re.escape(name.split(" and ")[0] if sid == "liability" else name)}', agr) is not None or (sid == "liability" and 'id="liability"' in agr and "Limitation of Liability" in agr))
 t("Illinois governs", "laws of the State of Illinois" in agr)
-t("30 day post cancellation retention", "30 day post cancellation retention" in agr and "30 days to export" in agr)
+t("30 day export window", "30 day export window" in agr and "30 days to export" in agr)
 t("the Agreement links to /subprocessors", 'href="/subprocessors"' in agr)
 t("scope names no subdomain list", not re.search(r"\b[a-z]+\.productadvisory\.co\b", re.sub(r"<[^>]+>", " ", legal.AGREEMENT).replace("www.productadvisory.co", "")))
 t("every change is listed on the page", all(c.replace("'", "&#x27;") in agr or c in agr for c in legal.AGREEMENT_CHANGES))
