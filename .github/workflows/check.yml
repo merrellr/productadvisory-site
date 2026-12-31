@@ -49,6 +49,8 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1 axe-core@4.10.2
           npx playwright install --with-deps chromium
       - run: node tests/ui/mobile-dock.mjs
+      # cross site links get src, host and asset when followed; conversion events carry no typed values
+      - run: node tests/pa-links.test.mjs
       # Help: taken tours behind Show all, and Ask Compass
       - run: node tests/ui/help-tours.mjs
       # every page at phone and desktop width: no sideways scroll, no page errors, axe WCAG 2.2 AA with 24px tap targets

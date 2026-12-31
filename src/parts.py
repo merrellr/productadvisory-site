@@ -271,6 +271,7 @@ def page(file, title, desc, body, extra_head="", image="assets/img/og.png", nav=
 <script>/* An old link to /services.html or /index.html shows as /services or / (same page, no reload). */
 if (/\\.html$/.test(location.pathname) && !/\\/404\\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/(^|\\/)index\\.html$/, "$1").replace(/\\.html$/, "") + location.search + location.hash);</script>
 <script src="assets/js/consent.js"></script>
+<script src="assets/js/pa-links.js" defer></script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
 new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],

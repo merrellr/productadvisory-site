@@ -986,6 +986,7 @@
         .then(function (res) {
           if (!res || !res.ok) throw new Error("failed");
           track("contact_submit", { reason: d.reason });
+          if (d.reason !== "feedback") if (window.PALinks) window.PALinks.send("advisory_inquiry", { via: "contact_form" });   // the conversion, once it went through
           form.innerHTML = '<div class="sent"><h3>Thanks' + (d.name ? ", " + esc(d.name.split(" ")[0]) : "") + ".</h3><p>" +
             (d.reason === "feedback" ? "Your feedback is on its way to us. It helps make this site better." :
               "Your message is on its way, and we'll reply to " + esc(d.email) + " within one business day. You'll also get a short confirmation by email.") +
@@ -1156,6 +1157,7 @@
     });
     function done(r, d) {
       track(moving ? "booking_moved" : "booking_made", {});
+      if (!moving) if (window.PALinks) window.PALinks.send("advisory_inquiry", { via: "booking_made" });   // the conversion, once it went through
       var el = $('[data-step="done"]', card);
       var first = (d.name || "").split(" ")[0];
       el.innerHTML = '<div class="book-ok" aria-hidden="true">✓</div><h2>' + (moving ? "Your call has moved." : "You're booked" + (first ? ", " + esc(first) : "") + ".") + "</h2>" +
@@ -1453,6 +1455,7 @@
           .then(function (res) {
             if (res && res.ok) {
               track("subscribe", { page: location.pathname });
+              if (window.PALinks) window.PALinks.send("signup", { via: "newsletter" });   // the conversion, once it went through
               form.classList.add("done");
               say(res.already ? "You're already subscribed. Thanks for reading!" : "You're subscribed. Check your inbox for a welcome email.");
               input.value = "";
