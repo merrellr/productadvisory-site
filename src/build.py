@@ -1745,6 +1745,34 @@ def legal():
                                     extra_head=ld({"@type": "WebPage", "name": "Terms of Use", "url": SITE + "terms-of-use", "publisher": ORG, "isPartOf": {"@id": SITE + "#website"}}, crumbs=[("Terms of Use", "terms-of-use")])))
 
 
+# Old Google Sites paths and their new homes. 404.html sends any other spelling of these in the browser, and each one
+# also gets its own small page, so Google sees a redirect (an instant meta refresh, which it treats as permanent)
+# instead of a Not found, and links to the old Google Sites pages count for the new ones.
+OLD_SITES_PATHS = {"home": "", "learning": "toolkits#learning", "toolkit": "toolkits", "about-us": "about", "contact-us": "contact",
+                   "privacy": "privacy-policy", "terms": "terms-of-use", "partners": "about"}
+
+
+def old_redirects():
+    for old, new in OLD_SITES_PATHS.items():
+        target = "/" + new
+        canon = SITE + new.split("#")[0]
+        write(old + ".html", f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved | Product Advisory</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{canon}">
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace("{target}");</script>
+</head>
+<body>
+<main><p>This page has moved. <a href="{target}">Go to its new page</a>.</p></main>
+</body>
+</html>
+''')
+
+
 def notfound():
     body = f'''{page_head("Page not found", "That page moved when we left Google Sites, or never existed.", net())}
 <section><div class="wrap"><p class="lede" id="nf-msg">Try the search (<kbd class="mod-key">⌘</kbd> <kbd>K</kbd>), or head to one of these:</p>
@@ -1752,8 +1780,7 @@ def notfound():
 <script>
   // Old Google Sites paths go to their new homes.
   (function () {{
-    var map = {{ "home": "", "learning": "toolkits#learning", "toolkit": "toolkits", "about-us": "about", "contact-us": "contact",
-      "privacy": "privacy-policy", "terms": "terms-of-use", "partners": "about" }};
+    var map = {{ {", ".join(f'"{k}": "{v}"' for k, v in OLD_SITES_PATHS.items())} }};
     var slug = location.pathname.replace(/^\\/+|\\/+$/g, "").split("/").pop().toLowerCase();
     if (map[slug]) location.replace("/" + map[slug]);
   }})();
@@ -2647,7 +2674,7 @@ def toolkit_zip_label():
 def build_all():
     check_search_pages()
     toolkit_zip()
-    home(); services(); toolkits(); insights(); about(); contact(); book(); scorecard(); ai_use_cases(); build_buy_partner(); impact_score(); ai_readiness(); playbook_templates(); playbook_templates_core(); preferences(); legal(); notfound(); sitemap(); llms(); podcast(); episodes_json(); listen_page()
+    home(); services(); toolkits(); insights(); about(); contact(); book(); scorecard(); ai_use_cases(); build_buy_partner(); impact_score(); ai_readiness(); playbook_templates(); playbook_templates_core(); preferences(); legal(); notfound(); old_redirects(); sitemap(); llms(); podcast(); episodes_json(); listen_page()
     playbook.build(page, write, ld, ORG, SITE, cta_band, published(),
                    tools={"player": audio_player, "minutes": listen_minutes, "clock": clock, "fmt_icon": fmt_icon}, xml_escape=escape)
 

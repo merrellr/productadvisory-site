@@ -71,8 +71,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
   // Old Google Sites paths go to their new homes.
   (function () {
-    var map = { "home": "", "learning": "toolkits#learning", "toolkit": "toolkits", "about-us": "about", "contact-us": "contact",
-      "privacy": "privacy-policy", "terms": "terms-of-use", "partners": "about" };
+    var map = { "home": "", "learning": "toolkits#learning", "toolkit": "toolkits", "about-us": "about", "contact-us": "contact", "privacy": "privacy-policy", "terms": "terms-of-use", "partners": "about" };
     var slug = location.pathname.replace(/^\/+|\/+$/g, "").split("/").pop().toLowerCase();
     if (map[slug]) location.replace("/" + map[slug]);
   })();
