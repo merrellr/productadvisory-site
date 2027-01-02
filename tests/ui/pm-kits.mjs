@@ -152,6 +152,66 @@ console.log('--- inside Product Advisory Learning (embedded) ---');
   await ctx.close();
 }
 
+console.log('--- the Question First selector, and its hand off to a toolkit ---');
+{
+  const { ctx, p, errors } = await open('which-framework');
+  const sel = () => p.evaluate(() => [document.getElementById('ps-status').getAttribute('data-s'), document.getElementById('ps-status-text').textContent]);
+  t('selector: six questions, nothing picked, no toolkit yet', await p.locator('#ps-questions input').count() === 6 && await p.locator('#ps-follow-card').isHidden() && await p.locator('#ps-open').isHidden());
+  await p.check('input[name="ps-q"][value="order"]');
+  t('selector: picking a question shows its follow up and a toolkit to open', await p.locator('#ps-follow-card').isVisible() && /RICE Scoring/.test(await p.textContent('#ps-result')) && await p.locator('#ps-open').isVisible());
+  t('selector: and saves at once', (await sel())[0] === 'saved' || (await sel())[0] === 'saving');
+  await p.check('input[name="ps-f"][value="date"]');
+  t('selector: a fixed date moves it to MoSCoW, and says why', /MoSCoW Scope Triage/.test(await p.textContent('#ps-result')) && /fixed date/.test(await p.textContent('#ps-result')));
+  await p.fill('#ps-context', 'Fake March release');
+  t('selector: typing shows Editing', (await sel())[0] === 'editing');
+  await p.fill('#ps-sayno', 'We are not adding the fake export');
+  t('selector: a note without a reason asks for one', /Add why/.test(await p.textContent('#ps-sayno-hint')));
+  await p.fill('#ps-sayno', 'We are not adding the fake export, because the date is fixed');
+  await p.locator('#ps-context').click(); await p.waitForTimeout(400);
+  t('selector: a reasoned note is called out as good', /Good/.test(await p.textContent('#ps-sayno-hint')));
+  t('selector: leaving the field saves it', (await sel()).join() === 'saved,Saved in this browser' && /fake export/.test(await p.evaluate(() => localStorage.getItem('pa_pmselector'))));
+  t('selector: nothing left to flag', /Nothing to flag/.test(await p.textContent('#ps-checks')));
+  await p.reload({ waitUntil: 'load' });
+  t('selector: the choice is still there after a reload', await p.isChecked('input[name="ps-f"][value="date"]') && await p.inputValue('#ps-context') === 'Fake March release');
+  await p.evaluate(() => { window.__set = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new Error('full'); }; });
+  await p.fill('#ps-context', 'Fake April release'); await p.locator('#ps-sayno').click(); await p.waitForTimeout(300);
+  t('selector: when the browser cannot save it offers Retry', (await sel())[0] === 'error' && await p.locator('#ps-retry').isVisible());
+  await p.evaluate(() => { Storage.prototype.setItem = window.__set; });
+  await p.click('#ps-retry'); await p.waitForTimeout(400);
+  t('selector: Retry saves', (await sel())[0] === 'saved' && /April/.test(await p.evaluate(() => localStorage.getItem('pa_pmselector'))));
+  await p.click('.dl-menu summary');
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-ps="md"]')]);
+  t('selector: Markdown export names the pick and the say no', /MoSCoW Scope Triage/.test(fs.readFileSync(await dl.path(), 'utf8')) && dl.suggestedFilename() === 'fake_april_release.md');
+  // the hand off: a new MoSCoW with the name and the say no filled in
+  await Promise.all([p.waitForNavigation(), p.click('#ps-open')]);
+  t('hand off: it opens the MoSCoW toolkit', /moscow-prioritization/.test(p.url()) && !/#q=/.test(p.url()));
+  t('hand off: the name becomes the title', await p.inputValue('#pk-title') === 'Fake April release');
+  t('hand off: the say no note lands in the decision', /because the date is fixed/.test(await p.locator('#pk-decision textarea').nth(1).inputValue()));
+  t('hand off: and it is saved', /Fake April release/.test(await p.evaluate(() => localStorage.getItem('pa_pmkit_moscow'))));
+  // with work already there, it asks first; saying no keeps the work
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('pa_pmkit_moscow')); s.l.items[0].name = 'Fake kept item'; localStorage.setItem('pa_pmkit_moscow', JSON.stringify(s)); });
+  await p.goto(base + '/which-framework', { waitUntil: 'load' });
+  await Promise.all([p.waitForNavigation(), p.click('#ps-open')]);
+  await p.waitForTimeout(300);
+  t('hand off: with work already there it asks on the page, and changes nothing yet', await p.locator('#pk-pick').isVisible() && /Fake kept item/.test(await p.evaluate(() => localStorage.getItem('pa_pmkit_moscow'))));
+  await p.click('[data-pk="pick-keep"]');
+  t('hand off: Keep the one I have keeps it', await p.locator('#pk-pick').count() === 0 && /Fake kept item/.test(await p.evaluate(() => localStorage.getItem('pa_pmkit_moscow'))) && await p.locator('[data-list="items"][data-i="0"][data-k="name"]').inputValue() === 'Fake kept item');
+  await p.goto(base + '/which-framework', { waitUntil: 'load' });
+  await Promise.all([p.waitForNavigation(), p.click('#ps-open')]);
+  await p.click('[data-pk="pick-new"]'); await p.waitForTimeout(400);
+  t('hand off: Start a new one replaces it with the answers', await p.inputValue('#pk-title') === 'Fake April release' && !/Fake kept item/.test(await p.evaluate(() => localStorage.getItem('pa_pmkit_moscow'))));
+  t('selector: no page errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
+for (const scheme of ['light', 'dark']) for (const w of [390, 768, 820, 1280]) {
+  const { ctx, p, errors } = await open('which-framework', { viewport: { width: w, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce' });
+  await p.check('input[name="ps-q"][value="dropoff"]'); await p.check('input[name="ps-f"][value="why"]'); await p.waitForTimeout(150);
+  const over = await p.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
+  t(`selector ${w} ${scheme}: no sideways scroll, no errors`, over <= 0 && errors.length === 0, 'over ' + over + ' ' + errors.join(' | '));
+  if (process.env.SHOTS && (w === 390 || w === 1280)) await p.screenshot({ path: process.env.SHOTS + '/ps-' + scheme + '-' + w + '.png', fullPage: true });
+  await ctx.close();
+}
+
 console.log('--- every toolkit at 390, 768, 820 and 1280, light and dark ---');
 for (const scheme of ['light', 'dark']) for (const [id, file] of KITS) for (const w of [390, 768, 820, 1280]) {
   const { ctx, p, errors } = await open(file, { viewport: { width: w, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce' });

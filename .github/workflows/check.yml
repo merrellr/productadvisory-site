@@ -37,6 +37,7 @@ jobs:
       - run: node tests/bbp.test.mjs
       - run: node tests/impact.test.mjs
       - run: node tests/pm-kits.test.mjs
+      - run: node tests/pm-selector.test.mjs
       - run: node tests/playbook-templates-core.test.mjs
 
   # The mobile bottom bar and layout at 390px, with 768px, 820px and 1280px regression checks: label clipping, horizontal

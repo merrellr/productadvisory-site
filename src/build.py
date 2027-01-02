@@ -49,7 +49,7 @@ def mark_new_tabs(html):
 
 
 PAGE_FILES = ("index", "services", "toolkits", "insights", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "preferences", "agreement", "subprocessors",
-              "rice-scoring", "moscow-prioritization", "kano-model", "aarrr-funnel", "jobs-to-be-done", "swot-analysis")
+              "rice-scoring", "moscow-prioritization", "kano-model", "aarrr-funnel", "jobs-to-be-done", "swot-analysis", "which-framework")
 
 
 def clean_links(html):
@@ -1410,7 +1410,8 @@ PMKIT_IDS = [k["id"] for k in PMKITS]
 
 def pmkits_nav(current):
     links = "".join(f'<a href="{k["file"]}.html"{" aria-current=\"page\"" if k["id"] == current else ""}>{k["short"]}</a>' for k in PMKITS)
-    return f'<nav class="tool-links tool-links-top pk-nav" aria-label="The six PM toolkits"><span>PM toolkits:</span>{links}</nav>'
+    pick = f'<a href="{PMSEL_FILE}.html"{" aria-current=\"page\"" if current == "selector" else ""}>Which one?</a>'
+    return f'<nav class="tool-links tool-links-top pk-nav" aria-label="The six PM toolkits"><span>PM toolkits:</span>{links}{pick}</nav>'
 
 
 def pmkit_art(k):
@@ -1425,12 +1426,97 @@ def pmkit_art(k):
             f'<rect class="hot pop" style="--d:.8s" x="212" y="226" width="56" height="22" rx="11"/></g></g></svg>')
 
 
+PMSEL_FILE = "which-framework"
+PMSEL_TITLE = "Which PM Framework? Question First Selector"
+PMSEL_DESC = ("Start from the question you are answering, not a framework name. A free guided selector picks RICE, MoSCoW, Kano, AARRR, "
+              "Jobs to Be Done or SWOT, says why and when not to, and records what you are saying no to.")
+
+
+def pmsel_page():
+    return f'''<header class="page-head">
+  <div class="wrap">
+    <div><div class="eyebrow">Free toolkit · Question first</div><h1>Which framework fits?</h1><p>Start from the question you are answering, not from a framework name. Pick the question, answer one follow up, and get the toolkit that fits, why, and when not to use it. Then write down what you are saying no to. No sign up, and nothing leaves your browser.</p>{pmkits_nav("selector")}</div>
+    <div class="art">{pmkit_art({"h1": "Which framework", "art": ("Which", "framework?")})}</div>
+  </div>
+</header>
+
+<section style="padding-top:28px">
+  <div class="wrap sc pk ps" id="pmsel">
+    <div class="sc-bar">
+      <div class="pk-titlebox">
+        <p class="pk-status" id="ps-status" data-s="idle" role="status"><span class="dot" aria-hidden="true"></span><span id="ps-status-text">Saves as you go</span> <button type="button" class="pk-retry" id="ps-retry" hidden>Retry</button></p>
+      </div>
+      <div class="sc-actions">
+        <button type="button" class="btn sm ghost" data-ps="share">Share a link</button>
+        <details class="dl-menu"><summary class="btn sm ghost">Export<span class="dl-caret" aria-hidden="true"></span></summary><div class="dl-pop">
+          <button type="button" data-ps="md"><b>Markdown</b><small>A .md file for docs, tickets and wikis</small></button>
+          <button type="button" data-ps="copy-md"><b>Copy as Markdown</b><small>Paste it straight into a doc or a chat</small></button>
+          <button type="button" data-ps="json"><b>JSON</b><small>The full choice, to open again here later</small></button>
+          <button type="button" data-ps="import"><b>Open a JSON file</b><small>Pick up a JSON export you saved</small></button>
+        </div></details>
+        <button type="button" class="btn sm ghost" data-ps="reset">Start over</button>
+      </div>
+      <input type="file" id="ps-file" accept="application/json,.json" hidden aria-label="Open a JSON export">
+      <p class="form-status pk-out" id="ps-out" role="status"></p>
+      <div class="sc-share" id="ps-share" hidden><label for="ps-share-url">Anyone with this link gets their own copy:</label><input id="ps-share-url" readonly><p class="form-status" id="ps-share-status" role="status"></p></div>
+    </div>
+
+    <div class="sc-grid">
+      <div>
+        <fieldset class="card sc-card ps-set">
+          <legend class="sc-step"><span class="num">1</span><span><span class="ps-h">What are you trying to decide?</span><span class="muted ps-sub">Pick the question closest to the one in front of you.</span></span></legend>
+          <div class="ps-opts" id="ps-questions"></div>
+        </fieldset>
+        <fieldset class="card sc-card ps-set" id="ps-follow-card" hidden>
+          <legend class="sc-step"><span class="num">2</span><span><span class="ps-h">One more question</span><span class="muted ps-sub" id="ps-follow-q"></span></span></legend>
+          <div class="ps-opts ps-opts-sm" id="ps-follow"></div>
+        </fieldset>
+        <div class="card sc-card" role="region" aria-labelledby="ps-res-h">
+          <div class="sc-step"><span class="num">3</span><div><h2 id="ps-res-h">The toolkit that fits</h2></div></div>
+          <div id="ps-result" aria-live="polite"></div>
+          <div class="btn-row"><a class="btn" id="ps-open" href="#" hidden>Open the toolkit</a></div>
+        </div>
+        <div class="card sc-card" role="region" aria-labelledby="ps-no-h">
+          <div class="sc-step"><span class="num">4</span><div><h2 id="ps-no-h">Name it, and say no</h2><p class="muted">Both go with you into the toolkit: the name as its title, and the say no note into its decision.</p></div></div>
+          <div class="pk-fields">
+            <div class="field"><label for="ps-context">The decision, in a few words</label><input id="ps-context" maxlength="100" placeholder="For example: Q3 onboarding bets"></div>
+            <div class="field"><label for="ps-sayno">What we are saying no to, and why</label><textarea id="ps-sayno" rows="4" maxlength="1000" aria-describedby="ps-sayno-hint" placeholder="For example: We are not building the partner portal this quarter, because only two customers asked for it."></textarea>
+              <p class="ps-hint" id="ps-sayno-hint" data-s="0"></p></div>
+          </div>
+          <div class="btn-row"><button type="button" class="btn sm ghost" data-ps="starter" id="ps-starter" hidden>Use a starter sentence</button></div>
+        </div>
+      </div>
+
+      <div class="sc-side">
+        <div class="card sc-card">
+          <h2 class="pk-side-h">Check these before you go</h2>
+          <ul class="tool-checks" id="ps-checks" aria-live="polite"></ul>
+        </div>
+        <div class="card tint sc-tips">
+          <h3>Why question first</h3>
+          <ul class="book-list">
+            <li><b>Frameworks answer questions.</b> Each one is built for one kind of decision. Using the wrong one gives a confident answer to a question nobody asked.</li>
+            <li><b>Say no out loud.</b> What you are not doing is the part people remember, and the part that stops the same debate next month.</li>
+            <li><b>One framework at a time.</b> If two fit, start with the one whose inputs you already have.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <nav class="card tool-more" aria-label="The six PM toolkits"><div><h3>Or go straight to a toolkit</h3><p class="muted">Same idea: no sign up, and nothing leaves your browser.</p></div><div class="tool-links">{"".join(f'<a href="{x["file"]}.html">{x["h1"]}</a>' for x in PMKITS)}<a href="toolkits.html">All toolkits</a></div></nav>
+  </div>
+</section>
+<script src="assets/js/save.js"></script>
+<script src="assets/js/pm-selector-core.js"></script>
+<script src="assets/js/pm-selector.js"></script>'''
+
+
 def pmkits_section():
     """The Toolkits page: the six framework toolkits, each a card that says the question it answers."""
     cards = "".join(f'<a class="card reveal pk-card" href="{k["file"]}.html" data-ask="{k["h1"]}: {escape(k["q"])}" data-kind="Toolkit" data-keywords="{k["short"].lower()} framework pm product management">'
                     f'<span class="eyebrow">{escape(k["q"])}</span><h3>{k["h1"]}</h3><p>{k["lede"].split(". ")[0]}.</p><span class="pk-card-go">Open it <span aria-hidden="true">→</span></span></a>' for k in PMKITS)
     return (f'<div id="frameworks" style="margin-top:56px"><div class="section-head reveal"><div class="eyebrow">Six core PM frameworks</div><h2>Pick the framework by the question you are asking</h2>'
             f'<p>Each one is interactive, with a worked example, a rubric, checks, AI drafting and critique prompts, and JSON, CSV and Markdown export. Free, no sign up.</p></div>'
+            f'<p class="reveal ps-lead"><a class="btn" href="{PMSEL_FILE}.html">Not sure which? Start from your question</a></p>'
             f'<div class="grid g3 pk-cards">{cards}</div></div>')
 
 
@@ -1518,11 +1604,16 @@ def pmkit_page(k):
 </section>
 <script src="assets/js/save.js"></script>
 <script src="assets/js/pm-kits-core.js"></script>
+<script src="assets/js/pm-selector-core.js"></script>
 <script src="assets/js/pm-kits.js"></script>'''
     return body
 
 
 def pm_kits():
+    write(PMSEL_FILE + ".html", page(PMSEL_FILE + ".html", PMSEL_TITLE, PMSEL_DESC, pmsel_page(),
+          extra_head=ld({"@type": "WebApplication", "name": PMSEL_TITLE, "url": SITE + PMSEL_FILE, "applicationCategory": "BusinessApplication",
+                         "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                         "description": PMSEL_DESC, "publisher": ORG}, crumbs=[("Toolkits", "toolkits"), ("Which framework", PMSEL_FILE)]), image=og("toolkits")))
     for k in PMKITS:
         write(k["file"] + ".html", page(k["file"] + ".html", k["title"], k["desc"], pmkit_page(k),
               extra_head=ld({"@type": "WebApplication", "name": k["title"], "url": SITE + k["file"], "applicationCategory": "BusinessApplication",
@@ -2745,7 +2836,7 @@ def sitemap():
     pages = [("", PAGES_UPDATED), ("services", PAGES_UPDATED), ("toolkits", PAGES_UPDATED), ("insights", max(newest, PAGES_UPDATED))] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in arts] + \
             [(p, BOOK_UPDATED) for p in playbook.sitemap_paths()] + \
             [(p, PAGES_UPDATED) for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "agreement", "subprocessors")] + \
-            [(k["file"], PAGES_UPDATED) for k in PMKITS]
+            [(k["file"], PAGES_UPDATED) for k in PMKITS] + [(PMSEL_FILE, PAGES_UPDATED)]
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
@@ -2754,6 +2845,7 @@ def sitemap():
 def llms():
     """llms.txt: a plain summary of the site for AI assistants (llmstxt.org), rebuilt from the same content as the pages."""
     PMKITS_LLMS = "\n".join(f"- [{x['title']}]({SITE}{x['file']}): {x['lede']} Use it when the question is: {x['q']}" for x in PMKITS)
+    PMKITS_LLMS += f"\n- [{PMSEL_TITLE}]({SITE}{PMSEL_FILE}): {PMSEL_DESC}"
     svc = "\n".join(f"- [{t}]({SITE}services#{i}): {fw[0].lower() + fw[1:]}" for i, _, t, fw, *_ in SERVICES)
     pk = ", ".join(t for _, _, t, _, _ in PACKAGES)
     arts = "\n".join(f"- [{a['title']}]({SITE}insights/{a['slug']}): {a['dek']}" for a in published() if a.get("body"))

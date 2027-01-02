@@ -53,6 +53,23 @@
     else { setStatus("editing", "Editing"); saveTimer = setTimeout(persist, 2500); }
   }
 
+  function usePick(pick) {
+    state = C.blank(KIT); state.title = pick.title; state.d.sayNo = pick.sayNo;
+    dirty = true; persist(); track("pmkit_from_selector");
+  }
+  function offerPick(pick) {
+    var box = document.createElement("div");
+    box.className = "card pk-pick"; box.id = "pk-pick"; box.setAttribute("role", "region"); box.setAttribute("aria-label", "Answers from the framework selector");
+    box.innerHTML = "<p><b>You came from the framework selector" + (pick.title ? " with " + esc(pick.title) : "") + ".</b> You already have a " + esc(kit.noun) + " in this browser.</p>" +
+      '<div class="btn-row"><button type="button" class="btn sm" data-pk="pick-new">Start a new one with my answers</button><button type="button" class="btn sm ghost" data-pk="pick-keep">Keep the one I have</button></div>';
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.getAttribute("data-pk") === "pick-new") { if (window.PASave) PASave.forget(KIT); usePick(pick); paintAll(); $("#pk-title").focus(); }
+      box.remove();
+    });
+    root.insertBefore(box, root.firstChild);
+  }
+
   /* ---------------------------------------------------------------- load: a shared link, else this browser, else blank */
   function load() {
     var h = window.PASave ? PASave.readHash("k") : null, shared = h ? C.decode(KIT, h.data) : null, saved = null;
@@ -65,6 +82,11 @@
         track("pmkit_open_shared"); return;
       }
     }
+    // from the Question First selector: a new one, with its name and the say no note filled in
+    var qh = !shared && window.PASave ? PASave.readHash("q") : null, pick = qh && window.PMSelectorCore ? PMSelectorCore.readHandoff(qh.data) : null;
+    if (qh) history.replaceState(null, "", location.pathname + location.search);
+    if (pick && (!saved || !C.hasWork(saved))) { usePick(pick); return; }
+    if (pick) offerPick(pick);   // work is already here: ask on the page, not in a dialog
     state = saved || (window.PASave && PASave.start === "example" ? C.fromExample(KIT) : C.blank(KIT));
     setStatus(saved ? "saved" : "idle", saved ? (EMBED ? "Saved" : "Saved in this browser") : "Saves as you go");
   }
