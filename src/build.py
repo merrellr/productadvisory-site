@@ -48,7 +48,8 @@ def mark_new_tabs(html):
     return re.sub(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)</a>', fix, html, flags=re.S)
 
 
-PAGE_FILES = ("index", "services", "toolkits", "insights", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "preferences", "agreement", "subprocessors")
+PAGE_FILES = ("index", "services", "toolkits", "insights", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "preferences", "agreement", "subprocessors",
+              "rice-scoring", "moscow-prioritization", "kano-model", "aarrr-funnel", "jobs-to-be-done", "swot-analysis")
 
 
 def clean_links(html):
@@ -612,6 +613,7 @@ def toolkits():
     <div class="section-head reveal"><div class="eyebrow">Find your starting point</div><h2>Where are you today?</h2><p>Pick one and the tools that fit you are highlighted. Showing tools for: <b data-lens-label>Everyone</b>. Click again to show all.</p></div>
     {level_picker()}
     <div style="margin-top:28px">{tools}</div>
+    {pmkits_section()}
     <div id="coming-soon" style="margin-top:56px">
       <div class="section-head reveal" data-ask="Toolkits coming soon: next in line" data-kind="Toolkit" data-keywords="new tools roadmap planned next vote upcoming">
         <div class="eyebrow">Coming soon</div>
@@ -1324,6 +1326,209 @@ def playbook_templates():
                          "isBasedOn": {"@type": "Book", "name": playbook.TITLE, "url": SITE + playbook.LANDING},
                          "publisher": ORG}, crumbs=[("Toolkits", "toolkits"), ("Playbook Templates", "playbook-templates")]),
           image=f"{playbook.ASSETS}/cover-og.jpg"))
+
+
+# ---------------------------------------------------------------- the six PM framework toolkits
+# One page per framework, all drawn by assets/js/pm-kits.js from pm-kits-core.js (where the fields, scoring, rubric,
+# checks and worked examples live). PMKITS is the content around the tool: how it works and how to use it well.
+PMKITS = [
+    {"id": "rice", "q": "Which should we build first?", "file": "rice-scoring", "h1": "RICE Scoring", "short": "RICE",
+     "title": "RICE Scoring Calculator", "desc": "Free interactive RICE scoring calculator: rank initiatives by reach, impact, confidence and effort, check the ranking against a rubric, and export JSON, CSV or Markdown.",
+     "lede": "Rank initiatives by how many people they reach, how much they help each one, how sure you are, and how much work they take. The order becomes a number you can defend.",
+     "formula": "<b>Reach</b> × <b>Impact</b> × <b>Confidence</b> ÷ <b>Effort</b>",
+     "how": [("Reach", "How many people it touches in one period, such as customers per quarter. Use the same unit for every row."),
+             ("Impact", "How much it helps each of them: 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal."),
+             ("Confidence", "How sure you are of the other numbers: 100% measured, 80% well supported, 50% a guess."),
+             ("Effort", "The work it takes, in person months, across every role involved.")],
+     "tips": [("Score many similar items.", "RICE shines when you compare a backlog of comparable ideas in one product area."),
+              ("Say where numbers came from.", "The evidence column is what makes a score trustworthy in the review."),
+              ("Treat low confidence as a bet.", "A high score on 50% confidence is a reason to test, not to build.")],
+     "art": ("RICE", "Scoring")},
+    {"id": "moscow", "q": "What fits before the deadline?", "file": "moscow-prioritization", "h1": "MoSCoW Scope Triage", "short": "MoSCoW",
+     "title": "MoSCoW Prioritization Tool", "desc": "Free interactive MoSCoW prioritization tool: sort scope into must, should, could and won't have, check the musts fit your real capacity, and export the plan.",
+     "lede": "Sort a release into must have, should have, could have and won't have this time, then check that the musts fit the time you really have.",
+     "formula": "<b>Musts</b> at or under about <b>60%</b> of real capacity",
+     "how": [("Must have", "Without it the release fails or cannot ship. If nothing breaks without it, it is not a must."),
+             ("Should have", "Important and painful to leave out, but there is a workaround."),
+             ("Could have", "Nice to have. The first to go when time runs short."),
+             ("Won't have this time", "Agreed to be out of this release. Writing it down stops it creeping back in.")],
+     "tips": [("Start from real capacity.", "Take out holidays, support and meetings before you fill the lanes."),
+              ("Challenge every must.", "Ask what breaks without it; keep the answer in the why column."),
+              ("Keep the won't list.", "It is the record you point to when someone asks why it is missing.")],
+     "art": ("MoSCoW", "Triage")},
+    {"id": "kano", "q": "Is this a must have or a delighter?", "file": "kano-model", "h1": "Kano Model", "short": "Kano",
+     "title": "Kano Model Analysis Tool", "desc": "Free interactive Kano model tool: classify features from paired customer answers into must haves, performance features and delighters, with satisfaction scores and exports.",
+     "lede": "Ask customers two questions about each feature, then classify it as a must have, a performance feature, a delighter, or something nobody cares about.",
+     "formula": "Two questions per feature: <b>if it has it</b> and <b>if it does not</b>",
+     "how": [("Ask in pairs", "How would you feel if the product had this? And if it did not? Each answer is one of five: like it, expect it, neutral, can live with it, dislike it."),
+             ("Classify each pair", "The two answers together give one class. Count this answer does it for you, one response at a time, or enter counts you tallied elsewhere."),
+             ("Read the classes", "Must haves cause unhappiness when missing. Performance features please more the better they are. Delighters win people over but are not expected."),
+             ("Watch the odd ones", "Reverse means people would rather not have it. Questionable means the answers contradict each other, often a confusing question.")],
+     "tips": [("Ask one segment at a time.", "A delighter for new users can be a must have for experts."),
+              ("Get five answers or more.", "Below that, one person can swing the class."),
+              ("Protect must haves first.", "A delighter cannot make up for a missing basic.")],
+     "art": ("Kano", "Model")},
+    {"id": "aarrr", "q": "Where are people dropping off?", "file": "aarrr-funnel", "h1": "AARRR Funnel", "short": "AARRR",
+     "title": "AARRR Funnel Diagnostic", "desc": "Free interactive AARRR funnel diagnostic: count acquisition, activation, retention, referral and revenue, find the biggest drop off and plan a measurable experiment.",
+     "lede": "Count acquisition, activation, retention, referral and revenue, find where the most people drop off, and plan one experiment to fix it.",
+     "formula": "Fix the <b>biggest leak</b> before you pour in more people",
+     "how": [("Acquisition", "People who arrive and sign up, start a trial or otherwise enter."),
+             ("Activation", "People who reach the first real value, such as connecting data or finishing setup."),
+             ("Retention", "People who come back and keep using it, over a period you name."),
+             ("Referral and revenue", "Retained people who invite others, and those who pay. Both are measured against retention.")],
+     "tips": [("Define every stage.", "Write down exactly what counts, so two people count the same thing."),
+              ("Use one period.", "Counts from different weeks make the rates meaningless."),
+              ("One leak, one experiment.", "Pick the biggest drop, decide what result you need, and give it an owner.")],
+     "art": ("AARRR", "Funnel")},
+    {"id": "jtbd", "q": "What job are we really solving?", "file": "jobs-to-be-done", "h1": "Jobs to Be Done", "short": "JTBD",
+     "title": "Jobs to Be Done Canvas", "desc": "Free interactive Jobs to Be Done canvas: write the job statement, map the forces for and against switching, rank desired outcomes by opportunity and export it.",
+     "lede": "Write the job your customer is trying to get done in their own words, map what pushes them to switch and what holds them back, and rank the outcomes that matter most.",
+     "formula": "When <b>situation</b>, I want to <b>motivation</b>, so I can <b>outcome</b>",
+     "how": [("The job statement", "The situation that starts the job, what they are trying to get done, and the result they care about. No product, feature or screen in it."),
+             ("Forces of progress", "Push of the current situation and pull of a better way move people to switch. Anxiety about the new way and habit of the present hold them back."),
+             ("Desired outcomes", "What would make the job go better, starting with a direction such as reduce or increase."),
+             ("Opportunity", "Rate each outcome for importance and for how satisfied people are today. Important and poorly served comes first.")],
+     "tips": [("Use their words.", "Write the job the way customers describe it in interviews."),
+              ("Map the forces against.", "Anxiety and habit are why good products lose; plan for them."),
+              ("Stay solution free.", "A job that names your product stops being true when you change the product.")],
+     "art": ("Jobs to", "Be Done")},
+    {"id": "swot", "q": "Go or no go?", "file": "swot-analysis", "h1": "SWOT Analysis", "short": "SWOT",
+     "title": "SWOT Analysis Tool", "desc": "Free interactive SWOT analysis tool: list strengths, weaknesses, opportunities and threats with evidence, pair them into strategies with owners and make a go or no go call.",
+     "lede": "List strengths, weaknesses, opportunities and threats with the evidence behind each, then pair them into strategies with owners and make the go or no go call.",
+     "formula": "Inside: <b>strengths</b> and <b>weaknesses</b>. Outside: <b>opportunities</b> and <b>threats</b>",
+     "how": [("Strengths and weaknesses", "What your team, product and company do well or poorly today. These are inside your control."),
+             ("Opportunities and threats", "What is happening in the market, with customers, rivals or rules. These are outside your control."),
+             ("Evidence", "A number, a quote or a source for each item, so the list is more than opinion."),
+             ("Strategies", "Pair the boxes: use a strength to take an opportunity, fix a weakness a threat exposes, and so on. Each strategy gets an owner.")],
+     "tips": [("Keep inside and outside apart.", "The market is never a strength; your response to it might be."),
+              ("Evidence over adjectives.", "Measured beats impressive."),
+              ("End with a call.", "A SWOT that does not lead to a decision was a brainstorm.")],
+     "art": ("SWOT", "Analysis")},
+]
+PMKIT_IDS = [k["id"] for k in PMKITS]
+
+
+def pmkits_nav(current):
+    links = "".join(f'<a href="{k["file"]}.html"{" aria-current=\"page\"" if k["id"] == current else ""}>{k["short"]}</a>' for k in PMKITS)
+    return f'<nav class="tool-links tool-links-top pk-nav" aria-label="The six PM toolkits"><span>PM toolkits:</span>{links}</nav>'
+
+
+def pmkit_art(k):
+    """The page head picture: one framework card, with a few rows and a score chip."""
+    t1, t2 = k["art"]
+    rows = "".join(f'<rect class="tf-bar" x="132" y="{128 + 26 * i}" width="{136 - 22 * i}" height="11" rx="5.5"/>' for i in range(4))
+    return (f'<svg class="net art-toolkit art-tool" viewBox="0 0 400 300" role="img" aria-label="A {escape(k["h1"])} card">'
+            f'<g class="pulled rise" style="--d:.2s"><g transform="rotate(3 200 150)">'
+            f'<rect class="card-face" x="112" y="34" width="176" height="232" rx="12"/>'
+            f'<rect class="doc-band" x="132" y="52" width="30" height="6" rx="3"/>'
+            f'<text class="lbl tf-title" x="132" y="82">{t1}</text><text class="lbl tf-title" x="132" y="102">{t2}</text>{rows}'
+            f'<rect class="hot pop" style="--d:.8s" x="212" y="226" width="56" height="22" rx="11"/></g></g></svg>')
+
+
+def pmkits_section():
+    """The Toolkits page: the six framework toolkits, each a card that says the question it answers."""
+    cards = "".join(f'<a class="card reveal pk-card" href="{k["file"]}.html" data-ask="{k["h1"]}: {escape(k["q"])}" data-kind="Toolkit" data-keywords="{k["short"].lower()} framework pm product management">'
+                    f'<span class="eyebrow">{escape(k["q"])}</span><h3>{k["h1"]}</h3><p>{k["lede"].split(". ")[0]}.</p><span class="pk-card-go">Open it <span aria-hidden="true">→</span></span></a>' for k in PMKITS)
+    return (f'<div id="frameworks" style="margin-top:56px"><div class="section-head reveal"><div class="eyebrow">Six core PM frameworks</div><h2>Pick the framework by the question you are asking</h2>'
+            f'<p>Each one is interactive, with a worked example, a rubric, checks, AI drafting and critique prompts, and JSON, CSV and Markdown export. Free, no sign up.</p></div>'
+            f'<div class="grid g3 pk-cards">{cards}</div></div>')
+
+
+def pmkit_page(k):
+    kid = k["id"]
+    how = "".join(f'<div class="uc-q"><b>{n}</b><p>{d}</p></div>' for n, d in k["how"])
+    tips = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in k["tips"])
+    others = "".join(f'<a href="{x["file"]}.html">{x["h1"]}</a>' for x in PMKITS if x["id"] != kid)
+    body = f'''<header class="page-head">
+  <div class="wrap">
+    <div><div class="eyebrow">Free toolkit · Interactive</div><h1>{k["h1"]}</h1><p>{k["lede"]} No sign up, and nothing leaves your browser.</p>{pmkits_nav(kid)}</div>
+    <div class="art">{pmkit_art(k)}</div>
+  </div>
+</header>
+
+<section style="padding-top:28px">
+  <div class="wrap sc pk" id="pmkit" data-kit="{kid}">
+    <div class="sc-bar">
+      <div class="pk-titlebox">
+        <div class="field sc-title"><label for="pk-title">Name this work</label><input id="pk-title" maxlength="100" placeholder="For example: Q3 planning"></div>
+        <p class="pk-status" id="pk-status" data-s="idle" role="status"><span class="dot" aria-hidden="true"></span><span id="pk-status-text">Saves as you go</span> <button type="button" class="pk-retry" id="pk-retry" hidden>Retry</button></p>
+      </div>
+      <div class="sc-actions">
+        <button type="button" class="btn sm" data-pk="save" title="Keep it in your free Product Advisory Learning account">Save to my account</button>
+        <button type="button" class="btn sm ghost" data-pk="share">Share a link</button>
+        <details class="dl-menu"><summary class="btn sm ghost">Export<span class="dl-caret" aria-hidden="true"></span></summary><div class="dl-pop">
+          <button type="button" data-pk="md"><b>Markdown</b><small>A .md file for docs, tickets and wikis</small></button>
+          <button type="button" data-pk="copy-md"><b>Copy as Markdown</b><small>Paste it straight into a doc or a chat</small></button>
+          <button type="button" data-pk="csv"><b>CSV</b><small>Opens in Excel or Google Sheets</small></button>
+          <button type="button" data-pk="json"><b>JSON</b><small>The full work, to open again here later</small></button>
+          <button type="button" data-pk="import"><b>Open a JSON file</b><small>Pick up a JSON export you saved</small></button>
+          <button type="button" data-pk="print"><b>PDF</b><small>Print it, or choose Save as PDF</small></button>
+        </div></details>
+        <button type="button" class="btn sm ghost" data-pk="reset">Start over</button>
+      </div>
+      <input type="file" id="pk-file" accept="application/json,.json" hidden aria-label="Open a JSON export">
+      <p class="form-status pk-out" id="pk-out" role="status"></p>
+      <div class="sc-share" id="pk-share" hidden><label for="pk-share-url">Anyone with this link gets their own copy:</label><input id="pk-share-url" readonly><p class="form-status" id="pk-share-status" role="status"></p></div>
+    </div>
+
+    <div class="sc-grid">
+      <div>
+        <div class="card sc-card">
+          <div class="sc-step"><span class="num">1</span><div><h2>How it works</h2><p class="muted">Use it when the question is: <b>{escape(k["q"])}</b></p></div></div>
+          <p class="sc-formula">{k["formula"]}</p>
+          <div class="uc-guide pk-guide">{how}</div>
+          <div class="btn-row"><button type="button" class="btn sm ghost" data-pk="example">Load the worked example</button></div>
+        </div>
+        <div class="card sc-card" role="region" aria-labelledby="pk-in-h">
+          <div class="sc-step"><span class="num">2</span><div><h2 id="pk-in-h">Fill it in</h2><p class="muted">Results and checks update as you type. Your work saves when you leave a field.</p></div></div>
+          <div class="pk-fields" id="pk-fields"></div>
+          <div id="pk-lists"></div>
+        </div>
+        <div class="card sc-card" role="region" aria-labelledby="pk-dec-h">
+          <div class="sc-step"><span class="num">3</span><div><h2 id="pk-dec-h">Decide, and say no</h2><p class="muted">Every framework ends in a call. Write what you will do, and what you are saying no to and why.</p></div></div>
+          <div class="pk-fields pk-decision" id="pk-decision"></div>
+        </div>
+      </div>
+
+      <div class="sc-side">
+        <div class="card sc-card sc-results-card">
+          <h2 class="pk-side-h">Results</h2>
+          <div id="pk-results" aria-live="polite"></div>
+        </div>
+        <div class="card sc-card">
+          <div class="pk-side-top"><h2 class="pk-side-h">Rubric</h2><span class="pk-level" id="pk-level"></span></div>
+          <ul class="pk-rubric" id="pk-rubric"></ul>
+          <h3 class="tool-checks-h">Check these before you commit</h3>
+          <ul class="tool-checks" id="pk-checks" aria-live="polite"></ul>
+        </div>
+        <div class="card sc-card pk-ai">
+          <h2 class="pk-side-h">Draft or critique with AI</h2>
+          <p class="muted">Copies a prompt with your work and this rubric in it. Paste it into Compass in Product Advisory Learning or any assistant you use. Nothing is sent until you paste it.</p>
+          <div class="btn-row"><button type="button" class="btn sm" data-pk="draft">Copy a drafting prompt</button><button type="button" class="btn sm ghost" data-pk="critique">Copy a critique prompt</button></div>
+          <p class="form-status" id="pk-ai-out" role="status"></p>
+        </div>
+        <div class="card tint sc-tips">
+          <h3>Make it stick</h3>
+          <ul class="book-list">{tips}</ul>
+        </div>
+      </div>
+    </div>
+    <nav class="card tool-more" aria-label="The other PM toolkits"><div><h3>Try another PM toolkit</h3><p class="muted">Same idea: no sign up, and nothing leaves your browser.</p></div><div class="tool-links">{others}<a href="toolkits.html">All toolkits</a></div></nav>
+  </div>
+</section>
+<script src="assets/js/save.js"></script>
+<script src="assets/js/pm-kits-core.js"></script>
+<script src="assets/js/pm-kits.js"></script>'''
+    return body
+
+
+def pm_kits():
+    for k in PMKITS:
+        write(k["file"] + ".html", page(k["file"] + ".html", k["title"], k["desc"], pmkit_page(k),
+              extra_head=ld({"@type": "WebApplication", "name": k["title"], "url": SITE + k["file"], "applicationCategory": "BusinessApplication",
+                             "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                             "description": k["desc"], "featureList": ["Interactive calculator and canvas", "Rubric and checks", "Worked example", "AI drafting and critique prompts", "JSON, CSV and Markdown export"],
+                             "publisher": ORG}, crumbs=[("Toolkits", "toolkits"), (k["h1"], k["file"])]), image=og("toolkits")))
 
 
 # The interactive tools, for the quick links on each tool page.
@@ -2539,7 +2744,8 @@ def sitemap():
     newest = max((a.get("updated") or a["date"] for a in arts), default="")
     pages = [("", PAGES_UPDATED), ("services", PAGES_UPDATED), ("toolkits", PAGES_UPDATED), ("insights", max(newest, PAGES_UPDATED))] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in arts] + \
             [(p, BOOK_UPDATED) for p in playbook.sitemap_paths()] + \
-            [(p, PAGES_UPDATED) for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "agreement", "subprocessors")]
+            [(p, PAGES_UPDATED) for p in ("listen", "about", "contact", "book", "scorecard", "ai-use-cases", "build-buy-partner", "impact-score", "ai-readiness", "playbook-templates", "agreement", "subprocessors")] + \
+            [(k["file"], PAGES_UPDATED) for k in PMKITS]
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
@@ -2547,6 +2753,7 @@ def sitemap():
 
 def llms():
     """llms.txt: a plain summary of the site for AI assistants (llmstxt.org), rebuilt from the same content as the pages."""
+    PMKITS_LLMS = "\n".join(f"- [{x['title']}]({SITE}{x['file']}): {x['lede']} Use it when the question is: {x['q']}" for x in PMKITS)
     svc = "\n".join(f"- [{t}]({SITE}services#{i}): {fw[0].lower() + fw[1:]}" for i, _, t, fw, *_ in SERVICES)
     pk = ", ".join(t for _, _, t, _, _ in PACKAGES)
     arts = "\n".join(f"- [{a['title']}]({SITE}insights/{a['slug']}): {a['dek']}" for a in published() if a.get("body"))
@@ -2563,6 +2770,7 @@ def llms():
 - [Toolkits]({SITE}toolkits): free interactive decision tools, with fillable PDF, Google Sheet and Excel versions of the decision templates.
 - [Build, Buy, or Partner Decision Matrix]({SITE}build-buy-partner): a free interactive tool that scores build, buy and partner against ten weighted criteria, compares the three year cost, and records the decision with its risks and tripwires.
 - [Organizational Impact Score]({SITE}impact-score): a free interactive tool that rates initiatives against weighted KPIs, adjusts for confidence, and suggests an action for each: do now, big bet, quick win or revisit.
+{PMKITS_LLMS}
 - [Feature Prioritization Scorecard]({SITE}scorecard): a free interactive tool that ranks features with weighted scoring or RICE and compares the two rankings side by side.
 - [AI Use Case Prioritization]({SITE}ai-use-cases): a free interactive tool that scores AI ideas on value, data readiness, cost, team readiness and risk, maps them by value and feasibility, and names the first pilot to run.
 - [AI Readiness Checklist]({SITE}ai-readiness): a free interactive checklist of 24 statements across strategy, data, people, use cases, tools and guardrails, with a readiness score and the next three moves.
@@ -2703,7 +2911,7 @@ def toolkit_zip_label():
 def build_all():
     check_search_pages()
     toolkit_zip()
-    home(); services(); toolkits(); insights(); about(); contact(); book(); scorecard(); ai_use_cases(); build_buy_partner(); impact_score(); ai_readiness(); playbook_templates(); playbook_templates_core(); preferences(); legal(); notfound(); old_redirects(); sitemap(); llms(); podcast(); episodes_json(); listen_page()
+    home(); services(); toolkits(); insights(); about(); contact(); book(); scorecard(); ai_use_cases(); build_buy_partner(); impact_score(); pm_kits(); ai_readiness(); playbook_templates(); playbook_templates_core(); preferences(); legal(); notfound(); old_redirects(); sitemap(); llms(); podcast(); episodes_json(); listen_page()
     playbook.build(page, write, ld, ORG, SITE, cta_band, published(),
                    tools={"player": audio_player, "minutes": listen_minutes, "clock": clock, "fmt_icon": fmt_icon}, xml_escape=escape)
 
