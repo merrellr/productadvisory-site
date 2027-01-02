@@ -64,6 +64,9 @@ const md = S.toMarkdown(full);
 t('Markdown has the question, the pick, when not to use it and the say no', md.startsWith('# Fake March release') && md.includes('## Recommended toolkit: MoSCoW Scope Triage') && md.includes('When not to use it') && md.includes('## What we are saying no to, and why'));
 t('JSON reads back in', JSON.stringify(S.fromJSON(S.toJSON(full))) === JSON.stringify(full));
 t('JSON from a toolkit is refused', S.fromJSON(K.toJSON(K.fromExample('rice'))) === null && S.fromJSON('{bad') === null);
+const csv = S.toCSV(full);
+t('CSV for My Toolkits: the decision, the question, the pick and the say no', /^Question First framework selector,/.test(csv) && /Fake March release/.test(csv) && /Recommended toolkit,MoSCoW Scope Triage/.test(csv) && /What we are saying no to, and why/.test(csv), csv);
+t('CSV quotes commas', /"Fake, with a comma"/.test(S.toCSV(S.normalize(Object.assign({}, full, { context: 'Fake, with a comma' })))));
 t('the summary names the pick', S.summary(full) === 'Fake March release: MoSCoW Scope Triage, with a say no');
 
 console.log(`\n${pass} passed, ${fail} failed`);

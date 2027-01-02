@@ -1447,6 +1447,7 @@ def pmsel_page():
         <p class="pk-status" id="ps-status" data-s="idle" role="status"><span class="dot" aria-hidden="true"></span><span id="ps-status-text">Saves as you go</span> <button type="button" class="pk-retry" id="ps-retry" hidden>Retry</button></p>
       </div>
       <div class="sc-actions">
+        <button type="button" class="btn sm" data-ps="save" title="Keep it in your free Product Advisory Learning account">Save to my account</button>
         <button type="button" class="btn sm ghost" data-ps="share">Share a link</button>
         <details class="dl-menu"><summary class="btn sm ghost">Export<span class="dl-caret" aria-hidden="true"></span></summary><div class="dl-pop">
           <button type="button" data-ps="md"><b>Markdown</b><small>A .md file for docs, tickets and wikis</small></button>

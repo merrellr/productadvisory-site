@@ -5,7 +5,7 @@
   "use strict";
   var C = window.PMSelectorCore, root = document.getElementById("pmsel");
   if (!C || !root) return;
-  var KEY = "pa_pmselector";
+  var KEY = "pa_pmselector", TOOL = "selector", EMBED = !!(window.PASave && PASave.embedded);
   var $ = function (sel) { return root.querySelector(sel); };
   var state, dirty = false, saveTimer = 0;
 
@@ -27,6 +27,9 @@
     if (!dirty) return;
     setStatus("saving", "Saving…");
     var data = JSON.stringify(state), ok = true;
+    // inside Learning's My Toolkits, each change goes to the account there instead of this browser
+    if (window.PASave) PASave.changed(TOOL, function () { return { data: C.encode(state), title: state.context, summary: C.summary(state) }; });
+    if (EMBED) { dirty = false; setStatus("saved", "Saved"); return; }
     try { localStorage.setItem(KEY, data); ok = localStorage.getItem(KEY) === data; } catch (e) { ok = false; }
     if (ok) { dirty = false; setTimeout(function () { if (!dirty) setStatus("saved", "Saved in this browser"); }, 250); }
     else setStatus("error", "Couldn't save in this browser");
@@ -39,15 +42,18 @@
   }
   function load() {
     var h = window.PASave ? PASave.readHash("s") : null, shared = h ? C.decode(h.data) : null, saved = null;
-    try { var raw = localStorage.getItem(KEY); saved = raw ? C.normalize(JSON.parse(raw)) : null; } catch (e) { saved = null; }
+    try { var raw = window.PASave ? PASave.store(KEY) : localStorage.getItem(KEY); saved = raw ? C.normalize(JSON.parse(raw)) : null; } catch (e) { saved = null; }
     if (shared) {
       history.replaceState(null, "", location.pathname + location.search);
       if (!saved || !C.hasWork(saved) || window.confirm("Open the shared framework choice? It replaces the one saved in this browser.")) {
-        state = shared; dirty = true; persist(); return;
+        state = shared; dirty = true; persist();
+        // opened from My Toolkits: the next Save to my account updates that copy
+        if (window.PASave) { PASave.remember(TOOL, h.doc); if (PASave.noteShared) PASave.noteShared(root, '[data-ps="save"]', h.doc); }
+        return;
       }
     }
     state = saved || C.blank();
-    setStatus(saved ? "saved" : "idle", saved ? "Saved in this browser" : "Saves as you go");
+    setStatus(saved ? "saved" : "idle", saved ? (EMBED ? "Saved" : "Saved in this browser") : "Saves as you go");
   }
 
   /* ---------------------------------------------------------------- painting */
@@ -136,6 +142,7 @@
       state.sayNo = C.SAY_NO_STARTER[r.kit]; $("#ps-sayno").value = state.sayNo; paintNote(); paintChecks(); paintResult(); touched(true);
       $("#ps-sayno").focus(); return;
     }
+    if (act === "save") { persist(); if (window.PASave) PASave.go(TOOL, C.encode(state), state.context || "Which framework", C.summary(state)); track("pmselector_save"); return; }
     if (act === "share") {
       var url = location.origin + location.pathname + "#s=" + C.encode(state), input = $("#ps-share-url");
       input.value = url; $("#ps-share").hidden = false; input.select();

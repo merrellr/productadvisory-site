@@ -166,6 +166,14 @@
   function fromJSON(text) {
     try { var o = JSON.parse(text); var w = o && o.toolkit === "Question First framework selector" ? o.work : null; return w && w.v === 1 ? normalize(w) : null; } catch (e) { return null; }
   }
+  // For My Toolkits in Learning (its download as CSV): the choice as rows
+  function toCSV(s) {
+    var r = recommend(s), q = BY_ID[s.q], o = q ? q.follow.opts.filter(function (x) { return x.id === s.f; })[0] : null;
+    var cell = function (v) { var t = v == null ? "" : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    return [["Question First framework selector", ""], ["The decision", s.context], ["The question", q ? q.label : ""], [q ? q.follow.q : "Follow up", o ? o.label : ""],
+      ["Recommended toolkit", r ? r.name : ""], ["Why this one", r ? r.reason || r.why : ""], ["What we are saying no to, and why", s.sayNo]]
+      .map(function (row) { return row.map(cell).join(","); }).join("\r\n") + "\r\n";
+  }
   function summary(s) {
     var r = recommend(s);
     return r ? (s.context ? s.context + ": " : "") + r.name + (sayNoScore(s) === 2 ? ", with a say no" : "") : "No question picked yet";
@@ -173,7 +181,7 @@
 
   var api = { QUESTIONS: QUESTIONS, FIT: FIT, KIT_FILE: KIT_FILE, KIT_NAME: KIT_NAME, KIT_SHORT: KIT_SHORT, SAY_NO_STARTER: SAY_NO_STARTER,
     blank: blank, normalize: normalize, hasWork: hasWork, recommend: recommend, sayNoScore: sayNoScore, checks: checks,
-    handoff: handoff, readHandoff: readHandoff, encode: encode, decode: decode, toMarkdown: toMarkdown, toJSON: toJSON, fromJSON: fromJSON, summary: summary };
+    handoff: handoff, readHandoff: readHandoff, encode: encode, decode: decode, toMarkdown: toMarkdown, toCSV: toCSV, toJSON: toJSON, fromJSON: fromJSON, summary: summary };
   root.PMSelectorCore = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

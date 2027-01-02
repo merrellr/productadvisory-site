@@ -179,6 +179,11 @@ console.log('--- the Question First selector, and its hand off to a toolkit ---'
   await p.evaluate(() => { Storage.prototype.setItem = window.__set; });
   await p.click('#ps-retry'); await p.waitForTimeout(400);
   t('selector: Retry saves', (await sel())[0] === 'saved' && /April/.test(await p.evaluate(() => localStorage.getItem('pa_pmselector'))));
+  // Save to my account hands the choice to Learning's My Toolkits, as the selector
+  await p.evaluate(() => { window.__go = null; PASave.go = function () { window.__go = [].slice.call(arguments); }; });
+  await p.click('[data-ps="save"]');
+  const go = await p.evaluate(() => window.__go && [window.__go[0], window.__go[2], window.__go[3], PMSelectorCore.decode(window.__go[1]).context]);
+  t('selector: Save to my account hands it to My Toolkits with its name and summary', go && go[0] === 'selector' && go[1] === 'Fake April release' && /MoSCoW/.test(go[2]) && go[3] === 'Fake April release', JSON.stringify(go));
   await p.click('.dl-menu summary');
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-ps="md"]')]);
   t('selector: Markdown export names the pick and the say no', /MoSCoW Scope Triage/.test(fs.readFileSync(await dl.path(), 'utf8')) && dl.suggestedFilename() === 'fake_april_release.md');
